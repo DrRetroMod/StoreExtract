@@ -77,10 +77,13 @@ Besides ROMs, StoreExtract finds the original game files that source ports need 
 | Rise of the Triad | 2 | 3 | Taradino, rottexpr |
 | Tomb Raider | 3 | 3 | OpenLara |
 | Undertale | 1 | 1 | Butterscotch, UndertaleNDS |
+| Half-Life | 3 | 3 | Xash3D-FWGS |
 
 Hashes come from the [libretro database](https://github.com/libretro/libretro-database) DATs, [Raze's `grpinfo.txt`](https://github.com/ZDoom/Raze) and Debian's [game-data-packager](https://salsa.debian.org/games-team/game-data-packager) (Descent, Descent II and Rise of the Triad); `python3 tools/make_ports.py` rebuilds the table. Demos, betas, alphas, console ports and fan games are left out. An IWAD, GRP or HOG the table doesn't know (a newer re-release, say) is kept under `_Unverified`.
 
 Installers: a GOG `setup_*.exe` (Inno Setup) is searched through its own file list, by MD5 or SHA-1, without unpacking it, and only the matching files are extracted. That needs `innoextract` on the PATH. Tomb Raider I-III Remastered (the level, sound and music files OpenLara reads) and Undertale (`data.win`, for Butterscotch and UndertaleNDS) are recorded from GOG installers' own file lists, since no public database lists them, and say so in the table. Wolfenstein 3D and Spear of Destiny are found inside installers by their GAMEMAPS file, whose MD5 was recorded from a copy with the known CRC; the other files of the game come with it. Releases the table knows only by CRC (the Build engine games) are found in installed folders but not inside installers.
+
+Half-Life, Opposing Force and Blue Shift (for Xash3D-FWGS) have no per-file hash list anywhere public: Steam ships them as thousands of loose files. They are recognised by their folder (`valve`, `gearbox`, `bshift` holding a `liblist.gam`, and `halflife.wad` for the base game), copied whole minus programs (`.dll`, `.exe`, configs), and marked as not hash-checked.
 
 ## Generic
 

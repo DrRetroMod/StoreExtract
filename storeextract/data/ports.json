@@ -8542,6 +8542,95 @@
      "sha1": "845ce7e926ee2188821293707735fc56ac122b90"
     }
    ]
+  },
+  {
+   "id": "half-life-original",
+   "game": "Half-Life",
+   "release": "Original",
+   "family": "Half-Life",
+   "ports": [
+    "Xash3D-FWGS"
+   ],
+   "source": "recognised by folder layout; no public hash list exists (Steam ships these as loose files)",
+   "files": [],
+   "tree": {
+    "dir": "valve",
+    "anchors": [
+     "liblist.gam",
+     "gameinfo.txt"
+    ],
+    "confirm": [
+     "halflife.wad"
+    ],
+    "exclude": [
+     "*.dll",
+     "*.exe",
+     "*.so",
+     "*.dylib",
+     "*.log",
+     "config.cfg",
+     "userconfig.cfg",
+     "*.sav"
+    ]
+   }
+  },
+  {
+   "id": "half-life-opposing-force-original",
+   "game": "Half-Life: Opposing Force",
+   "release": "Original",
+   "family": "Half-Life",
+   "ports": [
+    "Xash3D-FWGS"
+   ],
+   "source": "recognised by folder layout; no public hash list exists (Steam ships these as loose files)",
+   "files": [],
+   "tree": {
+    "dir": "gearbox",
+    "anchors": [
+     "liblist.gam",
+     "gameinfo.txt"
+    ],
+    "confirm": [],
+    "exclude": [
+     "*.dll",
+     "*.exe",
+     "*.so",
+     "*.dylib",
+     "*.log",
+     "config.cfg",
+     "userconfig.cfg",
+     "*.sav"
+    ]
+   }
+  },
+  {
+   "id": "half-life-blue-shift-original",
+   "game": "Half-Life: Blue Shift",
+   "release": "Original",
+   "family": "Half-Life",
+   "ports": [
+    "Xash3D-FWGS"
+   ],
+   "source": "recognised by folder layout; no public hash list exists (Steam ships these as loose files)",
+   "files": [],
+   "tree": {
+    "dir": "bshift",
+    "anchors": [
+     "liblist.gam",
+     "gameinfo.txt"
+    ],
+    "confirm": [],
+    "exclude": [
+     "*.dll",
+     "*.exe",
+     "*.so",
+     "*.dylib",
+     "*.log",
+     "config.cfg",
+     "userconfig.cfg",
+     "*.sav"
+    ]
+   }
   }
  ]
 }

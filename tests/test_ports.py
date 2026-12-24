@@ -197,3 +197,37 @@ class InstallerExtras(unittest.TestCase):
         f = ports.Found(r, [ports.Hit("/x/setup.exe" + ports.SEP + "1/DATA/LEVEL1.PHD", 0)])
         rows = ports.plan([f], "/o")
         self.assertTrue(rows[0]["dest"].endswith(os.path.join("Tomb Raider I (Remastered)", "DATA", "LEVEL1.PHD")))
+
+
+class FolderGames(unittest.TestCase):
+    """Half-Life has no per-file hash list: its folders are recognised by layout and copied whole."""
+
+    def setUp(self):
+        import tempfile
+        self.d = tempfile.mkdtemp()
+        self.tbl = ports.load_table()
+
+    def put(self, rel, data=b"x"):
+        p = os.path.join(self.d, *rel.split("/"))
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "wb").write(data)
+
+    def test_half_life_folders_found_and_copied_without_programs(self):
+        for f in ("valve/liblist.gam", "valve/halflife.wad", "valve/maps/c1a0.bsp", "valve/sound/a.wav",
+                  "valve/cl_dlls/client.dll", "valve/config.cfg", "gearbox/liblist.gam", "gearbox/pak0.pak",
+                  "hl.exe", "other/liblist.gam"):
+            self.put("Half-Life/" + f)
+        found = ports.scan([self.d], self.tbl)
+        titles = sorted(f.release.title for f in found)
+        self.assertEqual(titles, ["Half-Life", "Half-Life: Opposing Force"])
+        self.assertTrue(all(f.complete and not f.hits[0].verified for f in found))
+        out = os.path.join(self.d, "out")
+        rows = ports.plan(found, out)
+        dests = sorted(os.path.relpath(r["dest"], os.path.join(out, "Ports", "Half-Life")) for r in rows)
+        self.assertEqual(dests, sorted(["valve/liblist.gam", "valve/halflife.wad", "valve/maps/c1a0.bsp",
+                                        "valve/sound/a.wav", "gearbox/liblist.gam", "gearbox/pak0.pak"]))
+        self.assertFalse(any(r["verified"] for r in rows))
+
+    def test_a_valve_folder_without_halflife_wad_is_not_half_life(self):
+        self.put("Mod/valve/liblist.gam")
+        self.assertEqual(ports.scan([self.d], self.tbl), [])

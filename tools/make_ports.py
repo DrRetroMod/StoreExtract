@@ -243,6 +243,19 @@ def from_manual():
                         "sha1": "d041456bea851c173f65ac6ab3f2ee61bb0b8b53"}]}]
 
 
+def from_trees():
+    """Games with no per-file hashes in any public database: recognised by their folder."""
+    prog = ["*.dll", "*.exe", "*.so", "*.dylib", "*.log", "config.cfg", "userconfig.cfg", "*.sav"]
+    fam, ports = "Half-Life", ["Xash3D-FWGS"]
+    return [{"id": "half-life-" + d, "game": game, "release": "Original", "family": fam, "ports": ports,
+             "source": "recognised by folder layout; no public hash list exists (Steam ships these as loose files)",
+             "files": [], "tree": {"dir": d, "anchors": ["liblist.gam", "gameinfo.txt"], "confirm": conf,
+                                   "exclude": prog}}
+            for game, d, conf in (("Half-Life", "valve", ["halflife.wad"]),
+                                  ("Half-Life: Opposing Force", "gearbox", []),
+                                  ("Half-Life: Blue Shift", "bshift", []))]
+
+
 def from_recorded():
     """Entries recorded from GOG installers' file lists (tools/record_installers.py)."""
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recorded-releases.json")
@@ -266,7 +279,7 @@ def learn_hashes(games):
 
 def main():
     games, by = [], {}
-    for g in from_dats() + from_raze() + from_gdp() + from_manual() + from_recorded():
+    for g in from_dats() + from_raze() + from_gdp() + from_manual() + from_recorded() + from_trees():
         k = (g["game"], g["release"])
         if k in by and by[k]["source"] == g["source"] and len(by[k]["files"]) == 1 == len(g["files"]):
             by[k]["files"] += g["files"]          # two known builds of one release

@@ -107,6 +107,9 @@ class Release:
     match: str = "all"                  # "all": every file; "any": one of several known builds
     companions: List[str] = field(default_factory=list)
     siblings: List[str] = field(default_factory=list)
+    # A game with no per-file hashes anywhere (Half-Life's Steam install is thousands of loose files):
+    # recognised by its folder (dir, holding one of anchors and every file in confirm) and copied whole.
+    tree: Optional[dict] = None         # {"dir", "anchors", "confirm", "exclude"}
 
     @property
     def title(self):
@@ -132,6 +135,8 @@ class Found:
         r = self.release
         if r is None:
             return False
+        if r.tree:
+            return bool(self.hits)
         if r.match == "any":
             return bool(self.hits)
         return {i for i, f in enumerate(r.files) if not f.get("optional")} <= {h.index for h in self.hits}
@@ -141,6 +146,8 @@ class Found:
         r = self.release
         if r is None:
             return "1 unverified"
+        if r.tree:
+            return "folder, not hash-checked"
         if r.match == "any":
             return "1/1" if self.hits else "0/1"
         need = {i for i, f in enumerate(r.files) if not f.get("optional")}
@@ -160,7 +167,8 @@ def load_table(path: str = DATA) -> List[Release]:
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
     return [Release(g["id"], g["game"], g["release"], g["family"], g.get("ports", []), g["files"],
-                    g.get("match", "all"), g.get("companions", []), g.get("siblings", [])) for g in d["games"]]
+                    g.get("match", "all"), g.get("companions", []), g.get("siblings", []), g.get("tree"))
+            for g in d["games"]]
 
 
 def hash_file(path: str, algos=("crc",)) -> Dict[str, str]:
@@ -241,6 +249,10 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
             for k in ("md5", "sha1", "crc"):
                 if f.get(k):
                     by_hash.setdefault((k, f[k]), []).append((r, i))
+    trees: Dict[str, List[Release]] = {}
+    for r in table:
+        for a in (r.tree or {}).get("anchors", []):
+            trees.setdefault(a.lower(), []).append(r)
     hits: Dict[str, List[Hit]] = {}          # release id -> hits
     verified_paths = set()
     iwads = []
@@ -257,6 +269,13 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
         except OSError:
             continue
         count += 1
+        for r in trees.get(name.lower(), ()):
+            d = os.path.dirname(path)
+            t = r.tree
+            if os.path.basename(d).lower() == t["dir"].lower() and all(
+                    os.path.exists(os.path.join(d, c)) for c in t.get("confirm", [])):
+                if not any(h.path == d for h in hits.get(r.id, [])):
+                    hits.setdefault(r.id, []).append(Hit(d, 0, False))
         cands = list(by_size.get(size, ())) + list(by_name.get(name.lower(), ()))
         if cands:
             try:
@@ -374,12 +393,35 @@ def _family_by_name() -> Dict[str, str]:
         return {}
 
 
+def _tree_rows(f: Found, root: str) -> List[dict]:
+    """Every data file of a recognised game folder, keeping its layout under the game's own folder
+    (Half-Life's valve/, gearbox/, bshift/ sit side by side, as Xash3D expects). Programs are left out."""
+    t = f.release.tree
+    base = os.path.join(root, _clean(f.release.family), os.path.basename(f.hits[0].path))
+    skip = [x.lower() for x in t.get("exclude", [])]
+    rows = []
+    for h in f.hits:
+        for dp, dirs, names in os.walk(h.path, followlinks=False):
+            dirs[:] = sorted(d for d in dirs if not os.path.islink(os.path.join(dp, d)))
+            for n in sorted(names):
+                p = os.path.join(dp, n)
+                if os.path.islink(p) or any(fnmatch.fnmatch(n.lower(), x) for x in skip):
+                    continue
+                rel = os.path.relpath(p, h.path)
+                rows.append({"source": p, "dest": os.path.join(base, rel), "release": f.release.title,
+                             "verified": False, "companion": False})
+    return rows
+
+
 def plan(found: List[Found], out: str) -> List[dict]:
     """[{source, dest, release, verified}] for everything to copy."""
     rows, seen_src = [], {}
     root = os.path.join(out, OUTPUT_FOLDER)
     by_name = _family_by_name() if any(f.release is None for f in found) else {}
     for f in found:
+        if f.release is not None and f.release.tree:
+            rows += _tree_rows(f, root)
+            continue
         if f.release is None:
             # an unknown build of a file the table knows by name goes with that game
             fam = by_name.get(f.unverified_name.lower())
