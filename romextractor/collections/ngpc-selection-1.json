@@ -17,7 +17,10 @@
   "match": [
     "neogeo pocket color selection"
   ],
-  "bios": ["Neo Geo Pocket BIOS", "Neo Geo Pocket Color BIOS"],
+  "bios": [
+    "Neo Geo Pocket BIOS",
+    "Neo Geo Pocket Color BIOS"
+  ],
   "expected": [
     "Bakumatsu Rouman Tokubetsu Hen - Gekka no Kenshi - Tsuki ni Saku Hana, Chiri Yuku Hana",
     "Crush Roller (World) (En,Ja)",
@@ -28,8 +31,8 @@
     "Metal Slug - 1st Mission",
     "Metal Slug - 2nd Mission",
     "Neo Turf Masters",
-    "Samurai Shodown_ 2",
-    "SNK Gals' Fighters (Japan???)",
+    "Samurai Shodown! 2 - Pocket Fighting Series (World) (En,Ja)",
+    "SNK Gals' Fighters (Japan)",
     "SNK Gals' Fighters (USA, Europe)"
   ],
   "id": "ngpc-selection-1",

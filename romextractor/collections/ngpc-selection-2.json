@@ -17,9 +17,12 @@
   "match": [
     "neogeo pocket color selection"
   ],
-  "bios": ["Neo Geo Pocket BIOS", "Neo Geo Pocket Color BIOS"],
+  "bios": [
+    "Neo Geo Pocket BIOS",
+    "Neo Geo Pocket Color BIOS"
+  ],
   "expected": [
-    "Baseball Stars Color",
+    "Baseball Stars Color - Pocket Sports Series (World) (En,Ja)",
     "Big Bang Pro Wrestling",
     "Biomotor Unitron",
     "Biomotor Unitron (USA, Europe)",
