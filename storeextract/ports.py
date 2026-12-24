@@ -340,13 +340,28 @@ def _clean(s: str) -> str:
     return re.sub(r'[\\/:*?"<>|]+', "-", s).strip(" .") or "_"
 
 
+def _family_by_name() -> Dict[str, str]:
+    try:
+        out: Dict[str, str] = {}
+        for r in load_table():
+            for f in r.files:
+                if f.get("name"):
+                    out.setdefault(f["name"].lower(), r.family)
+        return out
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 def plan(found: List[Found], out: str) -> List[dict]:
     """[{source, dest, release, verified}] for everything to copy."""
     rows, seen_src = [], {}
     root = os.path.join(out, OUTPUT_FOLDER)
+    by_name = _family_by_name() if any(f.release is None for f in found) else {}
     for f in found:
         if f.release is None:
-            folder = os.path.join(root, "_Unverified")
+            # an unknown build of a file the table knows by name goes with that game
+            fam = by_name.get(f.unverified_name.lower())
+            folder = os.path.join(root, _clean(fam), "_Unverified") if fam else os.path.join(root, "_Unverified")
         else:
             folder = os.path.join(root, _clean(f.release.family), _clean(f.release.title))
         for p, verified in [(h.path, h.verified) for h in f.hits] + [(e, True) for e in f.extras]:

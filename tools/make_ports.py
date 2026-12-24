@@ -233,9 +233,19 @@ def from_gdp():
     return out
 
 
+def from_manual():
+    """Builds no public database lists yet, recorded from a real install (marked as such)."""
+    return [{"id": "doom-64-epic-update", "game": "Doom 64", "release": "Epic update",
+             "family": FAMILY["doom64"][0], "ports": FAMILY["doom64"][1],
+             "source": "recorded from an Epic Games install; not in a public database (2020 v1.0 is 72 bytes larger)",
+             "files": [{"name": "DOOM64.WAD", "size": 15103212, "crc": "65816192",
+                        "md5": "0aaba212339c72250f8a53a0a2b6189e",
+                        "sha1": "d041456bea851c173f65ac6ab3f2ee61bb0b8b53"}]}]
+
+
 def main():
     games, by = [], {}
-    for g in from_dats() + from_raze() + from_gdp():
+    for g in from_dats() + from_raze() + from_gdp() + from_manual():
         k = (g["game"], g["release"])
         if k in by and by[k]["source"] == g["source"] and len(by[k]["files"]) == 1 == len(g["files"]):
             by[k]["files"] += g["files"]          # two known builds of one release

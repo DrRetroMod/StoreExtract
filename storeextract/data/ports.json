@@ -2991,6 +2991,26 @@
      "sha1": "098885bbd9a649d47f0792f563b6ef217e099951"
     }
    ]
+  },
+  {
+   "id": "doom-64-epic-update",
+   "game": "Doom 64",
+   "release": "Epic update",
+   "family": "Doom 64",
+   "ports": [
+    "Doom64EX+",
+    "GZDoom"
+   ],
+   "source": "recorded from an Epic Games install; not in a public database (2020 v1.0 is 72 bytes larger)",
+   "files": [
+    {
+     "name": "DOOM64.WAD",
+     "size": 15103212,
+     "crc": "65816192",
+     "md5": "0aaba212339c72250f8a53a0a2b6189e",
+     "sha1": "d041456bea851c173f65ac6ab3f2ee61bb0b8b53"
+    }
+   ]
   }
  ]
 }

@@ -166,3 +166,18 @@ class ToolPath(unittest.TestCase):
                 mock.patch.object(ports.os.path, "isfile", side_effect=lambda p: p == "/opt/homebrew/bin/innoextract"), \
                 mock.patch.object(ports.os, "access", return_value=True):
             self.assertEqual(ports.inno_tool(), "/opt/homebrew/bin/innoextract")
+
+
+class UnknownBuilds(unittest.TestCase):
+    def test_unknown_build_goes_with_the_game_its_name_belongs_to(self):
+        import tempfile
+        f = ports.Found(None, [ports.Hit("/x/DOOM64.WAD", 0, False)], unverified_name="DOOM64.WAD")
+        g = ports.Found(None, [ports.Hit("/x/mystery.wad", 0, False)], unverified_name="mystery.wad")
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "DOOM64.WAD")
+            open(p, "wb").write(b"IWAD" + b"x" * 50)
+            f.hits[0].path = p
+            g.hits[0].path = p
+            rows = ports.plan([f, g], os.path.join(d, "out"))
+        self.assertIn(os.path.join("Doom 64", "_Unverified"), rows[0]["dest"])
+        self.assertNotIn("Doom 64", rows[1]["dest"])
