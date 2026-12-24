@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "ports.json")
-OUTPUT_FOLDER = "Source Port Data"
+OUTPUT_FOLDER = "Ports"
 CHUNK = 4 << 20
 SEP = "\x00"            # joins an installer's path and a file's name inside it: "setup.exe\x00doom.wad"
 INNO_MARK = b"Inno Setup Setup Data"

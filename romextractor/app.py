@@ -189,6 +189,9 @@ def logs_dir():
     return os.path.join(support_dir(), "logs")
 
 
+AFTER_SCAN: list = []
+
+
 class ScanLog:
     """Passes each log line on and saves it to a file of its own per scan, kept
     on this computer (never next to the scanned files). The home folder is
@@ -328,6 +331,11 @@ def _run_scan(settings: dict, log: Callable[[str], None],
     report["cancelled"] = sc.cancelled.is_set()
     report["elapsed"] = round(time.time() - t0, 1)
     report["stats"] = {k: v for k, v in sc.stats.items() if k != "start"}
+    for fn in AFTER_SCAN:                   # extra steps of a fork (StoreExtract's port data), logged with the scan
+        try:
+            fn(settings, log, report)
+        except Exception as e:
+            log("⚠ %s: %s" % (getattr(fn, "__name__", "extra step"), e))
     c = report["counts"]
     how = "Done"
     if report["cancelled"]:

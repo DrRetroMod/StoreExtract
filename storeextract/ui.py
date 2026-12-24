@@ -28,7 +28,7 @@ CARD = r"""
 PORTS_CARD = r"""
 <div class="card" id="ports-card" style="margin-bottom:14px">
   <h2>Source port game data</h2>
-  <p class="hint" style="margin-top:-4px">Finds the original game files that source ports need (Doom's IWADs, Duke Nukem 3D's GRP, Quake's PAKs, Wolfenstein 3D's data...) in your installed games, checks each against a table of official releases, and copies them into <code>Source Port Data</code> in your output folder. Nothing in the install is changed.</p>
+  <p class="hint" style="margin-top:-4px">Finds the original game files that source ports need (Doom's IWADs, Duke Nukem 3D's GRP, Quake's PAKs, Wolfenstein 3D's data...) in your installed games, checks each against a table of official releases, and copies them into <code>Ports</code> in your output folder. Nothing in the install is changed.</p>
   <ul class="paths" id="ports-list"><li class="empty">Not searched yet</li></ul>
   <div class="row">
     <button class="btn" id="ports-find" onclick="portsFind()">Find game data</button>

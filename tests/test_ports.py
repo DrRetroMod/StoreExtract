@@ -72,7 +72,7 @@ class Ports(unittest.TestCase):
         self.assertEqual(rep["files"][0]["state"], "would copy")
         rep = ports.extract(found, out, log=lambda m: None)
         dest = rep["files"][0]["dest"]
-        self.assertTrue(dest.endswith(os.path.join("Source Port Data", "Doom", "Doom (KEX)", "DOOM.WAD")))
+        self.assertTrue(dest.endswith(os.path.join("Ports", "Doom", "Doom (KEX)", "DOOM.WAD")))
         with open(dest, "rb") as f:
             self.assertEqual(f.read(), self.doom)
         self.assertEqual(ports.extract(found, out, log=lambda m: None)["files"][0]["state"], "already there")

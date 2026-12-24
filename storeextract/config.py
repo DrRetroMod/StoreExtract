@@ -25,20 +25,24 @@ def _wrap_run_scan():
 
     def run_scan(settings, log=print, *a, **k):
         chosen = [p for p in settings.get("inputs", []) if os.path.isdir(os.path.expanduser(p))]
+        settings = dict(settings, _chosen=chosen)
         if settings.get("store_expand", True):
             from .scan import expand_inputs
-            settings = dict(settings)
             settings["inputs"] = expand_inputs(list(settings.get("inputs", [])), log)
             if not settings["inputs"]:
                 log("Nothing to scan for ROMs: no store game with known ROMs in what you chose.")
                 rep = _empty_report(settings)
                 _port_data(chosen, settings, log)
                 return rep
-        rep = orig(settings, log, *a, **k)
-        _port_data(chosen, settings, log)
-        return rep
+        return orig(settings, log, *a, **k)
 
     app.run_scan = run_scan
+    app.AFTER_SCAN.append(_after_scan)
+
+
+def _after_scan(settings, log, report):
+    if not report.get("cancelled"):
+        _port_data(settings.get("_chosen", []), settings, log)
 
 
 def _empty_report(settings):
