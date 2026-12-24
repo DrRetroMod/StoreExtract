@@ -1,0 +1,41 @@
+{
+  "id": "rayman-anniversary",
+  "title": "Rayman 30th Anniversary Edition",
+  "group": "Ubisoft",
+  "platform": "Steam / consoles",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. The PlayStation and Jaguar versions are not handled. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "rayman"
+  ],
+  "expected": [
+    "Rayman (Europe) (Proto)",
+    "Rayman (USA) (En,Fr,De,Es,It,Nl)",
+    "Rayman Advance (USA) (En,Fr,De,Es,It)"
+  ],
+  "bios": [
+    "cgb_boot (Rayman Anniversary)",
+    "dmg_boot (Rayman Anniversary)"
+  ],
+  "known": [
+    {
+      "name": "cgb_boot (Rayman Anniversary).bin",
+      "crc": "87D2B4F9",
+      "size": 2304,
+      "md5": "6b68be48dab6a7298a8c07e00c136b4e",
+      "system": "gbc",
+      "bios": true
+    },
+    {
+      "name": "dmg_boot (Rayman Anniversary).bin",
+      "crc": "4942F9D4",
+      "size": 256,
+      "md5": "60f1d849a435e9053b8ac0fd5776804a",
+      "system": "gb",
+      "bios": true
+    }
+  ],
+  "notes": "Its Game Boy and Game Boy Color boot ROMs don't match Nintendo's originals (they are the emulator's own), so they are saved under those names. Not handled: Rayman (1995) (UBI Soft).jag, Rayman_Jag_Proto.jag, Rayman_SLUS00005_SCEA_EN_patched.bin."
+}

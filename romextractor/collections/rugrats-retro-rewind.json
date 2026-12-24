@@ -1,0 +1,58 @@
+{
+  "id": "rugrats-retro-rewind",
+  "title": "Rugrats: Retro Rewind Collection",
+  "group": "Other",
+  "platform": "Steam / Switch",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "rugrats"
+  ],
+  "expected": [
+    "Rugrats - Castle Capers (USA, Europe)",
+    "Rugrats - Time Travelers (USA, Europe) (GB Compatible)",
+    "Rugrats in Paris - The Movie (USA, Europe)",
+    "Rugrats Movie, The (USA) (SGB Enhanced)",
+    "Rugrats Movie, The (USA, Europe) (SGB Enhanced) (GB Compatible)"
+  ],
+  "known": [
+    {
+      "name": "Rugrats Movie, The (USA) (SGB Enhanced).gb",
+      "crc": "025F10DF",
+      "size": 524288,
+      "md5": "cdb6da5dfa1072d6b6c001f053943085",
+      "system": "gb"
+    },
+    {
+      "name": "Rugrats Movie, The (USA, Europe) (SGB Enhanced) (GB Compatible).gbc",
+      "crc": "46407106",
+      "size": 1048576,
+      "md5": "3aeff16dec6f007ed975f367d03eb761",
+      "system": "gbc"
+    },
+    {
+      "name": "Rugrats - Time Travelers (USA, Europe) (GB Compatible).gbc",
+      "crc": "71214856",
+      "size": 1048576,
+      "md5": "090af42f7c361bc0fef9774468358bfc",
+      "system": "gbc"
+    },
+    {
+      "name": "Rugrats in Paris - The Movie (USA, Europe).gbc",
+      "crc": "3FF71758",
+      "size": 1048576,
+      "md5": "88523e0012e431aecbac1701f31158c8",
+      "system": "gbc"
+    },
+    {
+      "name": "Rugrats - Castle Capers (USA, Europe).gba",
+      "crc": "41D4137F",
+      "size": 8388608,
+      "md5": "e8733c4db3b7cc3cd85db3183859723d",
+      "system": "gba"
+    }
+  ],
+  "notes": "Not handled: Nickelodeon Rugrats - Search for Reptar (USA).bin, Nickelodeon Rugrats - Studio Tour (USA).bin, Nickelodeon Rugrats in Paris - The Movie (USA).bin."
+}

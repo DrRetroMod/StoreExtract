@@ -1,0 +1,66 @@
+{
+  "id": "videopac-collection-1",
+  "title": "Videopac Collection 1",
+  "group": "Other",
+  "platform": "Steam",
+  "source": "Install folder",
+  "how": "The ROMs (and the G7400 BIOS) sit as plain files in the install's data folder. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "videopac"
+  ],
+  "expected": [
+    "4 in 1 Row (Europe)",
+    "Armored Encounter + Sub Chase (USA, Europe)",
+    "Baseball (USA, Europe)",
+    "Football (USA, Europe)",
+    "Golf (Europe)",
+    "vp_34pl (Videopac Collection 1)",
+    "vp_39pl (Videopac Collection 1)",
+    "vp_52 (Videopac Collection 1)",
+    "vp_53 (Videopac Collection 1)",
+    "War of Nerves (USA, Europe)"
+  ],
+  "bios": [
+    "Videopac+ G7400 BIOS"
+  ],
+  "known": [
+    {
+      "name": "g7400.bin",
+      "crc": "E20A9F41",
+      "size": 1024,
+      "md5": "c500ff71236068e0dc0d0603d265ae76",
+      "system": "odyssey2",
+      "bios": true
+    },
+    {
+      "name": "vp_34pl (Videopac Collection 1).bin",
+      "crc": "B4735E6B",
+      "size": 8192,
+      "md5": "5e7d8fea7993a4630d45042d03b420fd",
+      "system": "odyssey2"
+    },
+    {
+      "name": "vp_39pl (Videopac Collection 1).bin",
+      "crc": "1931F5C5",
+      "size": 8192,
+      "md5": "a14d88d80f5caa4781245ef2cde27279",
+      "system": "odyssey2"
+    },
+    {
+      "name": "vp_52 (Videopac Collection 1).bin",
+      "crc": "DEE70B33",
+      "size": 8192,
+      "md5": "d9722861bc5d7f611c21abf26cf8fd5b",
+      "system": "odyssey2"
+    },
+    {
+      "name": "vp_53 (Videopac Collection 1).bin",
+      "crc": "26B0FF5B",
+      "size": 8192,
+      "md5": "161bf3c8571385b96680b1ba21d62076",
+      "system": "odyssey2"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "title": "NEOGEO POCKET COLOR SELECTION Vol. 1",
+  "group": "SNK",
+  "platform": "Steam",
+  "source": "Steam install folder",
+  "how": "The ROMs and the NGP/NGPC BIOS sit in Data/game/SNK/NGPC. They are found, verified and named.",
+  "needs": [],
+  "status": "supported",
+  "versions": [
+    {
+      "label": "Steam",
+      "ids": [],
+      "tested": true,
+      "found": "12/12 + 2 BIOS"
+    }
+  ],
+  "match": [
+    "neogeo pocket color selection"
+  ],
+  "bios": ["Neo Geo Pocket BIOS", "Neo Geo Pocket Color BIOS"],
+  "expected": [
+    "Bakumatsu Rouman Tokubetsu Hen - Gekka no Kenshi - Tsuki ni Saku Hana, Chiri Yuku Hana",
+    "Crush Roller (World) (En,Ja)",
+    "Dark Arms - Beast Buster 1999",
+    "Fatal Fury F-Contact - Pocket Fighting Series",
+    "King of Fighters R-2 - Pocket Fighting Series",
+    "Last Blade, The - Beyond the Destiny",
+    "Metal Slug - 1st Mission",
+    "Metal Slug - 2nd Mission",
+    "Neo Turf Masters",
+    "Samurai Shodown_ 2",
+    "SNK Gals' Fighters (Japan???)",
+    "SNK Gals' Fighters (USA, Europe)"
+  ],
+  "id": "ngpc-selection-1",
+  "repairs": [
+    {
+      "crc": "12afacb0",
+      "fill": [
+        [
+          "0x1F0000",
+          "0x1F00FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Bakumatsu Rouman Tokubetsu Hen - Gekka no Kenshi - Tsuki ni Saku Hana, Chiri Yuku Hana); erased flash reads FF"
+    },
+    {
+      "crc": "06d54e81",
+      "fill": [
+        [
+          "0xF0000",
+          "0xFA0FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Baseball Stars Color - Pocket Sports Series); erased flash reads FF"
+    },
+    {
+      "crc": "ffa7e88d",
+      "fill": [
+        [
+          "0xF0000",
+          "0xFA0FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Baseball Stars Color - Pocket Sports Series); erased flash reads FF"
+    },
+    {
+      "crc": "b783c372",
+      "fill": [
+        [
+          "0x1E0000",
+          "0x1E00FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Big Bang Pro Wrestling); erased flash reads FF"
+    },
+    {
+      "crc": "ecee99f3",
+      "fill": [
+        [
+          "0xFA000",
+          "0xFBFFF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Biomotor Unitron); erased flash reads FF"
+    },
+    {
+      "crc": "6f353f34",
+      "fill": [
+        [
+          "0x1D0000",
+          "0x1D01FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Dark Arms - Beast Buster 1999); erased flash reads FF"
+    },
+    {
+      "crc": "a9119b5a",
+      "fill": [
+        [
+          "0x1FA000",
+          "0x1FA0FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Fatal Fury F-Contact - Pocket Fighting Series); erased flash reads FF"
+    },
+    {
+      "crc": "47e490a2",
+      "fill": [
+        [
+          "0x1F8000",
+          "0x1F80FF",
+          "0xFF"
+        ],
+        [
+          "0x1FA000",
+          "0x1FA0FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (King of Fighters R-2 - Pocket Fighting Series); erased flash reads FF"
+    },
+    {
+      "crc": "94fcfd1e",
+      "fill": [
+        [
+          "0x1F0000",
+          "0x1F0800",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Last Blade, The - Beyond the Destiny (USA, Europe)); erased flash reads FF"
+    },
+    {
+      "crc": "4ff91807",
+      "fill": [
+        [
+          "0x1E0000",
+          "0x1E00FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Metal Slug - 1st Mission); erased flash reads FF"
+    },
+    {
+      "crc": "ac549144",
+      "fill": [
+        [
+          "0x1FA000",
+          "0x1FA2FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Metal Slug - 2nd Mission); erased flash reads FF"
+    },
+    {
+      "crc": "317a66d2",
+      "fill": [
+        [
+          "0x1E0000",
+          "0x1E0AFF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Neo Turf Masters); erased flash reads FF"
+    },
+    {
+      "crc": "d8590b96",
+      "fill": [
+        [
+          "0x7A000",
+          "0x7A0FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Pocket Tennis Color - Pocket Sports Series); erased flash reads FF"
+    },
+    {
+      "crc": "4f7fb156",
+      "fill": [
+        [
+          "0x1F0000",
+          "0x1F01FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Samurai Shodown! 2 - Pocket Fighting Series); erased flash reads FF"
+    },
+    {
+      "crc": "d356e6f8",
+      "fill": [
+        [
+          "0x1F0000",
+          "0x1F73FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (Samurai Shodown! 2 - Pocket Fighting Series); erased flash reads FF"
+    },
+    {
+      "crc": "6a9ffa47",
+      "fill": [
+        [
+          "0x1F8000",
+          "0x1FFFFF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (SNK Gals' Fighters); erased flash reads FF"
+    },
+    {
+      "crc": "b173030a",
+      "fill": [
+        [
+          "0x1F8000",
+          "0x1FA0FF",
+          "0xFF"
+        ]
+      ],
+      "why": "save data written into the cartridge's flash area (SNK vs. Capcom - The Match of the Millennium); erased flash reads FF"
+    }
+  ],
+  "notes": "Some games in these collections (and in SNK vs. Capcom) carry save data in the cartridge's flash area. With 'Undo known collection edits' on, those ranges are reset to erased flash (FF) and kept only if the result is the No-Intro dump. The ranges apply to any input. They come from the user-supplied community cleaner notes."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "zombies-ate-my-neighbors",
+  "title": "Zombies Ate My Neighbors and Ghoul Patrol",
+  "group": "Konami",
+  "platform": "Steam / GOG",
+  "source": "Install folder",
+  "how": "Both SNES ROMs are stored whole inside ZAMN_GP.exe and are found by their headers. Hashes from game-extraction-toolbox (MIT).",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "zombies ate",
+    "ghoul patrol",
+    "zamn"
+  ],
+  "expected": [
+    "Ghoul Patrol (USA)",
+    "Zombies Ate My Neighbors (USA)"
+  ]
+}

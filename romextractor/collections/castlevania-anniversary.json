@@ -1,0 +1,82 @@
+{
+  "id": "castlevania-anniversary",
+  "title": "Castlevania Anniversary Collection",
+  "group": "Konami",
+  "platform": "Steam",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder (or alldata.psb.m). The games are inside M2's encrypted alldata archive, which RomExtract unpacks with the collection's key. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "castlevania anniversary"
+  ],
+  "expected": [
+    "Akumajou Dracula (Japan) (Castlevania Anniversary Collection)",
+    "Castlevania - Bloodlines (USA) (Castlevania Anniversary Collection)",
+    "Castlevania - The Adventure (USA) (Castlevania Anniversary Collection)",
+    "Castlevania II - Belmont's Revenge (USA, Europe) (Castlevania Anniversary Collection)",
+    "Dracula Densetsu (Japan) (Castlevania Anniversary Collection)",
+    "Dracula Densetsu II (Japan) (Castlevania Anniversary Collection)",
+    "famicom_01_AkumajouDracula (Castlevania Anniversary Collection)",
+    "famicom_03_AkumajouDensetsu (Castlevania Anniversary Collection)",
+    "famicom_04_BokuDraculakun (Castlevania Anniversary Collection)",
+    "kid-dracula (Castlevania Anniversary Collection)",
+    "nes_01_Castlevania (Castlevania Anniversary Collection)",
+    "nes_02_Castlevania2 (Castlevania Anniversary Collection)",
+    "nes_02_Castlevania3 (Castlevania Anniversary Collection)",
+    "Super Castlevania IV (USA) (Castlevania Anniversary Collection)",
+    "Vampire Killer (Japan) (En) (Castlevania Anniversary Collection)"
+  ],
+  "known": [
+    {
+      "name": "famicom_01_AkumajouDracula (Castlevania Anniversary Collection).nes",
+      "crc": "B4C65DC2",
+      "size": 131088,
+      "md5": "a7532a6e81a1fe32623ddc06976fa955",
+      "system": "nes"
+    },
+    {
+      "name": "famicom_03_AkumajouDensetsu (Castlevania Anniversary Collection).nes",
+      "crc": "3FA7E671",
+      "size": 393232,
+      "md5": "9c3a20efe618f98da7d75e3838b83831",
+      "system": "nes"
+    },
+    {
+      "name": "famicom_04_BokuDraculakun (Castlevania Anniversary Collection).nes",
+      "crc": "8E2A6BC4",
+      "size": 262160,
+      "md5": "0acbd0ec65a7cda2c6f9c794a50bd237",
+      "system": "nes"
+    },
+    {
+      "name": "kid-dracula (Castlevania Anniversary Collection).nes",
+      "crc": "68047B59",
+      "size": 262160,
+      "md5": "bb490e3fe6df0f12fd97cb1f96dc99a1",
+      "system": "nes"
+    },
+    {
+      "name": "nes_01_Castlevania (Castlevania Anniversary Collection).nes",
+      "crc": "4E5FEA76",
+      "size": 131088,
+      "md5": "7311a8f9ce2b74c144ef87c83329fe2d",
+      "system": "nes"
+    },
+    {
+      "name": "nes_02_Castlevania2 (Castlevania Anniversary Collection).nes",
+      "crc": "64E3374E",
+      "size": 262160,
+      "md5": "62fe21f535b368192021ce7f16a65780",
+      "system": "nes"
+    },
+    {
+      "name": "nes_02_Castlevania3 (Castlevania Anniversary Collection).nes",
+      "crc": "A17804CB",
+      "size": 393232,
+      "md5": "cd4ecf5d71deefb537596b557f13d1d2",
+      "system": "nes"
+    }
+  ],
+  "notes": "The English Kid Dracula also needs SRAM data from the game's scripts, which isn't extracted. Not handled: kid-dracula.sav."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "BIOS & boot ROMs",
+  "group": "BIOS",
+  "platform": "Any",
+  "source": "Anything you scan",
+  "how": "BIOS files found in any collection are saved under BIOS/<system>: matched by the built-in list (ColecoVision, Intellivision EXEC/GROM, Game Boy/GBC/GBA, FDS, Pokémon mini, Atari 5200/7800, Game Gear), by any DAT that marks BIOS entries, or by file name (e.g. the NGP/NGPC BIOS in the NEOGEO collections).",
+  "needs": [
+    "Add RetroArch's System.dat as a DAT folder entry to verify more BIOS files by hash."
+  ],
+  "status": "supported",
+  "match": [
+    "bios"
+  ],
+  "expected": [],
+  "id": "bios"
+}

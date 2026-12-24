@@ -1,0 +1,42 @@
+{
+  "id": "nickelodeon-splat-pack",
+  "title": "Nickelodeon Splat Pack",
+  "group": "Other",
+  "platform": "Steam / Switch",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "splat pack"
+  ],
+  "expected": [
+    "snesAaahhRealMonsters (Nickelodeon Splat Pack)",
+    "snesNickelodeonGuts (Nickelodeon Splat Pack)",
+    "snesRockosModernLife (Nickelodeon Splat Pack)"
+  ],
+  "known": [
+    {
+      "name": "snesNickelodeonGuts (Nickelodeon Splat Pack).smc",
+      "crc": "3B1BE8D0",
+      "size": 1572864,
+      "md5": "48c08361a55ab18d8e50ad95a1faf72b",
+      "system": "snes"
+    },
+    {
+      "name": "snesRockosModernLife (Nickelodeon Splat Pack).smc",
+      "crc": "56BAF5AC",
+      "size": 1572864,
+      "md5": "ab6a2edb5b2a11249ae4e20282f96ce9",
+      "system": "snes"
+    },
+    {
+      "name": "snesAaahhRealMonsters (Nickelodeon Splat Pack).smc",
+      "crc": "C094F4F3",
+      "size": 2097152,
+      "md5": "636a6f900221a972d048703b4771d585",
+      "system": "snes"
+    }
+  ],
+  "notes": "Not handled: genAaahhRealMonsters.bin."
+}

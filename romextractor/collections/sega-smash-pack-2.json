@@ -1,0 +1,24 @@
+{
+  "id": "sega-smash-pack-2",
+  "title": "Sega Smash Pack 2 (PC)",
+  "group": "Sega",
+  "platform": "PC CD-ROM",
+  "source": "Install folder",
+  "how": "The Mega Drive ROMs are .kvq files with a simple byte cipher, decoded automatically. Offsets and checksums from game-extraction-toolbox (MIT).",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "smash pack 2",
+    "smash pack ii"
+  ],
+  "expected": [
+    "Comix Zone (USA) (Virtual Console)",
+    "Flicky (EU-US)[o]",
+    "Kid Chameleon (USA, Europe)",
+    "Shining Force (USA)",
+    "Sonic The Hedgehog 2 (World) (Rev A)",
+    "Super Hang-On (USA) (En,Ja) (Sega Smash Pack 2)",
+    "Vectorman 2 (USA)"
+  ],
+  "notes": ""
+}

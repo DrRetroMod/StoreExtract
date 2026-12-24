@@ -1,0 +1,74 @@
+{
+  "id": "ren-and-stimpy",
+  "title": "The Ren & Stimpy Show: Classic Collection",
+  "group": "Other",
+  "platform": "Steam",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "ren and stimpy",
+    "ren & stimpy"
+  ],
+  "expected": [
+    "gbSpaceCadetAdventurus (The Ren & Stimpy Show: Classic Collection)",
+    "gbVeediots (The Ren & Stimpy Show: Classic Collection)",
+    "nesBuckeroos (The Ren & Stimpy Show: Classic Collection)",
+    "snesBuckeroos (The Ren & Stimpy Show: Classic Collection)",
+    "snesFireDogs (The Ren & Stimpy Show: Classic Collection)",
+    "snesTimeWarp (The Ren & Stimpy Show: Classic Collection)",
+    "snesVeediots (The Ren & Stimpy Show: Classic Collection)"
+  ],
+  "known": [
+    {
+      "name": "nesBuckeroos (The Ren & Stimpy Show: Classic Collection).nes",
+      "crc": "049B5B52",
+      "size": 262160,
+      "md5": "0450dd083adcc15006daac704d50db74",
+      "system": "nes"
+    },
+    {
+      "name": "snesBuckeroos (The Ren & Stimpy Show: Classic Collection).sfc",
+      "crc": "003C9F3C",
+      "size": 2097152,
+      "md5": "2245cd69cda5e8f326225d45f22195b5",
+      "system": "snes"
+    },
+    {
+      "name": "gbSpaceCadetAdventurus (The Ren & Stimpy Show: Classic Collection).gb",
+      "crc": "69B3D97B",
+      "size": 262144,
+      "md5": "c1c21560849cdd73a8180643fb63940f",
+      "system": "gb"
+    },
+    {
+      "name": "gbVeediots (The Ren & Stimpy Show: Classic Collection).gb",
+      "crc": "73E2AE11",
+      "size": 262144,
+      "md5": "2d3eed56bb78aefe06c7072513990329",
+      "system": "gb"
+    },
+    {
+      "name": "snesVeediots (The Ren & Stimpy Show: Classic Collection).sfc",
+      "crc": "90790FF4",
+      "size": 2097152,
+      "md5": "0b6f0043e0304d140cf7ac3f543f1069",
+      "system": "snes"
+    },
+    {
+      "name": "snesFireDogs (The Ren & Stimpy Show: Classic Collection).sfc",
+      "crc": "E03D8B26",
+      "size": 1048576,
+      "md5": "8db151dc94c169c1b5d6dab224ac520d",
+      "system": "snes"
+    },
+    {
+      "name": "snesTimeWarp (The Ren & Stimpy Show: Classic Collection).sfc",
+      "crc": "A90D3E38",
+      "size": 2097152,
+      "md5": "44dfa4c11fb4a5fcc133cc4f14ba56bf",
+      "system": "snes"
+    }
+  ]
+}

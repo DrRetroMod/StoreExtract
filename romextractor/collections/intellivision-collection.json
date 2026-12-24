@@ -1,0 +1,88 @@
+{
+  "id": "intellivision-collection",
+  "title": "Intellivision Collection of Classic Games",
+  "group": "Intellivision",
+  "platform": "PC",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. Hashes from RED-Project.",
+  "needs": [
+    "Turn on Deep scan if titles are missing: Intellivision ROMs have no header."
+  ],
+  "status": "untested",
+  "match": [
+    "intellivision collection"
+  ],
+  "expected": [
+    "Armor Battle (USA, Europe) (Fast Tanks)",
+    "Astrosmash (USA, Europe)",
+    "Auto Racing (World) (Car-Relative Steering)",
+    "Boxing (World)",
+    "Checkers (USA, Europe) (Intellivision Lives!)",
+    "Frog Bog (World)",
+    "Hover Force (USA)",
+    "HVRFORCE (Intellivision Collection of Classic Games)",
+    "Las Vegas Poker & Blackjack (World) (Intellivision Lives!)",
+    "Major League Baseball (World)",
+    "MUDBUG (Intellivision Collection of Classic Games)",
+    "NASL Soccer (World)",
+    "NBA Basketball (USA, Europe)",
+    "NFL Football (World)",
+    "NHL Hockey (World)",
+    "Night Stalker (World)",
+    "PGA Golf (World)",
+    "PINBALL (Intellivision Collection of Classic Games)",
+    "Pinball (USA)",
+    "Sea Battle (World)",
+    "Shark! Shark! (USA, Europe)",
+    "Sharp Shot (USA, Europe)",
+    "SNAFU (World)",
+    "Space Armada (World)",
+    "Space Battle (World) (v1.1)",
+    "Space Hawk (Intellivision Collection of Classic Games)",
+    "SPIKER (Intellivision Collection of Classic Games)",
+    "Spiker - Super Pro Volleyball (USA)",
+    "Stadium Mud Buggies (USA)",
+    "Star Strike (World)",
+    "Sub Hunt (USA, Europe)",
+    "Tennis (World)",
+    "US Ski Team Skiing (World)",
+    "USCF Chess (USA, Europe)"
+  ],
+  "known": [
+    {
+      "name": "Space Hawk (Intellivision Collection of Classic Games).int",
+      "crc": "71A51F25",
+      "size": 8192,
+      "md5": "0803d7846b1fa442c82954176d179622",
+      "system": "intv"
+    },
+    {
+      "name": "HVRFORCE (Intellivision Collection of Classic Games).bin",
+      "crc": "F518F709",
+      "size": 73728,
+      "md5": "24be04dc6b01799c1d4eb026b0c394f3",
+      "system": "intv"
+    },
+    {
+      "name": "MUDBUG (Intellivision Collection of Classic Games).bin",
+      "crc": "3BE08C66",
+      "size": 49152,
+      "md5": "d8e5889dc69509c47cf27def445e02e6",
+      "system": "intv"
+    },
+    {
+      "name": "PINBALL (Intellivision Collection of Classic Games).bin",
+      "crc": "917F6666",
+      "size": 73728,
+      "md5": "7e3017f5a019b00d93b2bba5594225f3",
+      "system": "intv"
+    },
+    {
+      "name": "SPIKER (Intellivision Collection of Classic Games).bin",
+      "crc": "AEBFD400",
+      "size": 49152,
+      "md5": "0521efa494a1ed1d0052c7c3e5ba0e59",
+      "system": "intv"
+    }
+  ]
+}

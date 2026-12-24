@@ -1,0 +1,72 @@
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from storeextract import stores
+from storeextract.matching import match_games
+from storeextract.stores import InstalledGame
+
+
+def g(name, store="steam", path=None):
+    return InstalledGame(store, name, path or "/x/" + name)
+
+
+class Matching(unittest.TestCase):
+    def ids(self, name):
+        return {m.collection.id for m in match_games([g(name)])}
+
+    def test_specific_titles(self):
+        self.assertIn("tmnt-cowabunga", self.ids("Teenage Mutant Ninja Turtles: The Cowabunga Collection"))
+        self.assertIn("castlevania-anniversary", self.ids("Castlevania Anniversary Collection"))
+
+    def test_short_keywords_do_not_overmatch(self):
+        for name in ("Rayman Legends", "Jaws Unleashed", "Atari Racer Pro", "Collector Simulator", "Half-Life 2"):
+            self.assertEqual(self.ids(name), set(), name)
+
+    def test_short_keyword_with_own_title(self):
+        self.assertTrue(self.ids("Bubsy Two-Fur"))
+        self.assertTrue(self.ids("Gimmick! Special Edition"))
+
+    def test_not_a_rom_flagged(self):
+        m = match_games([g("DOOM 64", "epic")])
+        self.assertTrue(m and not m[0].extractable)
+
+
+class Discovery(unittest.TestCase):
+    def test_vdf_and_steam(self):
+        with tempfile.TemporaryDirectory() as t:
+            lib2 = os.path.join(t, "Other")
+            for base in (t, lib2):
+                os.makedirs(os.path.join(base, "steamapps/common/Game"))
+            with open(os.path.join(t, "steamapps/libraryfolders.vdf"), "w") as f:
+                f.write('"libraryfolders"\n{\n\t"0"\n\t{\n\t\t"path"\t\t"%s"\n\t}\n\t"1"\n\t{\n\t\t"path"\t\t"%s"\n\t}\n}\n'
+                        % (t, lib2))
+            with open(os.path.join(lib2, "steamapps/appmanifest_1.acf"), "w") as f:
+                f.write('"AppState"\n{\n\t"appid"\t"1"\n\t"name"\t"Some Game"\n\t"installdir"\t"Game"\n}\n')
+            got = stores.steam_games([t])
+            self.assertEqual([(x.name, x.store_id) for x in got], [("Some Game", "1")])
+            self.assertTrue(got[0].path.endswith("Other/steamapps/common/Game"))
+
+    def test_epic(self):
+        with tempfile.TemporaryDirectory() as t:
+            inst = os.path.join(t, "Install")
+            os.makedirs(inst)
+            with open(os.path.join(t, "a.item"), "w") as f:
+                json.dump({"DisplayName": "Wonder Boy", "AppName": "abc", "InstallLocation": inst}, f)
+            self.assertEqual([x.name for x in stores.epic_games([t])], ["Wonder Boy"])
+
+    def test_gog(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = os.path.join(t, "ZAMN")
+            os.makedirs(d)
+            with open(os.path.join(d, "goggame-1.info"), "w") as f:
+                json.dump({"name": "Zombies Ate My Neighbors", "gameId": "1"}, f)
+            self.assertEqual([x.name for x in stores.gog_games([t])], ["Zombies Ate My Neighbors"])
+
+
+if __name__ == "__main__":
+    unittest.main()

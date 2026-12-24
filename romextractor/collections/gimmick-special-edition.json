@@ -1,0 +1,16 @@
+{
+  "id": "gimmick-special-edition",
+  "title": "Gimmick! Special Edition",
+  "group": "Sunsoft",
+  "platform": "Steam",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "gimmick"
+  ],
+  "expected": [
+    "Gimmick! (Japan)"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Teenage Mutant Ninja Turtles: The Cowabunga Collection",
+  "group": "Konami",
+  "platform": "Steam",
+  "source": "Steam install folder (assets.pie)",
+  "how": "assets.pie is a ZIP encrypted with a stream cipher. The known key is applied while reading, so only the needed parts are decrypted. The NES, SNES, Game Boy and Mega Drive ROMs are verified.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "cowabunga",
+    "assets.pie"
+  ],
+  "expected": [
+    "Gekikame Ninja Den (Japan) (The Cowabunga Collection)",
+    "Teenage Mutant Ninja Turtles - Tournament Fighters (USA) (The Cowabunga Collection)",
+    "Teenage Mutant Ninja Turtles (Japan) (En) (The Cowabunga Collection)",
+    "Teenage Mutant Ninja Turtles (USA) (The Cowabunga Collection)",
+    "Teenage Mutant Ninja Turtles 2 - The Manhattan Project (Japan) (The Cowabunga Collection)",
+    "Teenage Mutant Ninja Turtles II - The Arcade Game (USA) (The Cowabunga Collection)",
+    "Teenage Mutant Ninja Turtles III - The Manhattan Project (USA) (The Cowabunga Collection)",
+    "Teenage Mutant Ninja Turtles - Fall of the Foot Clan (USA) (Cowabunga Collection, The)",
+    "Teenage Mutant Ninja Turtles (Japan) (Cowabunga Collection, The)",
+    "Teenage Mutant Ninja Turtles 2 (Japan) (En) (Cowabunga Collection, The)",
+    "Teenage Mutant Ninja Turtles 3 - Turtles Kikiippatsu (Japan) (Cowabunga Collection, The)",
+    "Teenage Mutant Ninja Turtles II - Back from the Sewers (USA) (Cowabunga Collection, The)",
+    "Teenage Mutant Ninja Turtles III - Radical Rescue (USA) (Cowabunga Collection, The)",
+    "Teenage Mutant Ninja Turtles - Return of the Shredder (Japan) (Cowabunga Collection, The)",
+    "Teenage Mutant Ninja Turtles - The Hyperstone Heist (USA) (Cowabunga Collection, The)",
+    "Teenage Mutant Ninja Turtles - Tournament Fighters (Japan) (Cowabunga Collection, The)",
+    "Teenage Mutant Ninja Turtles - Tournament Fighters (USA) (Cowabunga Collection, The)",
+    "Teenage Mutant Ninja Turtles - Mutant Warriors (Japan) (The Cowabunga Collection)",
+    "Teenage Mutant Ninja Turtles - Turtles in Time (Japan) (The Cowabunga Collection)",
+    "Teenage Mutant Ninja Turtles IV - Turtles in Time (USA) (The Cowabunga Collection)"
+  ],
+  "notes": "Arcade ROMs need MAME set rebuilding and are outside this tool.",
+  "id": "tmnt-cowabunga"
+}

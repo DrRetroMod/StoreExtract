@@ -1,0 +1,113 @@
+{
+  "id": "disney-afternoon-collection",
+  "title": "The Disney Afternoon Collection",
+  "group": "Capcom",
+  "platform": "Steam",
+  "source": "capcom_disney_afternoon.exe from the install folder",
+  "how": "The six NES games are cut out of the executable. Offsets and checksums from game-extraction-toolbox (MIT).",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "disney afternoon",
+    "capcom_disney_afternoon"
+  ],
+  "expected": [
+    "Chip n Dale - Rescue Rangers",
+    "Chip n Dale - Rescue Rangers 2",
+    "Darkwing Duck",
+    "DuckTales",
+    "DuckTales 2",
+    "TaleSpin"
+  ],
+  "notes": "Only the Steam build of capcom_disney_afternoon.exe (11639296 bytes) is described; other builds aren't recognised by this table.",
+  "splices": [
+    {
+      "file": "capcom_disney_afternoon.exe",
+      "size": 11639296,
+      "games": [
+        {
+          "name": "Chip n Dale - Rescue Rangers",
+          "system": "nes",
+          "crc": "F3396499",
+          "size": 262160,
+          "header": "4E45531A081010000000000000000000",
+          "sections": [
+            [
+              "0x7F2F30",
+              "0x40000"
+            ]
+          ]
+        },
+        {
+          "name": "Chip n Dale - Rescue Rangers 2",
+          "system": "nes",
+          "crc": "A8D3A5F9",
+          "size": 262160,
+          "header": "4E45531A081010000000000000000000",
+          "sections": [
+            [
+              "0x832F30",
+              "0x40000"
+            ]
+          ]
+        },
+        {
+          "name": "Darkwing Duck",
+          "system": "nes",
+          "crc": "A8D3A5F9",
+          "size": 262160,
+          "header": "4E45531A081010000000000000000000",
+          "sections": [
+            [
+              "0x792F30",
+              "0x20000"
+            ],
+            [
+              "0x772F30",
+              "0x20000"
+            ]
+          ]
+        },
+        {
+          "name": "DuckTales",
+          "system": "nes",
+          "crc": "76CAE92F",
+          "size": 131088,
+          "header": "4E45531A080021000000000000000000",
+          "sections": [
+            [
+              "0x7B2F30",
+              "0x20000"
+            ]
+          ]
+        },
+        {
+          "name": "DuckTales 2",
+          "system": "nes",
+          "crc": "64018A4D",
+          "size": 131088,
+          "header": "4E45531A080021000000000000000000",
+          "sections": [
+            [
+              "0x7D2F30",
+              "0x20000"
+            ]
+          ]
+        },
+        {
+          "name": "TaleSpin",
+          "system": "nes",
+          "crc": "C4CDEF75",
+          "size": 262160,
+          "header": "4E45531A081010000000000000000000",
+          "sections": [
+            [
+              "0x872F30",
+              "0x40000"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

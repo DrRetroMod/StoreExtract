@@ -1,0 +1,28 @@
+{
+  "id": "blizzard-arcade-collection",
+  "title": "Blizzard Arcade Collection",
+  "group": "Blizzard",
+  "platform": "Battle.net",
+  "source": "Install folder",
+  "how": "SNES, Mega Drive and 32X ROMs are plain files in the install; the engine finds them by header. Offsets and checksums from game-extraction-toolbox (MIT).",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "blizzard arcade"
+  ],
+  "expected": [
+    "Blackthorne (32X)",
+    "Blackthorne (SNES)",
+    "Blackthorne Z-Patch (SNES)",
+    "Lost Vikings (Genesis)",
+    "Lost Vikings (SNES)",
+    "Lost Vikings Definitive Edition (SNES)",
+    "Lost Vikings 2 (SNES)",
+    "Rock n Roll Racing (Genesis)",
+    "Rock n Roll Racing (SNES)",
+    "Rock n Roll Racing Definitive Edition (A) (SNES)",
+    "Rock n Roll Racing Definitive Edition (B) (SNES)",
+    "Radical Psycho Machine Racing"
+  ],
+  "notes": ""
+}

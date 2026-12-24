@@ -1,0 +1,48 @@
+{
+  "title": "Disney Classic Games Collection (incl. Jungle Book DLC)",
+  "group": "Disney",
+  "platform": "Nintendo Switch (also Steam/GOG)",
+  "source": "Switch NSP/XCI of the base game and the DLC, or the Steam/GOG 'Bundle' folder (.mbundle)",
+  "how": "Add the base game and the DLC NSP/XCI (or the PC install folder). Switch packages are decrypted with your own console keys; the .mbundle archives inside are unpacked and every Game Boy, NES, SNES and Mega Drive ROM is verified. SameBoy's open-source boot ROMs are collected as BIOS.",
+  "needs": [
+    "Switch: your prod.keys (found automatically in Ryujinx/yuzu folders) and the ticket inside the NSP or title.keys."
+  ],
+  "status": "supported",
+  "versions": [
+    {
+      "label": "Nintendo Switch",
+      "ids": [],
+      "tested": true,
+      "found": "10/11",
+      "result": "partial"
+    },
+    {
+      "label": "Steam / GOG",
+      "ids": [],
+      "tested": false
+    }
+  ],
+  "match": [
+    "disney classic",
+    "aladdin",
+    "lion king",
+    "jungle book",
+    "mbundle",
+    "0100a3c010458000"
+  ],
+  "expected": [
+    "Jungle Book, The (World) (Disney Classic Games)",
+    "Aladdin (World) (Disney Classic Games) (SGB Enhanced)",
+    "Lion King, The (World) (Disney Classic Games)",
+    "Aladdin (USA) (Final Cut)",
+    "Aladdin (World) (Beta) (Disney Classic Games)",
+    "Aladdin (World) (En) (Disney Classic Games)",
+    "Aladdin (World) (Ja) (Disney Classic Games)",
+    "Aladdin (World) (Disney Classic Games)",
+    "JungleBookMusicROM.sfc",
+    "Lion King, The (World) (En) (Disney Classic Games)",
+    "Lion King, The (World) (Ja) (Disney Classic Games)"
+  ],
+  "notes": "JungleBookMusicROM.sfc is a sound-test ROM made for the collection and has no No-Intro entry, so it appears as unverified.",
+  "id": "disney-classic-games"
+}

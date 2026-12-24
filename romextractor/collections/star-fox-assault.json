@@ -1,0 +1,60 @@
+{
+  "id": "star-fox-assault",
+  "title": "Star Fox: Assault (GameCube)",
+  "group": "Nintendo",
+  "platform": "GameCube disc",
+  "source": "Disc image (.iso / .rvz / .ciso)",
+  "how": "The Famicom games are inside mbg0.rel (Star Luster), mbg1.rel (Xevious) and mbg2.rel (Battle City), Namco's emulator modules. Each ROM is packed with a small prefix code; RomExtract reads the module's own decoder arguments from its code and unpacks it. In the PAL version Battle City and Star Luster are reachable only by cheat code, but they are on every disc.",
+  "needs": [
+    "Star Luster doesn't match any No-Intro entry: it decodes cleanly (valid vectors and padding) but seems to be a build made for this release. It's named from this table rather than verified against No-Intro."
+  ],
+  "status": "supported",
+  "match": [
+    "gf7e01",
+    "gf7p01",
+    "gf7j01",
+    "star fox - assault",
+    "star fox assault",
+    "starfox assault"
+  ],
+  "expected": [
+    "Xevious (Japan) (En) (Rev 1)",
+    "BattleCity (Japan) (En)",
+    "Star Luster (Japan) (Star Fox Assault)"
+  ],
+  "known": [
+    {
+      "md5": "b52cb774cebc1b9e36d90e89f9211131",
+      "size": 40960,
+      "name": "Star Luster (Japan) (Star Fox Assault).nes",
+      "system": "nes"
+    }
+  ],
+  "versions": [
+    {
+      "label": "Europe",
+      "ids": [
+        "GF7P01"
+      ],
+      "tested": true,
+      "found": "3/3",
+      "notes": "The Famicom games are hidden in the PAL release (unlocked with cheats) but fully present."
+    },
+    {
+      "label": "USA",
+      "ids": [
+        "GF7E01"
+      ],
+      "tested": false,
+      "notes": "Not checked against a real disc yet; the list shown is the European one."
+    },
+    {
+      "label": "Japan",
+      "ids": [
+        "GF7J01"
+      ],
+      "tested": false,
+      "notes": "Not checked against a real disc yet; the list shown is the European one."
+    }
+  ]
+}

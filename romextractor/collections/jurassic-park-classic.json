@@ -1,0 +1,73 @@
+{
+  "id": "jurassic-park-classic",
+  "title": "Jurassic Park Classic Games Collection",
+  "group": "Other",
+  "platform": "Steam / Switch",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "jurassic park"
+  ],
+  "expected": [
+    "jp1g (Jurassic Park Classic Games Collection)",
+    "jp1m (Jurassic Park Classic Games Collection)",
+    "jp1n (Jurassic Park Classic Games Collection)",
+    "jp1s (Jurassic Park Classic Games Collection)",
+    "jp2g (Jurassic Park Classic Games Collection)",
+    "jp2m (Jurassic Park Classic Games Collection)",
+    "jp2s (Jurassic Park Classic Games Collection)"
+  ],
+  "known": [
+    {
+      "name": "jp1n (Jurassic Park Classic Games Collection).nes",
+      "crc": "9FE3FE12",
+      "size": 262160,
+      "md5": "bd9ad7116f352107ff5a5d80b6008857",
+      "system": "nes"
+    },
+    {
+      "name": "jp1g (Jurassic Park Classic Games Collection).gb",
+      "crc": "005E5E3F",
+      "size": 262144,
+      "md5": "2e9fa0faf7589fdb355427808ded931c",
+      "system": "gb"
+    },
+    {
+      "name": "jp1s (Jurassic Park Classic Games Collection).sfc",
+      "crc": "F6EF008E",
+      "size": 2097152,
+      "md5": "1203cc506ba2159ad29704f31311a032",
+      "system": "snes"
+    },
+    {
+      "name": "jp1m (Jurassic Park Classic Games Collection).gen",
+      "crc": "29CF48DE",
+      "size": 2097152,
+      "md5": "830851664156354197fd9543b97a59ef",
+      "system": "md"
+    },
+    {
+      "name": "jp2s (Jurassic Park Classic Games Collection).sfc",
+      "crc": "B0882828",
+      "size": 2097152,
+      "md5": "19e50b031c296c43fbbbcebe66bd6633",
+      "system": "snes"
+    },
+    {
+      "name": "jp2g (Jurassic Park Classic Games Collection).gb",
+      "crc": "095C3D47",
+      "size": 262144,
+      "md5": "d6cb91d1abe2a3ee95a5f12c05161663",
+      "system": "gb"
+    },
+    {
+      "name": "jp2m (Jurassic Park Classic Games Collection).gen",
+      "crc": "926FFA86",
+      "size": 2097152,
+      "md5": "3e1582234a21f250375a3d222f6d03ed",
+      "system": "md"
+    }
+  ]
+}

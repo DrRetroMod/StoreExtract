@@ -1,0 +1,24 @@
+{
+  "id": "mega-man-battle-network-lc1",
+  "title": "Mega Man Battle Network Legacy Collection Vol. 1",
+  "group": "Capcom",
+  "platform": "Steam",
+  "source": "Install folder",
+  "how": "The GBA games are zip archives named exe*.dat in exe/data, which RomExtract opens. Hashes from game-extraction-toolbox (MIT).",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "battle network legacy",
+    "battlenetwork_legacycollection_vol1"
+  ],
+  "expected": [
+    "Battle Network - Rockman EXE (Japan)",
+    "Battle Network - Rockman EXE 2 (World) (Ja) (Mega Man Battle Network Legacy Collection)",
+    "Battle Network - Rockman EXE 3 (Japan) (Rev 1)",
+    "Battle Network - Rockman EXE 3 - Black (Japan) (Rev 1)",
+    "Megaman - Battle Network (USA)",
+    "Megaman - Battle Network 2 (USA)",
+    "Megaman - Battle Network 3 - Blue Version (USA)",
+    "Megaman - Battle Network 3 - White Version (USA)"
+  ]
+}

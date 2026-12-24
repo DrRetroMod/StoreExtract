@@ -1,0 +1,43 @@
+{
+  "title": "SNK 40th Anniversary Collection",
+  "group": "SNK",
+  "platform": "PC (Steam / Amazon Prime Gaming)",
+  "source": "Install folder (Bundle/*.mbundle)",
+  "how": "The .mbundle files are Apple binary plists; every NES ROM inside is cut out and verified.",
+  "needs": [],
+  "status": "supported",
+  "versions": [
+    {
+      "label": "PC (Steam / Amazon Prime Gaming)",
+      "ids": [],
+      "tested": true,
+      "found": "18/18"
+    }
+  ],
+  "match": [
+    "snk 40th",
+    "bundlemain"
+  ],
+  "expected": [
+    "Alpha Mission (USA)",
+    "ASO - Armored Scrum Object (Japan) (En)",
+    "Athena (Japan) (En)",
+    "Athena (USA)",
+    "Crystalis (USA, Europe) (SNK 40th Anniversary Collection)",
+    "Datsugoku (Japan)",
+    "God Slayer - Haruka Tenkuu no Sonata (Japan) (SNK 40th Anniversary Collection)",
+    "Great Tank (Japan) (SNK 40th Anniversary Collection)",
+    "Guerrilla War (USA)",
+    "Guevara (Japan)",
+    "Ikari (Japan) (En)",
+    "Ikari II - Dogosoken (Japan)",
+    "Ikari III - The Rescue (USA)",
+    "Ikari III (Japan) (En)",
+    "Ikari Warriors (USA) (Rev 1)",
+    "Ikari Warriors II - Victory Road (USA)",
+    "Iron Tank - The Invasion of Normandy (USA)",
+    "P.O.W. - Prisoners of War (USA)"
+  ],
+  "notes": "Arcade boards need MAME set rebuilding, which is outside this tool; the NES ports are extracted.",
+  "id": "snk-40th"
+}

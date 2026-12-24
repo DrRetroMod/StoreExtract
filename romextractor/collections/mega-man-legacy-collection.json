@@ -1,0 +1,198 @@
+{
+  "id": "mega-man-legacy-collection",
+  "title": "Mega Man Legacy Collection",
+  "group": "Capcom",
+  "platform": "Steam",
+  "source": "Proteus.exe from the install folder",
+  "how": "The six NES games (US and Japanese) are cut out of Proteus.exe. Offsets and checksums from game-extraction-toolbox (MIT).",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "mega man legacy collection",
+    "suzy",
+    "proteus.exe"
+  ],
+  "expected": [
+    "Rockman (Capcom) (Japan)",
+    "Rockman 2 - Dr. Wily no Nazo (Capcom) (Japan)",
+    "Rockman 3 - Dr Wily no Saigo!",
+    "Rockman 4 - Aratanaru Yabou!!",
+    "Rockman 5 - Blues no Wana! (Capcom) (Japan)",
+    "Rockman 6 - Shijou Saidai no Tatakai!! (Capcom) (Japan)",
+    "Mega Man",
+    "Mega Man 2",
+    "Mega Man 3",
+    "Mega Man 4",
+    "Mega Man 5",
+    "Mega Man 6"
+  ],
+  "notes": "Only the Steam build of Proteus.exe (6083696 bytes) is described; other builds aren't recognised by this table.",
+  "splices": [
+    {
+      "file": "Proteus.exe",
+      "size": 6083696,
+      "games": [
+        {
+          "name": "Rockman (Capcom) (Japan)",
+          "system": "nes",
+          "crc": "E0141A24",
+          "size": 131088,
+          "header": "4E45531A080021000000000000000000",
+          "sections": [
+            [
+              "0x512230",
+              "0x20000"
+            ]
+          ]
+        },
+        {
+          "name": "Rockman 2 - Dr. Wily no Nazo (Capcom) (Japan)",
+          "system": "nes",
+          "crc": "30B91650",
+          "size": 262160,
+          "header": "4E45531A100010000000000000000000",
+          "sections": [
+            [
+              "0x2F20F0",
+              "0x40000"
+            ]
+          ]
+        },
+        {
+          "name": "Rockman 3 - Dr Wily no Saigo!",
+          "system": "nes",
+          "crc": "07A6F576",
+          "size": 393232,
+          "header": "4E45531A101041000000000000000000",
+          "sections": [
+            [
+              "0x332130",
+              "0x60000"
+            ]
+          ]
+        },
+        {
+          "name": "Rockman 4 - Aratanaru Yabou!!",
+          "system": "nes",
+          "crc": "F9EE29F8",
+          "size": 524304,
+          "header": "4E45531A200041000000000000000000",
+          "sections": [
+            [
+              "0x392170",
+              "0x80000"
+            ]
+          ]
+        },
+        {
+          "name": "Rockman 5 - Blues no Wana! (Capcom) (Japan)",
+          "system": "nes",
+          "crc": "9D01E44C",
+          "size": 524304,
+          "header": "4E45531A102040000000000000000000",
+          "sections": [
+            [
+              "0x4121B0",
+              "0x80000"
+            ]
+          ]
+        },
+        {
+          "name": "Rockman 6 - Shijou Saidai no Tatakai!! (Capcom) (Japan)",
+          "system": "nes",
+          "crc": "AB1D7979",
+          "size": 524304,
+          "header": "4E45531A200040000000000000000000",
+          "sections": [
+            [
+              "0x4921F0",
+              "0x80000"
+            ]
+          ]
+        },
+        {
+          "name": "Mega Man",
+          "system": "nes",
+          "crc": "2F4E0136",
+          "size": 131088,
+          "header": "4E45531A080021000000000000000000",
+          "sections": [
+            [
+              "0x2AEEB0",
+              "0x20000"
+            ]
+          ]
+        },
+        {
+          "name": "Mega Man 2",
+          "system": "nes",
+          "crc": "9EB4A590",
+          "size": 262160,
+          "header": "4E45531A100010000000000000000000",
+          "sections": [
+            [
+              "0x8ED70",
+              "0x40000"
+            ]
+          ]
+        },
+        {
+          "name": "Mega Man 3",
+          "system": "nes",
+          "crc": "7C81030B",
+          "size": 393232,
+          "header": "4E45531A101040000000000000000000",
+          "sections": [
+            [
+              "0xCEDB0",
+              "0x40000"
+            ],
+            [
+              "0x10EDB0",
+              "0x20000"
+            ]
+          ]
+        },
+        {
+          "name": "Mega Man 4",
+          "system": "nes",
+          "crc": "89D1BB93",
+          "size": 524304,
+          "header": "4E45531A200040000000000000000000",
+          "sections": [
+            [
+              "0x12EDF0",
+              "0x80000"
+            ]
+          ]
+        },
+        {
+          "name": "Mega Man 5",
+          "system": "nes",
+          "crc": "08669C51",
+          "size": 524304,
+          "header": "4E45531A102040000000000000000000",
+          "sections": [
+            [
+              "0x1AEE30",
+              "0x80000"
+            ]
+          ]
+        },
+        {
+          "name": "Mega Man 6",
+          "system": "nes",
+          "crc": "5ABC7A12",
+          "size": 524304,
+          "header": "4E45531A200040000000000000000000",
+          "sections": [
+            [
+              "0x22EE70",
+              "0x80000"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

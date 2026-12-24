@@ -1,0 +1,28 @@
+{
+  "id": "castlevania-advance",
+  "title": "Castlevania Advance Collection",
+  "group": "Konami",
+  "platform": "Steam",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder (or alldata.psb.m). The games are inside M2's encrypted alldata archive, which RomExtract unpacks with the collection's key. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "castlevania advance"
+  ],
+  "expected": [
+    "Akumajou Dracula - Circle of the Moon (Japan) (Castlevania Advance Collection)",
+    "Akumajou Dracula XX (Japan) (Castlevania Advance Collection)",
+    "Castlevania (Europe) (Castlevania Advance Collection)",
+    "Castlevania - Akatsuki no Minuet (Japan) (Castlevania Advance Collection)",
+    "Castlevania - Aria of Sorrow (Europe) (En,Fr,De) (Castlevania Advance Collection)",
+    "Castlevania - Aria of Sorrow (USA) (Castlevania Advance Collection)",
+    "Castlevania - Byakuya no Concerto (Japan) (Castlevania Advance Collection)",
+    "Castlevania - Circle of the Moon (USA) (Castlevania Advance Collection)",
+    "Castlevania - Dracula X (USA) (Castlevania Advance Collection)",
+    "Castlevania - Harmony of Dissonance (Europe) (Castlevania Advance Collection)",
+    "Castlevania - Harmony of Dissonance (USA) (Castlevania Advance Collection)",
+    "Castlevania - Vampire's Kiss (Europe) (Castlevania Advance Collection)"
+  ],
+  "notes": "These GBA builds have their music removed (the collection plays it separately); No-Intro lists them as the collection's own versions, which is what they verify as. RED-Project links UPS patches that restore the audio. Turn off the GBA BIOS in your emulator to boot them."
+}

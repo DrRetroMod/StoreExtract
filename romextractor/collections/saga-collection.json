@@ -1,0 +1,22 @@
+{
+  "id": "saga-collection",
+  "title": "COLLECTION of SaGa FINAL FANTASY LEGEND",
+  "group": "Square Enix",
+  "platform": "Steam / Switch",
+  "source": "Install folder",
+  "how": "The Game Boy ROMs are inside the game's data files. Hashes from game-extraction-toolbox (MIT).",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "collection of saga",
+    "final fantasy legend"
+  ],
+  "expected": [
+    "Final Fantasy Legend II (World) (Collection of SaGa)",
+    "Final Fantasy Legend III (World) (Collection of SaGa)",
+    "Final Fantasy Legend, The (World) (Collection of SaGa)",
+    "Makai Toushi Sa-Ga (World) (Ja) (Rev 1) (Collection of SaGa)",
+    "Sa-Ga 2 - Hihou Densetsu (World) (Ja) (Rev 1) (Collection of SaGa)",
+    "Sa-Ga 3 - Jikuu no Hasha (World) (Ja) (Collection of SaGa)"
+  ]
+}

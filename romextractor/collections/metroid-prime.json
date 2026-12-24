@@ -1,0 +1,47 @@
+{
+  "id": "metroid-prime",
+  "title": "Metroid Prime (NES Metroid)",
+  "group": "Nintendo",
+  "platform": "GameCube disc",
+  "source": "Disc image (.iso / .rvz / .ciso)",
+  "how": "The NES emulator modules (NESPALemu.rel, NESPAL60emu.rel) hold Metroid packed with Namco's Famicom compressor, the same one Star Fox: Assault uses. It's unpacked and verified.",
+  "needs": [],
+  "status": "supported",
+  "match": [
+    "gm8e01",
+    "gm8p01",
+    "gm8j01",
+    "metroid prime"
+  ],
+  "expected": [
+    "Metroid (Europe)",
+    "Metroid (USA)"
+  ],
+  "notes": "Unlocked in-game with a Metroid Fusion save; the ROMs are always on the disc.",
+  "versions": [
+    {
+      "label": "Europe",
+      "ids": [
+        "GM8P01"
+      ],
+      "tested": true,
+      "found": "2/2"
+    },
+    {
+      "label": "USA",
+      "ids": [
+        "GM8E01"
+      ],
+      "tested": false,
+      "notes": "Not checked against a real disc yet; the list shown is the European one."
+    },
+    {
+      "label": "Japan",
+      "ids": [
+        "GM8J01"
+      ],
+      "tested": false,
+      "notes": "Not checked yet."
+    }
+  ]
+}

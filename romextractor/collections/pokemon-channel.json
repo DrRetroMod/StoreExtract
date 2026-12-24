@@ -1,0 +1,79 @@
+{
+  "title": "Pokémon Channel (Pokémon mini games)",
+  "group": "Nintendo",
+  "platform": "GameCube disc",
+  "source": "Disc image (.iso / .gcm)",
+  "how": "The Pokémon mini games playable on the in-game Pokémon mini are found inside the disc and verified. Which ones you get depends on the disc's region; until you scan one, the list shows every region's.",
+  "needs": [],
+  "status": "supported",
+  "match": [
+    "gpaj01",
+    "gpae01",
+    "gpap01",
+    "pokemon channel"
+  ],
+  "expected": [
+    "Pichu Bros. Mini (Japan)",
+    "Pokemon Party Mini - Baseline Judge (Europe) (GameCube)",
+    "Pokemon Party Mini - Baseline Judge (USA) (GameCube)",
+    "Pokemon Party Mini - Baseline Judge (Japan) (GameCube)",
+    "Pokemon Party Mini - Chansey's Dribble (Europe) (GameCube)",
+    "Pokemon Party Mini - Ricochet Dribble (USA) (GameCube)",
+    "Pokemon Party Mini - Ricochet Dribble (Japan) (GameCube)",
+    "Pokemon Party Mini - Pikachu's Rocket Start (Europe) (GameCube)",
+    "Pokemon Party Mini - Rocket Start (USA) (GameCube)",
+    "Pokemon Party Mini - Slowking's Judge (Europe) (GameCube)",
+    "Snorlax's Lunch Time (Europe) (GameCube)",
+    "Snorlax's Lunch Time (Japan) (GameCube)",
+    "Pokemon Puzzle Collection (USA) (GameCube Preview)",
+    "Pokemon Puzzle Collection (France) (GameCube Preview)",
+    "Pokemon Puzzle Collection (Germany) (GameCube Preview)",
+    "Pokemon Puzzle Collection (Japan) (GameCube)",
+    "Togepi no Daibouken (Japan) (Preview)",
+    "Pokemon Race Mini (Japan) (Preview)"
+  ],
+  "id": "pokemon-channel",
+  "bios": [
+    "Pokemon mini BIOS"
+  ],
+  "versions": [
+    {
+      "label": "Europe",
+      "ids": [
+        "GPAP01"
+      ],
+      "expected": [
+        "Pokemon Pinball Mini (USA, Europe, Australia) (Demo) (Pokemon Channel)",
+        "Lunch Time (Europe) (Demo) (Pokemon Channel)",
+        "Pokemon Party Mini - Baseline Judge (Europe) (GameCube)"
+      ],
+      "tested": true,
+      "found": "12 + Pokémon mini BIOS",
+      "notes": "The other 9 ROMs on the disc aren't in No-Intro. They are saved as unverified."
+    },
+    {
+      "label": "USA",
+      "ids": [
+        "GPAE01"
+      ],
+      "tested": false,
+      "notes": "Not checked against a real disc yet; the list shown is the European one."
+    },
+    {
+      "label": "Japan",
+      "ids": [
+        "GPAJ01"
+      ],
+      "tested": false,
+      "notes": "Not checked against a real disc yet; the list shown is the European one."
+    },
+    {
+      "label": "Australia",
+      "ids": [
+        "GPAU01"
+      ],
+      "tested": false,
+      "notes": "Not checked against a real disc yet; the list shown is the European one."
+    }
+  ]
+}

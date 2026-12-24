@@ -1,0 +1,15 @@
+{
+  "title": "SEGA Mega Drive & Genesis Classics (Steam)",
+  "group": "SEGA",
+  "platform": "Steam",
+  "source": "Steam install folder ('uncompressed ROMs' and 'data/*.pak')",
+  "how": "Both sets are handled: the plain .68K/.SGD/.SMD files and the encrypted PSCD .pak files (Steam key).",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "sega classics",
+    "uncompressed roms"
+  ],
+  "expected": [],
+  "id": "sega-genesis-classics-steam"
+}

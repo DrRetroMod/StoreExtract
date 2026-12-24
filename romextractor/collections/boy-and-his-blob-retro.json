@@ -1,0 +1,48 @@
+{
+  "id": "boy-and-his-blob-retro",
+  "title": "A Boy and His Blob: Retro Collection",
+  "group": "Ziggurat",
+  "platform": "Steam / Switch",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "boy and his blob"
+  ],
+  "expected": [
+    "Boy And His Blob (A Boy and His Blob: Retro Collection)",
+    "FushigiNaBlobby (A Boy and His Blob: Retro Collection)",
+    "Rescue of Princess Blobette (A Boy and His Blob: Retro Collection)"
+  ],
+  "known": [
+    {
+      "name": "Boy And His Blob (A Boy and His Blob: Retro Collection).nes",
+      "crc": "EAF3472F",
+      "size": 262160,
+      "md5": "48b467e35f7a30a6dae472d0255db30f",
+      "system": "nes"
+    },
+    {
+      "name": "Rescue of Princess Blobette (A Boy and His Blob: Retro Collection).nes",
+      "crc": "A14997F8",
+      "size": 262160,
+      "md5": "ef7b6e1c17662797aa272076b4cd93e4",
+      "system": "nes"
+    },
+    {
+      "name": "Boy And His Blob (A Boy and His Blob: Retro Collection).gb",
+      "crc": "526F43AD",
+      "size": 65536,
+      "md5": "6d9857f008022ec30769bb2546d88528",
+      "system": "gb"
+    },
+    {
+      "name": "FushigiNaBlobby (A Boy and His Blob: Retro Collection).gb",
+      "crc": "62C684CD",
+      "size": 65536,
+      "md5": "16330bc60255413f6b76399f80ecb01b",
+      "system": "gb"
+    }
+  ]
+}

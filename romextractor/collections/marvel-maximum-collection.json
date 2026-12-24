@@ -1,0 +1,75 @@
+{
+  "id": "marvel-maximum-collection",
+  "title": "MARVEL MaXimum Collection",
+  "group": "Other",
+  "platform": "Steam / Switch",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. Arcade games in it are not extracted. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "maximum collection",
+    "marvel maximum"
+  ],
+  "expected": [
+    "CaptainAmericaNES (MARVEL MaXimum Collection)",
+    "MaximumCarnageSNES (MARVEL MaXimum Collection)",
+    "SeparationAnxietySNES (MARVEL MaXimum Collection)",
+    "silversurfernes (MARVEL MaXimum Collection)",
+    "X-menArcadesRevengeGB (MARVEL MaXimum Collection)",
+    "X-menArcadesRevengeGG (MARVEL MaXimum Collection)",
+    "X-menArcadesRevengeSNES (MARVEL MaXimum Collection)"
+  ],
+  "known": [
+    {
+      "name": "CaptainAmericaNES (MARVEL MaXimum Collection).nes",
+      "crc": "74BC1E56",
+      "size": 262160,
+      "md5": "3d91dde48c3f5dda35ff19443f996e78",
+      "system": "nes"
+    },
+    {
+      "name": "MaximumCarnageSNES (MARVEL MaXimum Collection).sfc",
+      "crc": "9D840D0B",
+      "size": 2097152,
+      "md5": "76b4558ee02f046168bd9e6b3f2642e7",
+      "system": "snes"
+    },
+    {
+      "name": "SeparationAnxietySNES (MARVEL MaXimum Collection).sfc",
+      "crc": "B264F6D0",
+      "size": 3145728,
+      "md5": "ef390b5f9eb0c9ad3893a93cd4873f78",
+      "system": "snes"
+    },
+    {
+      "name": "X-menArcadesRevengeSNES (MARVEL MaXimum Collection).sfc",
+      "crc": "B07FFB8A",
+      "size": 1048576,
+      "md5": "7398d0bfc067e010e357486546fc47c5",
+      "system": "snes"
+    },
+    {
+      "name": "X-menArcadesRevengeGB (MARVEL MaXimum Collection).gb",
+      "crc": "1496A089",
+      "size": 131072,
+      "md5": "8a79409b2c768ffa3563a501d6db26fa",
+      "system": "gb"
+    },
+    {
+      "name": "X-menArcadesRevengeGG (MARVEL MaXimum Collection).gg",
+      "crc": "7CA0FB6B",
+      "size": 524288,
+      "md5": "c7850a354d01346af335667d68beac60",
+      "system": "gg"
+    },
+    {
+      "name": "silversurfernes (MARVEL MaXimum Collection).nes",
+      "crc": "221541E2",
+      "size": 393232,
+      "md5": "83c55ad48cf98b313ea121f9adacf126",
+      "system": "nes"
+    }
+  ],
+  "notes": "Not handled: 065-a01.6f, 065-a02.9d, 065-a03.9f, 065-a06.1f, 065-a07.16l, 065-a08.15l, 065-a09.2h, 065-a10.2l, 065-a11.1l, 065-a12.1h, 065-eaa04.10d, 065-eaa05.10f."
+}

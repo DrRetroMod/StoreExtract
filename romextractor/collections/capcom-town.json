@@ -1,0 +1,186 @@
+{
+  "id": "capcom-town",
+  "title": "Capcom Town",
+  "group": "Capcom",
+  "platform": "Steam / web",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "capcom town"
+  ],
+  "expected": [
+    "1942 (Japan, USA) (En)",
+    "2010 Street Fighter (Japan) (Capcom Town)",
+    "Breath of Fire (USA) (Capcom Town)",
+    "Breath of Fire - Ryuu no Senshi (Japan)",
+    "Breath of Fire II (USA) (Capcom Town)",
+    "Breath of Fire II - Shimei no Ko (Japan)",
+    "Captain Commando (Japan)",
+    "Captain Commando (USA) (Capcom Town)",
+    "Chou Makaimura (Japan)",
+    "Demon's Blazon - Makaimura Monshou Hen (Japan)",
+    "Demon's Crest (USA) (Capcom Town)",
+    "Destiny of an Emperor (USA) (Capcom Town)",
+    "Final Fight (Japan) (Capcom Town)",
+    "Final Fight (USA) (Capcom Town)",
+    "Gargoyle's Quest II (USA) (Capcom Town)",
+    "Ghosts'n Goblins (USA) (Capcom Town)",
+    "King of Dragons (USA) (Capcom Town)",
+    "King of Dragons, The (Japan) (Capcom Town)",
+    "Magic Sword (Japan)",
+    "Magic Sword (USA) (Capcom Town)",
+    "Makaimura (Japan)",
+    "Mega Man (USA) (Capcom Town)",
+    "Mega Man 2 (USA) (Capcom Town)",
+    "Mega Man 3 (World) (Mega Man Legacy Collection)",
+    "Mega Man Soccer (USA) (Capcom Town)",
+    "Mega Man X (USA) (Capcom Town)",
+    "Mighty Final Fight (Japan)",
+    "Mighty Final Fight (USA) (Capcom Town)",
+    "Red Arremer II (Japan) (Capcom Town)",
+    "Rockman (Japan) (Capcom Town)",
+    "Rockman 2 (Japan) (Capcom Town)",
+    "Rockman 3 - Dr. Wily no Saigo! (Japan)",
+    "Rockman X (Japan)",
+    "Rockman's Soccer (Japan)",
+    "Street Fighter 2010 - The Final Fight (USA) (Capcom Town)",
+    "Street Fighter Alpha 2 (USA) (Capcom Town)",
+    "Street Fighter II (Japan) (Capcom Town)",
+    "Street Fighter II (USA) (Capcom Town)",
+    "Street Fighter Zero 2 (Japan)",
+    "Super Ghouls 'N Ghosts (USA) (Capcom Town)",
+    "Super Street Fighter II (USA) (Capcom Town)",
+    "Super Street Fighter II - The New Challengers (Japan) (Capcom Town)",
+    "Tenchi o Kurau (Japan) (Rev 1)"
+  ],
+  "known": [
+    {
+      "name": "Destiny of an Emperor (USA) (Capcom Town).nes",
+      "crc": "D3A2FDFC",
+      "size": 262160,
+      "md5": "383c70445c3f560d749e8b60c6e6b8e2",
+      "system": "nes"
+    },
+    {
+      "name": "2010 Street Fighter (Japan) (Capcom Town).nes",
+      "crc": "A0B70014",
+      "size": 262160,
+      "md5": "6a40b25801b5ff3642e4c2a224761fcf",
+      "system": "nes"
+    },
+    {
+      "name": "Street Fighter 2010 - The Final Fight (USA) (Capcom Town).nes",
+      "crc": "DA80B22A",
+      "size": 262160,
+      "md5": "22e2ac7e01cc12ca53b0efb84f931c8c",
+      "system": "nes"
+    },
+    {
+      "name": "Super Ghouls 'N Ghosts (USA) (Capcom Town).sfc",
+      "crc": "0AE1B52F",
+      "size": 1048576,
+      "md5": "2ec154d3429237011cc87b9c7d5005b5",
+      "system": "snes"
+    },
+    {
+      "name": "Magic Sword (USA) (Capcom Town).sfc",
+      "crc": "0A4FF7DE",
+      "size": 1048576,
+      "md5": "6391b1dfc518f195d6403477f40888c7",
+      "system": "snes"
+    },
+    {
+      "name": "Red Arremer II (Japan) (Capcom Town).nes",
+      "crc": "5CFC245F",
+      "size": 262160,
+      "md5": "852bf013946d8fe0a13e8c2bafc29fe4",
+      "system": "nes"
+    },
+    {
+      "name": "Gargoyle's Quest II (USA) (Capcom Town).nes",
+      "crc": "5F97B4F6",
+      "size": 262160,
+      "md5": "01512d10a3043ec33101f7f8ddbfa427",
+      "system": "nes"
+    },
+    {
+      "name": "King of Dragons, The (Japan) (Capcom Town).sfc",
+      "crc": "2B87FB65",
+      "size": 2097152,
+      "md5": "bb2013bebb20b86ce47a4b61680f27dd",
+      "system": "snes"
+    },
+    {
+      "name": "King of Dragons (USA) (Capcom Town).sfc",
+      "crc": "369BDD55",
+      "size": 2097152,
+      "md5": "58abed7fe88cb8c98db24b105a690a4a",
+      "system": "snes"
+    },
+    {
+      "name": "Breath of Fire (USA) (Capcom Town).sfc",
+      "crc": "45A4D2FD",
+      "size": 1572864,
+      "md5": "e2c9d685506d96e5d293a404f6ede2d6",
+      "system": "snes"
+    },
+    {
+      "name": "Mighty Final Fight (USA) (Capcom Town).nes",
+      "crc": "58AFFC5A",
+      "size": 262160,
+      "md5": "27ece5d056a02ce8e87d942d73342d48",
+      "system": "nes"
+    },
+    {
+      "name": "Super Street Fighter II - The New Challengers (Japan) (Capcom Town).sfc",
+      "crc": "DBA85371",
+      "size": 4194304,
+      "md5": "0723f8438fd2a3fcc4b3914962342dc3",
+      "system": "snes"
+    },
+    {
+      "name": "Super Street Fighter II (USA) (Capcom Town).sfc",
+      "crc": "37616557",
+      "size": 4194304,
+      "md5": "47009a634e1df642d70da5181a139adf",
+      "system": "snes"
+    },
+    {
+      "name": "Demon's Crest (USA) (Capcom Town).sfc",
+      "crc": "2F43D488",
+      "size": 2097152,
+      "md5": "bf916a82f2c4ca1f969bddd7ea4b83b6",
+      "system": "snes"
+    },
+    {
+      "name": "Breath of Fire II (USA) (Capcom Town).sfc",
+      "crc": "337A3E7A",
+      "size": 3145728,
+      "md5": "750d3ea694129b612a56bafc46d74ca4",
+      "system": "snes"
+    },
+    {
+      "name": "Captain Commando (USA) (Capcom Town).sfc",
+      "crc": "2DAE6014",
+      "size": 2097152,
+      "md5": "d02346e720d810cd6c61ff37faf5df20",
+      "system": "snes"
+    },
+    {
+      "name": "Street Fighter Alpha 2 (USA) (Capcom Town).sfc",
+      "crc": "2EA8BA05",
+      "size": 4194304,
+      "md5": "c806acb3fe969b90a7789498175a1029",
+      "system": "snes"
+    },
+    {
+      "name": "Mega Man Soccer (USA) (Capcom Town).sfc",
+      "crc": "A59A38D2",
+      "size": 1310720,
+      "md5": "5d4c797b8b7a7df2a998b1ae2251c72c",
+      "system": "snes"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "DOOM 64",
+  "group": "id Software",
+  "platform": "Epic Games (Nightdive remaster)",
+  "source": "—",
+  "how": "This is a native PC remaster, not an emulated cartridge. There is no Nintendo 64 ROM to extract; the game data (DOOM64.WAD) is the remaster's own format.",
+  "needs": [],
+  "status": "not-a-rom",
+  "match": [
+    "doom64",
+    "doom 64"
+  ],
+  "expected": [],
+  "id": "doom-64"
+}

@@ -1,0 +1,39 @@
+{
+  "title": "NEOGEO POCKET COLOR SELECTION Vol. 2",
+  "group": "SNK",
+  "platform": "Steam",
+  "source": "Steam install folder",
+  "how": "As Vol. 1: plain ROM files plus the BIOS in Data/game/SNK/NGPC.",
+  "needs": [],
+  "status": "supported",
+  "versions": [
+    {
+      "label": "Steam",
+      "ids": [],
+      "tested": true,
+      "found": "15/15 + 2 BIOS"
+    }
+  ],
+  "match": [
+    "neogeo pocket color selection"
+  ],
+  "bios": ["Neo Geo Pocket BIOS", "Neo Geo Pocket Color BIOS"],
+  "expected": [
+    "Baseball Stars Color",
+    "Big Bang Pro Wrestling",
+    "Biomotor Unitron",
+    "Biomotor Unitron (USA, Europe)",
+    "Ganbare Neo Poke-kun (Kari) (Japan)",
+    "King of Fighters, The - Battle de Paradise (Japan)",
+    "NeoGeo Cup '98 Plus Color - Pocket Sports Series (World) (En,Ja)",
+    "Pocket Tennis Color - Pocket Sports Series",
+    "Puzzle Link 2 (USA, Europe)",
+    "Rockman - Battle & Fighters",
+    "SNK vs. Capcom - Card Fighters' Clash - Capcom Version (USA, Europe)",
+    "SNK vs. Capcom - Card Fighters' Clash - SNK Version (USA, Europe)",
+    "SNK vs. Capcom - Gekitotsu Card Fighters - Capcom Supporter Version (Japan)",
+    "SNK vs. Capcom - Gekitotsu Card Fighters - SNK Supporter Version (Japan)",
+    "Tsunagete Pon! 2 (Japan)"
+  ],
+  "id": "ngpc-selection-2"
+}

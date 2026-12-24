@@ -1,0 +1,43 @@
+{
+  "id": "mega-man-battle-network-lc2",
+  "title": "Mega Man Battle Network Legacy Collection Vol. 2",
+  "group": "Capcom",
+  "platform": "Steam",
+  "source": "Install folder",
+  "how": "The GBA games are zip archives named exe*.dat in exe/data, which RomExtract opens. Hashes from game-extraction-toolbox (MIT).",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "battlenetwork_legacycollection_vol2"
+  ],
+  "expected": [
+    "Megaman - Battle Network 4 - Blue Moon (USA)",
+    "Megaman - Battle Network 4 - Red Sun (USA)",
+    "Megaman - Battle Network 5 - Team Colonel (USA)",
+    "Megaman - Battle Network 5 - Team Protoman (USA)",
+    "Megaman - Battle Network 6 - Cybeast Falzar (USA)",
+    "MegaMan Battle Network 6 Cybeast Gregar (Mega Man Battle Network Legacy Collection Vol. 2)",
+    "Rockman EXE 4 - Tournament Blue Moon (Japan) (Rev 1)",
+    "Rockman EXE 4 - Tournament Red Sun (Japan) (Rev 1)",
+    "Rockman EXE 5 - Team of Blues (Japan)",
+    "Rockman EXE 5 - Team of Colonel (Japan)",
+    "Rockman EXE 6 - Dennoujuu Falzar (Japan)",
+    "RockMan.EXE 6 Tournament Cyber Beast Glaga (Mega Man Battle Network Legacy Collection Vol. 2)"
+  ],
+  "known": [
+    {
+      "name": "MegaMan Battle Network 6 Cybeast Gregar (Mega Man Battle Network Legacy Collection Vol. 2).gba",
+      "crc": "18792D11",
+      "size": 8388608,
+      "md5": null,
+      "system": "gba"
+    },
+    {
+      "name": "RockMan.EXE 6 Tournament Cyber Beast Glaga (Mega Man Battle Network Legacy Collection Vol. 2).gba",
+      "crc": "EEDF8D4C",
+      "size": 8388608,
+      "md5": null,
+      "system": "gba"
+    }
+  ]
+}

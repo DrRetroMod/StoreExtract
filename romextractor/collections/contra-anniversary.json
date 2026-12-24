@@ -1,0 +1,67 @@
+{
+  "id": "contra-anniversary",
+  "title": "Contra Anniversary Collection",
+  "group": "Konami",
+  "platform": "Steam / GOG",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder (or alldata.psb.m). The console games are inside M2's encrypted alldata archive, which RomExtract unpacks with the collection's key. The arcade Contra in game.exe is not extracted. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "contra anniversary"
+  ],
+  "expected": [
+    "Contra (World) (Contra Anniversary Collection)",
+    "Contra - Hard Corps (USA) (Contra Anniversary Collection)",
+    "Contra - The Hard Corps (Japan) (Contra Anniversary Collection)",
+    "Contra III - The Alien Wars (World) (Contra Anniversary Collection)",
+    "Contra Spirits (World) (Contra Anniversary Collection)",
+    "famicom_Contra (Contra Anniversary Collection)",
+    "famicom_SuperContra (Contra Anniversary Collection)",
+    "nes_Contra (Contra Anniversary Collection)",
+    "nes_ProbotectorII (Contra Anniversary Collection)",
+    "nes_SuperC (Contra Anniversary Collection)",
+    "Operation C (World) (Contra Anniversary Collection)",
+    "Probotector (Europe) (En,Fr,De) (60 Hz) (Contra Anniversary Collection)",
+    "Probotector (Europe) (En,Fr,De) (Contra Anniversary Collection)",
+    "Probotector (World) (Contra Anniversary Collection)",
+    "Super Probotector - Alien Rebels (World) (Contra Anniversary Collection)"
+  ],
+  "known": [
+    {
+      "name": "famicom_Contra (Contra Anniversary Collection).nes",
+      "crc": "B5213EA4",
+      "size": 262160,
+      "md5": "bad34f8e2a18764b32658295c0e55a52",
+      "system": "nes"
+    },
+    {
+      "name": "famicom_SuperContra (Contra Anniversary Collection).nes",
+      "crc": "6C2DC643",
+      "size": 262160,
+      "md5": "aa05571a1c7d5eec12e08ecdd22d3de6",
+      "system": "nes"
+    },
+    {
+      "name": "nes_Contra (Contra Anniversary Collection).nes",
+      "crc": "4652AE6D",
+      "size": 131088,
+      "md5": "18b546346d1f28673df188332399eb30",
+      "system": "nes"
+    },
+    {
+      "name": "nes_ProbotectorII (Contra Anniversary Collection).nes",
+      "crc": "233BE961",
+      "size": 262160,
+      "md5": "73d166bf4d97cf45279298d73998b7de",
+      "system": "nes"
+    },
+    {
+      "name": "nes_SuperC (Contra Anniversary Collection).nes",
+      "crc": "4633BCCE",
+      "size": 262160,
+      "md5": "371060e1d5374cd45540332514420acb",
+      "system": "nes"
+    }
+  ]
+}

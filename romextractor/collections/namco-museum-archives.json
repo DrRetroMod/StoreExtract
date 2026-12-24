@@ -1,0 +1,13 @@
+{
+  "id": "namco-museum-archives",
+  "title": "Namco Museum Archives Vol. 1 & 2",
+  "group": "Namco",
+  "platform": "Steam",
+  "source": "Install folder (alldata.psb.m and alldata.bin)",
+  "how": "The NES games are inside M2's encrypted alldata archive, which RomExtract unpacks with the collection's key (from the RED-Project wiki) and matches by hash. Scan one volume's folder at a time.",
+  "needs": [],
+  "status": "untested",
+  "match": ["namco museum archives", "namco_museum_archives"],
+  "expected": [],
+  "notes": "No checklist yet: RED-Project has no DAT for these volumes, so found games are listed by their hash matches. The two new games (Pac-Man Championship Edition, Gaplus) are not in No-Intro and come out unverified."
+}

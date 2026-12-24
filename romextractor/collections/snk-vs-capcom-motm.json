@@ -1,0 +1,25 @@
+{
+  "title": "SNK VS. CAPCOM: THE MATCH OF THE MILLENNIUM",
+  "group": "SNK",
+  "platform": "Steam",
+  "source": "Steam install folder",
+  "how": "The ROM and the NGPC BIOS are plain files in Data/game/SNK/NGPC.",
+  "needs": [],
+  "status": "supported",
+  "versions": [
+    {
+      "label": "Steam",
+      "ids": [],
+      "tested": true,
+      "found": "1/1"
+    }
+  ],
+  "match": [
+    "match of the millennium"
+  ],
+  "bios": ["Neo Geo Pocket Color BIOS"],
+  "expected": [
+    "SNK vs. Capcom - The Match of the Millennium"
+  ],
+  "id": "snk-vs-capcom-motm"
+}

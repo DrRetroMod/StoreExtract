@@ -1,0 +1,18 @@
+{
+  "id": "bubsy-two-fur",
+  "title": "Bubsy Two-Fur",
+  "group": "Atari",
+  "platform": "Steam",
+  "source": "Install folder",
+  "how": "The SNES ROMs are stored as plain files (bubsy_1, bubsy_2). Offsets and checksums from game-extraction-toolbox (MIT).",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "bubsy"
+  ],
+  "expected": [
+    "Bubsy in - Claws Encounters of the Furred Kind (World) (Steam)",
+    "Bubsy II (World) (Steam)"
+  ],
+  "notes": ""
+}

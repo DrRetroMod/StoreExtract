@@ -1,0 +1,33 @@
+{
+  "id": "jaws-retro",
+  "title": "Jaws Retro Collection",
+  "group": "Other",
+  "platform": "Steam / Switch",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "jaws"
+  ],
+  "expected": [
+    "Jaws (Jaws Retro Collection)",
+    "JawsEE (Jaws Retro Collection)"
+  ],
+  "known": [
+    {
+      "name": "Jaws (Jaws Retro Collection).nes",
+      "crc": "3704DC46",
+      "size": 65552,
+      "md5": "458f741fb3ac8f0bde60ad0df25b42a9",
+      "system": "nes"
+    },
+    {
+      "name": "JawsEE (Jaws Retro Collection).nes",
+      "crc": "3EA0D8A6",
+      "size": 196624,
+      "md5": "7f4f773541fe70867f991b49e7f8563a",
+      "system": "nes"
+    }
+  ]
+}

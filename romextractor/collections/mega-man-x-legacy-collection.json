@@ -1,0 +1,109 @@
+{
+  "id": "mega-man-x-legacy-collection",
+  "title": "Mega Man X Legacy Collection",
+  "group": "Capcom",
+  "platform": "Steam",
+  "source": "RXC1.exe from the install folder",
+  "how": "The SNES Mega Man X 1–3 (US and Japanese) are cut out of RXC1.exe. X4 is a PlayStation game and isn't stored as a ROM. Offsets and checksums from game-extraction-toolbox (MIT).",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "mega man x legacy",
+    "rxc1.exe"
+  ],
+  "expected": [
+    "Rockman X (World) (Ja) (Mega Man X Legacy Collection)",
+    "Rockman X2 (World) (Ja) (Mega Man X Legacy Collection)",
+    "Rockman X3 (World) (Ja) (Mega Man X Legacy Collection)",
+    "Mega Man X (World) (En) (Mega Man X Legacy Collection)",
+    "Mega Man X2 (World) (En) (Mega Man X Legacy Collection)",
+    "Mega Man X3 (World) (En) (Mega Man X Legacy Collection)"
+  ],
+  "notes": "Only the Steam build of RXC1.exe (24034944 bytes) is described; other builds aren't recognised by this table.",
+  "splices": [
+    {
+      "file": "RXC1.exe",
+      "size": 24034944,
+      "games": [
+        {
+          "name": "Rockman X (World) (Ja) (Mega Man X Legacy Collection)",
+          "system": "snes",
+          "crc": "94CA42BF",
+          "size": 1572864,
+          "header": "",
+          "sections": [
+            [
+              "0xB8C4E0",
+              "0x180000"
+            ]
+          ]
+        },
+        {
+          "name": "Rockman X2 (World) (Ja) (Mega Man X Legacy Collection)",
+          "system": "snes",
+          "crc": "011E5068",
+          "size": 1572864,
+          "header": "",
+          "sections": [
+            [
+              "0xF8C4E0",
+              "0x180000"
+            ]
+          ]
+        },
+        {
+          "name": "Rockman X3 (World) (Ja) (Mega Man X Legacy Collection)",
+          "system": "snes",
+          "crc": "741AB27B",
+          "size": 2097152,
+          "header": "",
+          "sections": [
+            [
+              "0x128C4E0",
+              "0x200000"
+            ]
+          ]
+        },
+        {
+          "name": "Mega Man X (World) (En) (Mega Man X Legacy Collection)",
+          "system": "snes",
+          "crc": "97A10846",
+          "size": 1572864,
+          "header": "",
+          "sections": [
+            [
+              "0xD8C4E0",
+              "0x180000"
+            ]
+          ]
+        },
+        {
+          "name": "Mega Man X2 (World) (En) (Mega Man X Legacy Collection)",
+          "system": "snes",
+          "crc": "8972DF65",
+          "size": 1572864,
+          "header": "",
+          "sections": [
+            [
+              "0x110C4E0",
+              "0x180000"
+            ]
+          ]
+        },
+        {
+          "name": "Mega Man X3 (World) (En) (Mega Man X Legacy Collection)",
+          "system": "snes",
+          "crc": "1ACB643D",
+          "size": 2097152,
+          "header": "",
+          "sections": [
+            [
+              "0x148C4E0",
+              "0x200000"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

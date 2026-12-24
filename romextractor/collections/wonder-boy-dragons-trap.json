@@ -1,0 +1,18 @@
+{
+  "title": "Wonder Boy: The Dragon's Trap",
+  "group": "SEGA",
+  "platform": "Epic Games / Steam",
+  "source": "Install folder",
+  "how": "The original Master System ROM ships inside the install folder and is verified.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "dragon's trap",
+    "wonder boy",
+    "wb3"
+  ],
+  "expected": [
+    "Wonder Boy III - The Dragon's Trap (World) (Digital)"
+  ],
+  "id": "wonder-boy-dragons-trap"
+}

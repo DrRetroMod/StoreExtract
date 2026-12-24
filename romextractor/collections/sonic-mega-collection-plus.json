@@ -1,0 +1,57 @@
+{
+  "title": "Sonic Mega Collection Plus",
+  "group": "SEGA",
+  "platform": "PS2 / Xbox / PC",
+  "source": "The game disc (PS2 .iso/.chd, Xbox, PC), or PCSX2 save states",
+  "how": "Add the disc image or its files. The ROMs are .CPT files in MDROM, MDROM_EU, MDROM_US and GGROM; RomExtract decrypts them (Blowfish, key in each file's header) and decompresses them (SEGA PRS).",
+  "needs": [],
+  "notes": "The Sonic & Knuckles lock-on combinations are stored already joined (KNU_P1, KNU_P2 and KNU_P3.CPT).",
+  "status": "supported",
+  "match": [
+    "mega collection plus",
+    "sonic mega collection plus"
+  ],
+  "expected": [
+    "Dr. Robotnik's Mean Bean Machine (USA, Europe)",
+    "Sonic Blast (World)",
+    "Sonic Chaos (USA, Europe, Brazil) (En)",
+    "Sonic Drift (Japan) (En)",
+    "Sonic Labyrinth (World)",
+    "Sonic The Hedgehog (World) (Rev A)",
+    "Comix Zone (Europe) (En,Fr,De,Es)",
+    "Dr. Robotnik's Mean Bean Machine (Europe)",
+    "Flicky (USA, Europe)",
+    "Ooze, The (Europe)",
+    "Ristar (USA, Europe) (Beta)",
+    "Sonic & Knuckles (World)",
+    "Sonic & Knuckles + Sonic The Hedgehog (USA, Europe) (Lock-on Combination)",
+    "Sonic & Knuckles + Sonic The Hedgehog 2 (World) (Rev A) (Lock-On)",
+    "Sonic & Knuckles + Sonic The Hedgehog 3 (USA) (Lock-On)",
+    "Sonic 3 (Europe)",
+    "Sonic 3D Blast (USA, Europe, Korea) (En)",
+    "Sonic Spinball (Europe)",
+    "Sonic The Hedgehog (World) (Sonic Mega Collection)",
+    "Sonic The Hedgehog 2 (World) (Rev A) (Sonic Mega Collection)"
+  ],
+  "bios": [
+    "Sonic & Knuckles Sonic 2 patch ROM"
+  ],
+  "id": "sonic-mega-collection-plus",
+  "versions": [
+    {
+      "label": "Europe (PS2)",
+      "ids": [
+        "SLES-*"
+      ],
+      "tested": true
+    },
+    {
+      "label": "USA (PS2)",
+      "ids": [
+        "SLUS-*"
+      ],
+      "tested": false,
+      "notes": "Not checked against a real disc yet; the list shown is the European one."
+    }
+  ]
+}

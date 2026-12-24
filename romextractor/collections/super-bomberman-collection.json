@@ -1,0 +1,113 @@
+{
+  "id": "super-bomberman-collection",
+  "title": "Super Bomberman Collection",
+  "group": "Konami",
+  "platform": "Steam / Switch",
+  "source": "Install folder",
+  "how": "Each game file is a small wrapper (name + length + ROM), which RomExtract opens. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "bomberman collection"
+  ],
+  "expected": [
+    "Bomberman (Super Bomberman Collection)",
+    "Bomberman 2 (Super Bomberman Collection)",
+    "Super Bomberman 2.jp (Super Bomberman Collection)",
+    "Super Bomberman 2.us (Super Bomberman Collection)",
+    "Super Bomberman 3.eu (Super Bomberman Collection)",
+    "Super Bomberman 3.jp (Super Bomberman Collection)",
+    "Super Bomberman 4.jp (Super Bomberman Collection)",
+    "Super Bomberman 4.us (Super Bomberman Collection)",
+    "Super Bomberman 5.jp (Super Bomberman Collection)",
+    "Super Bomberman 5.us (Super Bomberman Collection)",
+    "Super Bomberman.jp (Super Bomberman Collection)",
+    "Super Bomberman.us (Super Bomberman Collection)"
+  ],
+  "known": [
+    {
+      "name": "Bomberman (Super Bomberman Collection).nes",
+      "crc": "0344672E",
+      "size": 40976,
+      "md5": "e38d7f0a8e42e422e906b15f2329855b",
+      "system": "nes"
+    },
+    {
+      "name": "Bomberman 2 (Super Bomberman Collection).nes",
+      "crc": "506240E2",
+      "size": 131088,
+      "md5": "aefd486e8853b53295b42eca52da4e32",
+      "system": "nes"
+    },
+    {
+      "name": "Super Bomberman.jp (Super Bomberman Collection).sfc",
+      "crc": "BD966092",
+      "size": 1048576,
+      "md5": "86f145861400641dd5631a26874779eb",
+      "system": "snes"
+    },
+    {
+      "name": "Super Bomberman.us (Super Bomberman Collection).sfc",
+      "crc": "B9108D2A",
+      "size": 1048576,
+      "md5": "826d51b2028108cc8708dad3a8002187",
+      "system": "snes"
+    },
+    {
+      "name": "Super Bomberman 2.jp (Super Bomberman Collection).sfc",
+      "crc": "89CDF520",
+      "size": 2097152,
+      "md5": "7e37f5583342b63b98664edf5d6a38e6",
+      "system": "snes"
+    },
+    {
+      "name": "Super Bomberman 2.us (Super Bomberman Collection).sfc",
+      "crc": "1D03978A",
+      "size": 2097152,
+      "md5": "8a77e035ea41894c2f74217a1c3d1853",
+      "system": "snes"
+    },
+    {
+      "name": "Super Bomberman 3.jp (Super Bomberman Collection).sfc",
+      "crc": "896AF562",
+      "size": 2097152,
+      "md5": "ac27400022a5f707e580ce7bb8fa5930",
+      "system": "snes"
+    },
+    {
+      "name": "Super Bomberman 3.eu (Super Bomberman Collection).sfc",
+      "crc": "9F40AAA3",
+      "size": 2097152,
+      "md5": "919eecb8b443e3948223a5f865819287",
+      "system": "snes"
+    },
+    {
+      "name": "Super Bomberman 4.jp (Super Bomberman Collection).sfc",
+      "crc": "1B4B05C1",
+      "size": 4194304,
+      "md5": "a8d9fd0109c3ee2bdbd219819ad1eb09",
+      "system": "snes"
+    },
+    {
+      "name": "Super Bomberman 4.us (Super Bomberman Collection).sfc",
+      "crc": "4DC7D0D3",
+      "size": 4194304,
+      "md5": "390fbd3349b4b763dbc365dab718f9cb",
+      "system": "snes"
+    },
+    {
+      "name": "Super Bomberman 5.jp (Super Bomberman Collection).sfc",
+      "crc": "4834FBBD",
+      "size": 4194304,
+      "md5": "1e4b0a1905a949d4911a0d29b553e178",
+      "system": "snes"
+    },
+    {
+      "name": "Super Bomberman 5.us (Super Bomberman Collection).sfc",
+      "crc": "C25AB56A",
+      "size": 4194304,
+      "md5": "bf19b8012b3e43b111cc05f9481b72ae",
+      "system": "snes"
+    }
+  ]
+}

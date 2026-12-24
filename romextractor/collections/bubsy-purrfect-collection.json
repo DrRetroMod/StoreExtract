@@ -1,0 +1,66 @@
+{
+  "id": "bubsy-purrfect-collection",
+  "title": "Bubsy: The Purrfect Collection",
+  "group": "Atari",
+  "platform": "Steam",
+  "source": "Install folder",
+  "how": "Point RomExtract at the install folder. The ROMs are stored as files (some inside archives) and are matched by hash. Hashes from RED-Project.",
+  "needs": [],
+  "status": "untested",
+  "match": [
+    "purrfect"
+  ],
+  "expected": [
+    "Bubsy1GEN (Bubsy: The Purrfect Collection)",
+    "Bubsy1SNES (Bubsy: The Purrfect Collection)",
+    "Bubsy2GB (Bubsy: The Purrfect Collection)",
+    "Bubsy2GEN (Bubsy: The Purrfect Collection)",
+    "Bubsy2SNES (Bubsy: The Purrfect Collection)",
+    "BubsyJP (Bubsy: The Purrfect Collection)"
+  ],
+  "known": [
+    {
+      "name": "Bubsy1SNES (Bubsy: The Purrfect Collection).sfc",
+      "crc": "2526FD7A",
+      "size": 2097152,
+      "md5": "da9e1ba86705de2a09dbed9c69e0bced",
+      "system": "snes"
+    },
+    {
+      "name": "BubsyJP (Bubsy: The Purrfect Collection).sfc",
+      "crc": "2CCF2681",
+      "size": 2097152,
+      "md5": "acef13f027de29098660d7b9ce4366f5",
+      "system": "snes"
+    },
+    {
+      "name": "Bubsy1GEN (Bubsy: The Purrfect Collection).md",
+      "crc": "92ED7344",
+      "size": 2097152,
+      "md5": "eadd7ba6a8e3afad2b7da85d52a44970",
+      "system": "md"
+    },
+    {
+      "name": "Bubsy2GB (Bubsy: The Purrfect Collection).gb",
+      "crc": "52436A3D",
+      "size": 262144,
+      "md5": "3a26bd9e9e3bf4f52b4803934071f71d",
+      "system": "gb"
+    },
+    {
+      "name": "Bubsy2GEN (Bubsy: The Purrfect Collection).md",
+      "crc": "0C3EB60D",
+      "size": 2097152,
+      "md5": "dbc476a44579ae16799d5d52cffb48bb",
+      "system": "md"
+    },
+    {
+      "name": "Bubsy2SNES (Bubsy: The Purrfect Collection).sfc",
+      "crc": "DA10BCA5",
+      "size": 2097152,
+      "md5": "bf457c617fe0fa2ede2c51afe011a28c",
+      "system": "snes"
+    }
+  ],
+  "notes": "Not handled: Bubsy 3D - Furbitten Planet.bin, BubsyJAG.j64."
+}
