@@ -1,51 +1,5 @@
 {
-  "animal-crossing-gc": {
-    "96a6735463b016fc6d70854c6c4dc470993eec24": "GBA multiboot 1 (English, Europe)",
-    "3535dd2b83aacfb3f11e6795bfc6a3db951544a8": "GBA multiboot 2 (English, Europe)",
-    "280ad49d317178580a0fac2e4d6044a91378e8a9": "GBA multiboot 3 (English, Europe)",
-    "1153e114c2fb4f222f5366f87cbdf347d853a92a": "GBA multiboot 4 (English, Europe)",
-    "11ff94bd9da73138d91f609a8471cbd8ec39e4a2": "GBA multiboot 1 (French, Europe)",
-    "1b13ba33b0f27962eb29e0a03fbf15ba2dc14061": "GBA multiboot 2 (French, Europe)",
-    "4adf6987837fa3d7663ac1852ece19d4f39dcf84": "GBA multiboot 3 (French, Europe)",
-    "3f89108d0da89aca0d3bec403b31f63c8d11eceb": "GBA multiboot 4 (French, Europe)",
-    "6fa85a93229c13451ab23461532dff706676a2ca": "GBA multiboot 1 (German, Europe)",
-    "1f825e31fe3a14846b927804bb9344cc9717dd89": "GBA multiboot 2 (German, Europe)",
-    "f9a40a95f1d6165fc8a313120c6dea97b8c17c41": "GBA multiboot 3 (German, Europe)",
-    "9a1d68931ddb2a34da8186aef53c85b2d56fec11": "GBA multiboot 4 (German, Europe)",
-    "38d3e26e99b543b45e1f2eefbc95a63f32275e4b": "GBA multiboot 1 (Italian, Europe)",
-    "6075bcb01952fbac68142a9928c2b43033397c42": "GBA multiboot 2 (Italian, Europe)",
-    "5f9c4960b64a2d9a15fd04c214817014b915bcc9": "GBA multiboot 3 (Italian, Europe)",
-    "56e6f39cdc0dea504c0659c94cd7b2f73538f30d": "GBA multiboot 4 (Italian, Europe)",
-    "29e3ba69c1e62697db3d3829361c9681f8f1dc1d": "GBA multiboot 1 (Spanish, Europe)",
-    "389e6ced30b2656e6dec9e8a94e20c7c3f716e72": "GBA multiboot 2 (Spanish, Europe)",
-    "585d31d75116d372139507a597df54714e6b8224": "GBA multiboot 3 (Spanish, Europe)",
-    "9d8f5c3916277db163c480a3df864bea357286ba": "GBA multiboot 4 (Spanish, Europe)",
-    "311cba745b56b5bc49fb88bfc9f355db18f4db9a": "Famicom Disk System BIOS"
-  },
-  "pokemon-channel": {
-    "578845d9d2f36315afebafdcb4c9c2c2321bb8b5": "Snorlax's Lunch Time (en-pch version)",
-    "c1d40f9aa823d5699b23977a8ee027a6a71f0135": "Party Mini (pch, ROM 3)",
-    "29672641c3dc509abdc3670ca5c2532c386ad3f6": "Party Mini (pch, ROM 4)",
-    "0d757403ecd6d2a7fa9b050d6b522d42c86cae70": "Party Mini (en-pch, ROM 2)",
-    "eec262d20e53128a576a4750b441079b424edd59": "Party Mini (en-pch, ROM 3)",
-    "e4ee3ebb77ea9fcc0afcd7b186e4722f520081da": "Party Mini (en-pch, ROM 4)",
-    "d374d4dcc79291ecc3168e167207019ef88f843e": "Puzzle Collection Petit (pch version)",
-    "91b85294a67e734bbc9bd1b12eb8147c60601c3f": "Puzzle Collection Petit (French)",
-    "a5e03280d8c1f7a811b85cdc6ef5ed917f16625c": "Puzzle Collection Petit (German)"
-  },
-  "kirby-dream-collection": {
-    "501f7de781b7689ab05fed956c4b65c4affc174c": "Kirby's Dream Land 3 (USA)"
-  },
-  "pokemon-box": {
-    "414ac6ea6b703d927590b7192ccf1b88bb87068f": "GBA program (agbbin.bin)"
-  },
   "colecovision-flashback": {
     "891444b0f3d311ce09c6553027bdab39a95839dd": "Ms. Space Fury"
-  },
-  "sonic-mega-collection": {
-    "9f6aae25ffa0d9cc261e9938c6297775a5547689": "Sonic Spinball (European collection version)"
-  },
-  "smash-wiiu": {
-    "251c1e54484fc5ce0a6493155613896fceac6179": "Masterpieces - SMB (FB2N)"
   }
 }

@@ -1,11 +1,12 @@
 <h1 align="center"><img src="docs/logo.svg" width="96" alt=""><br>StoreExtract</h1>
 
 > [!WARNING]
-> **StoreExtract is in alpha (0.0.2).** It only reads your files and writes to the output folder you choose, but expect rough edges. Most collection modules are still untested against real installs.
+> **StoreExtract is in alpha (0.0.3).** It only reads your files and writes to the output folder you choose, but expect rough edges. Most collection modules are still untested against real installs.
 
 Find the games you've installed from **Steam, Epic Games and GOG** and extract the original retro ROMs that compilations ship inside them, such as Castlevania Anniversary Collection, TMNT: The Cowabunga Collection, SNK 40th Anniversary Collection and Mega Man Legacy Collection. Each ROM is confirmed by hash against No-Intro and Redump.
 
-StoreExtract is [RomExtract](https://github.com/DrRetroMod/RomExtract) pointed at your store libraries. It uses RomExtract's engine (`romextractor/`), window and collection modules, and adds the store layer (`storeextract/`): library discovery, matching installed games to collections, and an **Installed store games** card on the Extract page.
+StoreExtract is [RomExtract](https://github.com/DrRetroMod/RomExtract) pointed at your store libraries. It uses RomExtract's engine (`romextractor/`) and window, with collection modules for store games only. Disc images, cartridge dumps and other game files belong to RomExtract.
+It adds the store layer (`storeextract/`): library discovery, matching installed games to collections, and an **Installed store games** card on the Extract page.
 
 For games you own. It reads launcher manifests and your install folders, never signs in or downloads game files, and writes only to the output folder.
 
