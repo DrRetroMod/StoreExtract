@@ -243,9 +243,30 @@ def from_manual():
                         "sha1": "d041456bea851c173f65ac6ab3f2ee61bb0b8b53"}]}]
 
 
+def from_recorded():
+    """Entries recorded from GOG installers' file lists (tools/record_installers.py)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recorded-releases.json")
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
+
+
+def learn_hashes(games):
+    """A file the public database knows only by CRC (Wolfenstein 3D) gets its MD5/SHA-1 from a copy
+    whose CRC matched, so an installer's file list (MD5 only) can find it. tools/learned-hashes.json
+    holds only pairs seen on a file with that exact CRC and name."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "learned-hashes.json")
+    if not os.path.exists(path):
+        return
+    learned = json.load(open(path, encoding="utf-8"))
+    for g in games:
+        for f in g["files"]:
+            k = "%s/%s" % (f.get("crc", ""), (f.get("name") or "").lower())
+            if k in learned and not f.get("md5"):
+                f["md5"], f["sha1"] = learned[k]["md5"], learned[k]["sha1"]
+
+
 def main():
     games, by = [], {}
-    for g in from_dats() + from_raze() + from_gdp() + from_manual():
+    for g in from_dats() + from_raze() + from_gdp() + from_manual() + from_recorded():
         k = (g["game"], g["release"])
         if k in by and by[k]["source"] == g["source"] and len(by[k]["files"]) == 1 == len(g["files"]):
             by[k]["files"] += g["files"]          # two known builds of one release
@@ -257,6 +278,7 @@ def main():
         else:
             by[k] = g
             games.append(g)
+    learn_hashes(games)
     ids = {}
     for g in games:
         g["id"] = slug(g["game"] + " " + g["release"])
@@ -268,7 +290,8 @@ def main():
     data = {"generated": datetime.date.today().isoformat(),
             "sources": ["libretro-database (DOOM, Quake, Quake II, Quake III, Wolfenstein 3D)",
                         "Debian game-data-packager (Descent, Descent II, Rise of the Triad)",
-                        "ZDoom/Raze grpinfo.txt"],
+                        "ZDoom/Raze grpinfo.txt",
+                        "recorded from GOG installers' file lists (Tomb Raider I-III Remastered, Undertale)"],
             "games": games}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:

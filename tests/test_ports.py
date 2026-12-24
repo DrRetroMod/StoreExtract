@@ -181,3 +181,19 @@ class UnknownBuilds(unittest.TestCase):
             rows = ports.plan([f, g], os.path.join(d, "out"))
         self.assertIn(os.path.join("Doom 64", "_Unverified"), rows[0]["dest"])
         self.assertNotIn("Doom 64", rows[1]["dest"])
+
+
+class InstallerExtras(unittest.TestCase):
+    def test_siblings_in_the_same_installer_folder_come_with_the_anchor_file(self):
+        listing = [{"names": ["m1/GAMEMAPS.SOD"]}, {"names": ["m1/VSWAP.SOD"]}, {"names": ["m1/Spear.exe"]},
+                   {"names": ["VSWAP.WL6"]}, {"names": ["m1/CONFIG.SOD", "CONFIG.WL6"]}]
+        r = Release("s", "Spear", "Original", "Wolf", [], [], siblings=["*.SOD"])
+        self.assertEqual(sorted(ports._installer_extras(r, "m1/GAMEMAPS.SOD", listing)),
+                         ["m1/CONFIG.SOD", "m1/VSWAP.SOD"])
+
+    def test_release_files_can_name_where_they_are_saved(self):
+        e = {"name": "LEVEL1.PHD", "dest": "DATA/LEVEL1.PHD", "md5": "0" * 32}
+        r = Release("t", "Tomb Raider I", "Remastered", "Tomb Raider", [], [e])
+        f = ports.Found(r, [ports.Hit("/x/setup.exe" + ports.SEP + "1/DATA/LEVEL1.PHD", 0)])
+        rows = ports.plan([f], "/o")
+        self.assertTrue(rows[0]["dest"].endswith(os.path.join("Tomb Raider I (Remastered)", "DATA", "LEVEL1.PHD")))

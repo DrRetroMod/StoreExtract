@@ -60,7 +60,7 @@ Besides ROMs, StoreExtract finds the original game files that source ports need 
 | Family | Titles | Known releases | Ports that use them |
 |---|---:|---:|---|
 | Doom | 9 | 35 | GZDoom, UZDoom, DSDA-Doom, Woof!, Crispy Doom, Chocolate Doom, Nugget Doom, Eternity Engine |
-| Doom 64 | 1 | 1 | Doom64EX+, GZDoom |
+| Doom 64 | 1 | 2 | Doom64EX+, GZDoom |
 | Heretic / Hexen | 6 | 12 | GZDoom, UZDoom, DSDA-Doom, Woof!, Crispy Doom, Chocolate Doom, Nugget Doom, Eternity Engine |
 | Strife | 2 | 5 | GZDoom, UZDoom, Chocolate Strife, Rogue Engine |
 | Quake | 5 | 10 | QuakeSpasm, vkQuake, Ironwail, QuakeSpasm-Spiked |
@@ -75,10 +75,12 @@ Besides ROMs, StoreExtract finds the original game files that source ports need 
 | Powerslave / Exhumed | 2 | 2 | Raze, PCExhumed |
 | Descent | 2 | 6 | DXX-Rebirth (D1X), DXX-Rebirth (D2X) |
 | Rise of the Triad | 2 | 3 | Taradino, rottexpr |
+| Tomb Raider | 3 | 3 | OpenLara |
+| Undertale | 1 | 1 | Butterscotch, UndertaleNDS |
 
 Hashes come from the [libretro database](https://github.com/libretro/libretro-database) DATs, [Raze's `grpinfo.txt`](https://github.com/ZDoom/Raze) and Debian's [game-data-packager](https://salsa.debian.org/games-team/game-data-packager) (Descent, Descent II and Rise of the Triad); `python3 tools/make_ports.py` rebuilds the table. Demos, betas, alphas, console ports and fan games are left out. An IWAD, GRP or HOG the table doesn't know (a newer re-release, say) is kept under `_Unverified`.
 
-Installers: a GOG `setup_*.exe` (Inno Setup) is searched through its own file list, by MD5 or SHA-1, without unpacking it, and only the matching files are extracted. That needs `innoextract` on the PATH. Releases whose table entry has only a CRC (Wolfenstein 3D, the Build engine games) are found in installed folders but not inside installers.
+Installers: a GOG `setup_*.exe` (Inno Setup) is searched through its own file list, by MD5 or SHA-1, without unpacking it, and only the matching files are extracted. That needs `innoextract` on the PATH. Tomb Raider I-III Remastered (the level, sound and music files OpenLara reads) and Undertale (`data.win`, for Butterscotch and UndertaleNDS) are recorded from GOG installers' own file lists, since no public database lists them, and say so in the table. Wolfenstein 3D and Spear of Destiny are found inside installers by their GAMEMAPS file, whose MD5 was recorded from a copy with the known CRC; the other files of the game come with it. Releases the table knows only by CRC (the Build engine games) are found in installed folders but not inside installers.
 
 ## Generic
 

@@ -245,6 +245,7 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
     verified_paths = set()
     iwads = []
     missing_tool: List[str] = []
+    inst_extras: Dict[str, set] = {}
     count = 0
     for path, name in _walk(folders):
         if stop is not None and stop.is_set():
@@ -273,11 +274,15 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
             missing_tool.append(name)
         elif looks_like_inno(path, name, size):
             log("Looking inside installer %s" % name)
-            for ent in inno_list(path):
+            listing = inno_list(path)
+            for ent in listing:
                 for r, i in by_hash.get((ent["hashkey"], ent["hash"]), ()):
                     inner = ent["names"][0]
                     hits.setdefault(r.id, []).append(Hit(path + SEP + inner, i))
                     verified_paths.add(path + SEP + inner)
+                    if r.siblings or r.companions:
+                        for extra in _installer_extras(r, inner, listing):
+                            inst_extras.setdefault(r.id, set()).add(path + SEP + extra)
     log("Looked at %d files" % count)
     if missing_tool:
         log("%d installer(s) were not searched because innoextract isn't installed (brew install innoextract): %s%s"
@@ -293,12 +298,29 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
             if (h.index, h.path) not in seen:
                 seen.add((h.index, h.path))
                 uniq.append(h)
-        extras = _companions(r, uniq)
+        extras = sorted(set(_companions(r, uniq)) | inst_extras.get(r.id, set()))
         out.append(Found(r, uniq, extras))
     out = _drop_covered(out)
     for path, size in iwads:
         if path not in verified_paths:
             out.append(Found(None, [Hit(path, 0, False)], unverified_name=os.path.basename(path)))
+    return out
+
+
+def _installer_extras(r: Release, inner: str, listing: List[dict]) -> List[str]:
+    """Files in the same folder of the installer as a matched file that the release names as its
+    companions or siblings (the rest of Wolfenstein 3D's *.WL6, Blood's loadgrp files)."""
+    d = os.path.dirname(inner.replace("\\", "/"))
+    out = []
+    for ent in listing:
+        for n in ent["names"]:
+            n2 = n.replace("\\", "/")
+            base = os.path.basename(n2)
+            if os.path.dirname(n2) != d or n2 == inner:
+                continue
+            if any(base.lower() == c.lower() for c in r.companions) or \
+                    any(fnmatch.fnmatch(base.lower(), pat.lower()) for pat in r.siblings):
+                out.append(n)
     return out
 
 
@@ -364,8 +386,9 @@ def plan(found: List[Found], out: str) -> List[dict]:
             folder = os.path.join(root, _clean(fam), "_Unverified") if fam else os.path.join(root, "_Unverified")
         else:
             folder = os.path.join(root, _clean(f.release.family), _clean(f.release.title))
-        for p, verified in [(h.path, h.verified) for h in f.hits] + [(e, True) for e in f.extras]:
-            dest = os.path.join(folder, _base(p))
+        for p, verified, idx in [(h.path, h.verified, h.index) for h in f.hits] + [(e, True, None) for e in f.extras]:
+            rel = f.release.files[idx].get("dest") if (f.release and idx is not None) else None
+            dest = os.path.join(folder, *rel.split("/")) if rel else os.path.join(folder, _base(p))
             if f.release is None:
                 crc = hash_file(p)["crc"]
                 stem, ext = os.path.splitext(os.path.basename(p))

@@ -3,7 +3,8 @@
  "sources": [
   "libretro-database (DOOM, Quake, Quake II, Quake III, Wolfenstein 3D)",
   "Debian game-data-packager (Descent, Descent II, Rise of the Triad)",
-  "ZDoom/Raze grpinfo.txt"
+  "ZDoom/Raze grpinfo.txt",
+  "recorded from GOG installers' file lists (Tomb Raider I-III Remastered, Undertale)"
  ],
  "games": [
   {
@@ -1967,7 +1968,9 @@
     {
      "name": "GAMEMAPS.WL6",
      "size": 150652,
-     "crc": "ada5c827"
+     "crc": "ada5c827",
+     "md5": "a4e73706e100dc0cadfb02d23de46481",
+     "sha1": "22bfcde221efec232b48258117d7fc04337cce3a"
     }
    ],
    "siblings": [
@@ -1987,7 +1990,9 @@
    "files": [
     {
      "name": "GAMEMAPS.SOD",
-     "crc": "b564a0be"
+     "crc": "b564a0be",
+     "md5": "04f16534235b4b57fc379d5709f88f4a",
+     "sha1": "eec367f635026ed2ecb7677ed75dddabcf24b29c"
     }
    ],
    "siblings": [
@@ -3009,6 +3014,5532 @@
      "crc": "65816192",
      "md5": "0aaba212339c72250f8a53a0a2b6189e",
      "sha1": "d041456bea851c173f65ac6ab3f2ee61bb0b8b53"
+    }
+   ]
+  },
+  {
+   "id": "tomb-raider-i-remastered-gog-1-1-2a",
+   "game": "Tomb Raider I",
+   "release": "Remastered (GOG 1.1.2a)",
+   "family": "Tomb Raider",
+   "ports": [
+    "OpenLara"
+   ],
+   "source": "recorded from the GOG installer's own file list; not in a public database",
+   "files": [
+    {
+     "name": "CUT1.PHD",
+     "dest": "DATA/CUT1.PHD",
+     "md5": "1041ef2f23f62a740bfa27df4ab638e5"
+    },
+    {
+     "name": "CUT2.PHD",
+     "dest": "DATA/CUT2.PHD",
+     "md5": "f5d9cf5a7bb77676d59296d2038bb326"
+    },
+    {
+     "name": "CUT3.PHD",
+     "dest": "DATA/CUT3.PHD",
+     "md5": "636af1916e950924aa3acb51d2e47010"
+    },
+    {
+     "name": "CUT4.PHD",
+     "dest": "DATA/CUT4.PHD",
+     "md5": "11a4d4674ba47dbe2da19c64eb7e5970"
+    },
+    {
+     "name": "GYM.PHD",
+     "dest": "DATA/GYM.PHD",
+     "md5": "16e1ec56fe8f00c97fb618e16f58ceed"
+    },
+    {
+     "name": "LEVEL1.PHD",
+     "dest": "DATA/LEVEL1.PHD",
+     "md5": "ed82f9c85457e4ec85b47f66090d1a11"
+    },
+    {
+     "name": "LEVEL10A.PHD",
+     "dest": "DATA/LEVEL10A.PHD",
+     "md5": "126658bcdc6a6a32e8809d0b29c6a993"
+    },
+    {
+     "name": "LEVEL10B.PHD",
+     "dest": "DATA/LEVEL10B.PHD",
+     "md5": "3d7fa5acc7d78c7f809ef08077a99fea"
+    },
+    {
+     "name": "LEVEL10C.PHD",
+     "dest": "DATA/LEVEL10C.PHD",
+     "md5": "e3ad7ded14954ece42abf0d41f7ab55f"
+    },
+    {
+     "name": "LEVEL2.PHD",
+     "dest": "DATA/LEVEL2.PHD",
+     "md5": "35925bfa82e121a775495fbb3867e7f2"
+    },
+    {
+     "name": "LEVEL3A.PHD",
+     "dest": "DATA/LEVEL3A.PHD",
+     "md5": "6facfdf6342a7a3c72275e730292c7ae"
+    },
+    {
+     "name": "LEVEL3B.PHD",
+     "dest": "DATA/LEVEL3B.PHD",
+     "md5": "8124261717c6cd71ddc9eb95d76ef5e0"
+    },
+    {
+     "name": "LEVEL4.PHD",
+     "dest": "DATA/LEVEL4.PHD",
+     "md5": "4f4304771122d0679826dfbf586f9d91"
+    },
+    {
+     "name": "LEVEL5.PHD",
+     "dest": "DATA/LEVEL5.PHD",
+     "md5": "f4144cba464d7eb8ecd4d37c57174ea8"
+    },
+    {
+     "name": "LEVEL6.PHD",
+     "dest": "DATA/LEVEL6.PHD",
+     "md5": "bd78c050343d8ff69de6fc8805e8dd18"
+    },
+    {
+     "name": "LEVEL7A.PHD",
+     "dest": "DATA/LEVEL7A.PHD",
+     "md5": "a02bcb8de92fa9dc9e410d5f8795537f"
+    },
+    {
+     "name": "LEVEL7B.PHD",
+     "dest": "DATA/LEVEL7B.PHD",
+     "md5": "e9cee17932c3b6bb02e5a9beea1742b2"
+    },
+    {
+     "name": "LEVEL8A.PHD",
+     "dest": "DATA/LEVEL8A.PHD",
+     "md5": "51a8aaa4a5f510fb6f4eeeea1985a4d9"
+    },
+    {
+     "name": "LEVEL8B.PHD",
+     "dest": "DATA/LEVEL8B.PHD",
+     "md5": "e06a9a1123b6cb1b1c57893bc1f1b0d1"
+    },
+    {
+     "name": "LEVEL8C.PHD",
+     "dest": "DATA/LEVEL8C.PHD",
+     "md5": "0878ce6127a93335b6a96f4dfbe61fb9"
+    },
+    {
+     "name": "TITLE.PHD",
+     "dest": "DATA/TITLE.PHD",
+     "md5": "89d1515f314973f2f9ea19f54feacea8"
+    },
+    {
+     "name": "CAT.PHD",
+     "dest": "DATA/UB/CAT.PHD",
+     "md5": "43072a2205d4af2d2fdba63e4ebf5c11"
+    },
+    {
+     "name": "EGYPT.PHD",
+     "dest": "DATA/UB/EGYPT.PHD",
+     "md5": "682d6eaa53a429d3febcc1100692a818"
+    },
+    {
+     "name": "END.PHD",
+     "dest": "DATA/UB/END.PHD",
+     "md5": "cba8ce583dbab726ffa2f0a3798a1572"
+    },
+    {
+     "name": "END2.PHD",
+     "dest": "DATA/UB/END2.PHD",
+     "md5": "2292ba13707de8524c51b1ffa9a95446"
+    },
+    {
+     "name": "MAIN.SFX",
+     "dest": "SFX/MAIN.SFX",
+     "md5": "9cff281d104b5b98130c841160a4f206"
+    },
+    {
+     "name": "10.OGG",
+     "dest": "TRACKS/10.OGG",
+     "md5": "53368584e6fd2fdcd05d121717488051",
+     "optional": true
+    },
+    {
+     "name": "11.OGG",
+     "dest": "TRACKS/11.OGG",
+     "md5": "d1c6083236cc658c8e7e95cf660121e9",
+     "optional": true
+    },
+    {
+     "name": "12.OGG",
+     "dest": "TRACKS/12.OGG",
+     "md5": "ae021140b2c59ed8b0f638c78357622c",
+     "optional": true
+    },
+    {
+     "name": "13.OGG",
+     "dest": "TRACKS/13.OGG",
+     "md5": "06215f5dedc3dc5c54c0b6eda8f44192",
+     "optional": true
+    },
+    {
+     "name": "14.OGG",
+     "dest": "TRACKS/14.OGG",
+     "md5": "2cc2cc44d9fb87d11c181cf0b86335e6",
+     "optional": true
+    },
+    {
+     "name": "15.OGG",
+     "dest": "TRACKS/15.OGG",
+     "md5": "0fa4ebda04e9f1a73be05c03e6e2cffb",
+     "optional": true
+    },
+    {
+     "name": "16.OGG",
+     "dest": "TRACKS/16.OGG",
+     "md5": "f1b352d714f621a9f4ab0f0769528550",
+     "optional": true
+    },
+    {
+     "name": "17.OGG",
+     "dest": "TRACKS/17.OGG",
+     "md5": "05a748d7f54882afbab79b033e2b08b8",
+     "optional": true
+    },
+    {
+     "name": "18.OGG",
+     "dest": "TRACKS/18.OGG",
+     "md5": "629335c07fc441c6f498d9afd40f2c15",
+     "optional": true
+    },
+    {
+     "name": "19.OGG",
+     "dest": "TRACKS/19.OGG",
+     "md5": "de79bc3abc2e8d052b31c014861ca169",
+     "optional": true
+    },
+    {
+     "name": "2.OGG",
+     "dest": "TRACKS/2.OGG",
+     "md5": "29aac82d1902d80a9d97706b239aeaed",
+     "optional": true
+    },
+    {
+     "name": "20.OGG",
+     "dest": "TRACKS/20.OGG",
+     "md5": "dbe0a9d58737ad89749eb5d1b38e8d85",
+     "optional": true
+    },
+    {
+     "name": "21.OGG",
+     "dest": "TRACKS/21.OGG",
+     "md5": "c125fe664be33f6a965eff6fde9109ff",
+     "optional": true
+    },
+    {
+     "name": "24.OGG",
+     "dest": "TRACKS/24.OGG",
+     "md5": "0b872b54d702d09a0c6c0397ea1bc436",
+     "optional": true
+    },
+    {
+     "name": "3.OGG",
+     "dest": "TRACKS/3.OGG",
+     "md5": "02142dbb258b5c571914e4bfabe7513d",
+     "optional": true
+    },
+    {
+     "name": "4.OGG",
+     "dest": "TRACKS/4.OGG",
+     "md5": "4300cab57c22063b14185a5a836691c6",
+     "optional": true
+    },
+    {
+     "name": "5.OGG",
+     "dest": "TRACKS/5.OGG",
+     "md5": "c42cc612044d68264283a20d5c348341",
+     "optional": true
+    },
+    {
+     "name": "57.OGG",
+     "dest": "TRACKS/57.OGG",
+     "md5": "b91da0b63b389264844db92d62e7dd0f",
+     "optional": true
+    },
+    {
+     "name": "58.OGG",
+     "dest": "TRACKS/58.OGG",
+     "md5": "6d17ec759828491d8dec0d2c9bf05ff4",
+     "optional": true
+    },
+    {
+     "name": "59.OGG",
+     "dest": "TRACKS/59.OGG",
+     "md5": "c75e4b2c5c3b43845566443447f1cd5d",
+     "optional": true
+    },
+    {
+     "name": "6.OGG",
+     "dest": "TRACKS/6.OGG",
+     "md5": "043b8bdfca0411fd8734db5b3896e2c3",
+     "optional": true
+    },
+    {
+     "name": "7.OGG",
+     "dest": "TRACKS/7.OGG",
+     "md5": "f931d2e2b39a85c2380381e333101c24",
+     "optional": true
+    },
+    {
+     "name": "8.OGG",
+     "dest": "TRACKS/8.OGG",
+     "md5": "493ad14851667cb9ec87956c617c5436",
+     "optional": true
+    },
+    {
+     "name": "9.OGG",
+     "dest": "TRACKS/9.OGG",
+     "md5": "f57aee6590c797fa84011f944cbe75f4",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/DE/22.OGG",
+     "md5": "5ddee1cafc2938b60f7c70444122322b",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/DE/23.OGG",
+     "md5": "8b2e4708bcf54554b60034e802a25d28",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/DE/25.OGG",
+     "md5": "131cbb21ca6b710d1953ad0db68bc48c",
+     "optional": true
+    },
+    {
+     "name": "26.OGG",
+     "dest": "TRACKS/DE/26.OGG",
+     "md5": "0d6930e79aa020365912057b483bbe9f",
+     "optional": true
+    },
+    {
+     "name": "27.OGG",
+     "dest": "TRACKS/DE/27.OGG",
+     "md5": "3e93bbeaf7ca98c35c23715e74da01a3",
+     "optional": true
+    },
+    {
+     "name": "28.OGG",
+     "dest": "TRACKS/DE/28.OGG",
+     "md5": "e40b854305bae823db83451248607543",
+     "optional": true
+    },
+    {
+     "name": "29.OGG",
+     "dest": "TRACKS/DE/29.OGG",
+     "md5": "b589e34d82c2b45a38c907550483ea5b",
+     "optional": true
+    },
+    {
+     "name": "30.OGG",
+     "dest": "TRACKS/DE/30.OGG",
+     "md5": "405a75e22b65019efa364561642ad47c",
+     "optional": true
+    },
+    {
+     "name": "31.OGG",
+     "dest": "TRACKS/DE/31.OGG",
+     "md5": "970c125a20f960f60d7111cd7b3b0b64",
+     "optional": true
+    },
+    {
+     "name": "32.OGG",
+     "dest": "TRACKS/DE/32.OGG",
+     "md5": "f28c642358d63df6685905cbff41bac9",
+     "optional": true
+    },
+    {
+     "name": "33.OGG",
+     "dest": "TRACKS/DE/33.OGG",
+     "md5": "6ca7ce6b751d5d19bb67bb45ec66143c",
+     "optional": true
+    },
+    {
+     "name": "34.OGG",
+     "dest": "TRACKS/DE/34.OGG",
+     "md5": "684fd85ccfa4f35edca72b74d24ed1aa",
+     "optional": true
+    },
+    {
+     "name": "35.OGG",
+     "dest": "TRACKS/DE/35.OGG",
+     "md5": "8959f1cc6c79545f5259aa695db383df",
+     "optional": true
+    },
+    {
+     "name": "36.OGG",
+     "dest": "TRACKS/DE/36.OGG",
+     "md5": "09aebbaf6f9a26866976d76777fb0cfd",
+     "optional": true
+    },
+    {
+     "name": "37.OGG",
+     "dest": "TRACKS/DE/37.OGG",
+     "md5": "bd6595fabbc3d300ccf99a662fc94b79",
+     "optional": true
+    },
+    {
+     "name": "38.OGG",
+     "dest": "TRACKS/DE/38.OGG",
+     "md5": "c3b57f7c6e415fe94a2ac0ded1b1b9cf",
+     "optional": true
+    },
+    {
+     "name": "39.OGG",
+     "dest": "TRACKS/DE/39.OGG",
+     "md5": "5ec60e538a179f70fa03fb9f3c5a74ed",
+     "optional": true
+    },
+    {
+     "name": "40.OGG",
+     "dest": "TRACKS/DE/40.OGG",
+     "md5": "f67077926a351f95ce5e5172fd63741c",
+     "optional": true
+    },
+    {
+     "name": "41.OGG",
+     "dest": "TRACKS/DE/41.OGG",
+     "md5": "d89e0dac4d5d9bb6fe49e22085c4bec9",
+     "optional": true
+    },
+    {
+     "name": "42.OGG",
+     "dest": "TRACKS/DE/42.OGG",
+     "md5": "6f64425c9c9dd6e0780114129af252b5",
+     "optional": true
+    },
+    {
+     "name": "43.OGG",
+     "dest": "TRACKS/DE/43.OGG",
+     "md5": "b8bebe737ae1213610326c918484f8c6",
+     "optional": true
+    },
+    {
+     "name": "44.OGG",
+     "dest": "TRACKS/DE/44.OGG",
+     "md5": "350f4261e8ac56c553e4b00f02f683b2",
+     "optional": true
+    },
+    {
+     "name": "45.OGG",
+     "dest": "TRACKS/DE/45.OGG",
+     "md5": "75bade36a0a146f0c6ecfe7b5341bc2b",
+     "optional": true
+    },
+    {
+     "name": "46.OGG",
+     "dest": "TRACKS/DE/46.OGG",
+     "md5": "f38c5760571f8ab6c2910045f83151be",
+     "optional": true
+    },
+    {
+     "name": "47.OGG",
+     "dest": "TRACKS/DE/47.OGG",
+     "md5": "f3fac413892485b05232ead8df9fdec6",
+     "optional": true
+    },
+    {
+     "name": "48.OGG",
+     "dest": "TRACKS/DE/48.OGG",
+     "md5": "4cf22cd4bc22f2e34782ef421639000a",
+     "optional": true
+    },
+    {
+     "name": "49.OGG",
+     "dest": "TRACKS/DE/49.OGG",
+     "md5": "082234d16246d08a50e43cff798b4b93",
+     "optional": true
+    },
+    {
+     "name": "50.OGG",
+     "dest": "TRACKS/DE/50.OGG",
+     "md5": "7831a35c89886f8e1b0cba67cf0685ed",
+     "optional": true
+    },
+    {
+     "name": "51.OGG",
+     "dest": "TRACKS/DE/51.OGG",
+     "md5": "edc51ecc09c4c5438b7707e586caec0b",
+     "optional": true
+    },
+    {
+     "name": "52.OGG",
+     "dest": "TRACKS/DE/52.OGG",
+     "md5": "89769feb6e9db78c3c14ff9541c9b959",
+     "optional": true
+    },
+    {
+     "name": "53.OGG",
+     "dest": "TRACKS/DE/53.OGG",
+     "md5": "7e966ae0f66af6ff18829afda66e4f9a",
+     "optional": true
+    },
+    {
+     "name": "54.OGG",
+     "dest": "TRACKS/DE/54.OGG",
+     "md5": "9c389c97b7bb5469939d4fd3bec5ccc1",
+     "optional": true
+    },
+    {
+     "name": "55.OGG",
+     "dest": "TRACKS/DE/55.OGG",
+     "md5": "ef26014b583b4ba0611ebdad463204fa",
+     "optional": true
+    },
+    {
+     "name": "56.OGG",
+     "dest": "TRACKS/DE/56.OGG",
+     "md5": "8724254a8501fd09c6b5fff06fc61036",
+     "optional": true
+    },
+    {
+     "name": "CAFE.OGG",
+     "dest": "TRACKS/DE/CAFE.OGG",
+     "md5": "21c2330c222b115a28207ab4539ef329",
+     "optional": true
+    },
+    {
+     "name": "CANYON.OGG",
+     "dest": "TRACKS/DE/CANYON.OGG",
+     "md5": "0a598c5c67a007bfaa2c57ec91e08032",
+     "optional": true
+    },
+    {
+     "name": "LIFT.OGG",
+     "dest": "TRACKS/DE/LIFT.OGG",
+     "md5": "d33af81e982d299bd297f7731337d985",
+     "optional": true
+    },
+    {
+     "name": "PRISON.OGG",
+     "dest": "TRACKS/DE/PRISON.OGG",
+     "md5": "108d157963793ad65d445633a9cb8599",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/EN/22.OGG",
+     "md5": "34ce5f50a337392c7e0c20d4b9b1482e",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/EN/23.OGG",
+     "md5": "a0f53887051394b5a1920d5d71667e33",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/EN/25.OGG",
+     "md5": "3529589fcb762468b376cf9374a880b1",
+     "optional": true
+    },
+    {
+     "name": "26.OGG",
+     "dest": "TRACKS/EN/26.OGG",
+     "md5": "aafa05865d394b771c1cf88f3d9f623e",
+     "optional": true
+    },
+    {
+     "name": "27.OGG",
+     "dest": "TRACKS/EN/27.OGG",
+     "md5": "182cc64265fac4b8e4a53dc51bd799f8",
+     "optional": true
+    },
+    {
+     "name": "28.OGG",
+     "dest": "TRACKS/EN/28.OGG",
+     "md5": "7771efdc9602c4adb48d2bfc1e58f7a9",
+     "optional": true
+    },
+    {
+     "name": "29.OGG",
+     "dest": "TRACKS/EN/29.OGG",
+     "md5": "0c5f968cdcff603384a2490f4ce03f07",
+     "optional": true
+    },
+    {
+     "name": "30.OGG",
+     "dest": "TRACKS/EN/30.OGG",
+     "md5": "5a1ec62dc3a670c3cb1df8679d850372",
+     "optional": true
+    },
+    {
+     "name": "31.OGG",
+     "dest": "TRACKS/EN/31.OGG",
+     "md5": "d93a361157fe998a8ee1b5b1a1e2b8f9",
+     "optional": true
+    },
+    {
+     "name": "32.OGG",
+     "dest": "TRACKS/EN/32.OGG",
+     "md5": "6a3ba51c2d64fea68793fcfc5e6c9563",
+     "optional": true
+    },
+    {
+     "name": "33.OGG",
+     "dest": "TRACKS/EN/33.OGG",
+     "md5": "6f824cb2a7845be15630b3b669abbadb",
+     "optional": true
+    },
+    {
+     "name": "34.OGG",
+     "dest": "TRACKS/EN/34.OGG",
+     "md5": "ef7768b90964998393ae569d0ee877d6",
+     "optional": true
+    },
+    {
+     "name": "35.OGG",
+     "dest": "TRACKS/EN/35.OGG",
+     "md5": "0d617dfc8280b4bf5af7d9057409778b",
+     "optional": true
+    },
+    {
+     "name": "36.OGG",
+     "dest": "TRACKS/EN/36.OGG",
+     "md5": "32f2c73fbff33896692eaafa1c72f4ad",
+     "optional": true
+    },
+    {
+     "name": "37.OGG",
+     "dest": "TRACKS/EN/37.OGG",
+     "md5": "6f4e47a5aae046b94299b4ae4e4785e2",
+     "optional": true
+    },
+    {
+     "name": "38.OGG",
+     "dest": "TRACKS/EN/38.OGG",
+     "md5": "4087d3729629623d61b160083c8c738b",
+     "optional": true
+    },
+    {
+     "name": "39.OGG",
+     "dest": "TRACKS/EN/39.OGG",
+     "md5": "45b62d3c6cd1ffe9275cfd95b8555bc7",
+     "optional": true
+    },
+    {
+     "name": "40.OGG",
+     "dest": "TRACKS/EN/40.OGG",
+     "md5": "bf9df7282b0e100c0915f64e65edf557",
+     "optional": true
+    },
+    {
+     "name": "41.OGG",
+     "dest": "TRACKS/EN/41.OGG",
+     "md5": "1e6823ef3f9bc2c1e82b7668b564a138",
+     "optional": true
+    },
+    {
+     "name": "42.OGG",
+     "dest": "TRACKS/EN/42.OGG",
+     "md5": "12494a856338b20d0d730b8b5def734b",
+     "optional": true
+    },
+    {
+     "name": "43.OGG",
+     "dest": "TRACKS/EN/43.OGG",
+     "md5": "121c75aad1494ca60e5938857365cf61",
+     "optional": true
+    },
+    {
+     "name": "44.OGG",
+     "dest": "TRACKS/EN/44.OGG",
+     "md5": "1e49755e6c73315001b41f55f39e98e7",
+     "optional": true
+    },
+    {
+     "name": "45.OGG",
+     "dest": "TRACKS/EN/45.OGG",
+     "md5": "111ed37678fb7d8cafe3142750d66be7",
+     "optional": true
+    },
+    {
+     "name": "46.OGG",
+     "dest": "TRACKS/EN/46.OGG",
+     "md5": "b047dc5eb554f919b15893c050d11803",
+     "optional": true
+    },
+    {
+     "name": "47.OGG",
+     "dest": "TRACKS/EN/47.OGG",
+     "md5": "b7085e983988a2cfe78f9367c2e505ce",
+     "optional": true
+    },
+    {
+     "name": "48.OGG",
+     "dest": "TRACKS/EN/48.OGG",
+     "md5": "eaf143ef02f4b61fef53659f57b4b9e1",
+     "optional": true
+    },
+    {
+     "name": "49.OGG",
+     "dest": "TRACKS/EN/49.OGG",
+     "md5": "eb7e747f9e5007328b367a728bb46521",
+     "optional": true
+    },
+    {
+     "name": "50.OGG",
+     "dest": "TRACKS/EN/50.OGG",
+     "md5": "059f647ff0db6d04f12515d96dc38314",
+     "optional": true
+    },
+    {
+     "name": "51.OGG",
+     "dest": "TRACKS/EN/51.OGG",
+     "md5": "aef35be1db1fe1a6024dd1e5762c9be6",
+     "optional": true
+    },
+    {
+     "name": "52.OGG",
+     "dest": "TRACKS/EN/52.OGG",
+     "md5": "610fea1c1b8ca3458a5561f15027c6c7",
+     "optional": true
+    },
+    {
+     "name": "53.OGG",
+     "dest": "TRACKS/EN/53.OGG",
+     "md5": "b9dae96854400f5d2f6cbc56b7af3399",
+     "optional": true
+    },
+    {
+     "name": "54.OGG",
+     "dest": "TRACKS/EN/54.OGG",
+     "md5": "cd3a7c56edd885ab57bac86a1e2f4580",
+     "optional": true
+    },
+    {
+     "name": "55.OGG",
+     "dest": "TRACKS/EN/55.OGG",
+     "md5": "1c3d749f9ee9ccf7da79df43b8099474",
+     "optional": true
+    },
+    {
+     "name": "56.OGG",
+     "dest": "TRACKS/EN/56.OGG",
+     "md5": "612766afc6ecb2981e8fe8db50306ea5",
+     "optional": true
+    },
+    {
+     "name": "CAFE.OGG",
+     "dest": "TRACKS/EN/CAFE.OGG",
+     "md5": "8a8ab1266289ead95d81e1266a26a56a",
+     "optional": true
+    },
+    {
+     "name": "CANYON.OGG",
+     "dest": "TRACKS/EN/CANYON.OGG",
+     "md5": "8e2b9609dc9853ec7722878825ade175",
+     "optional": true
+    },
+    {
+     "name": "LIFT.OGG",
+     "dest": "TRACKS/EN/LIFT.OGG",
+     "md5": "9ad6a21a1556faea11cea899ce7fc353",
+     "optional": true
+    },
+    {
+     "name": "PRISON.OGG",
+     "dest": "TRACKS/EN/PRISON.OGG",
+     "md5": "47628b0a0f9078bd8287d63cb32df2cb",
+     "optional": true
+    },
+    {
+     "name": "END.OGG",
+     "dest": "TRACKS/END.OGG",
+     "md5": "ec8557b70799b95559e49b5c7a7bef7f",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/FR/22.OGG",
+     "md5": "1bafe588148fa804835ebf208bc3c22f",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/FR/23.OGG",
+     "md5": "b5cc8cf48b5968e4221d0b809ce77186",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/FR/25.OGG",
+     "md5": "29ed924eadedf64f1c15b36f6e7cff72",
+     "optional": true
+    },
+    {
+     "name": "26.OGG",
+     "dest": "TRACKS/FR/26.OGG",
+     "md5": "d7e3f9643e0133007f458b508d6432dc",
+     "optional": true
+    },
+    {
+     "name": "27.OGG",
+     "dest": "TRACKS/FR/27.OGG",
+     "md5": "d9004a1667773ba40733dedb617fd77f",
+     "optional": true
+    },
+    {
+     "name": "28.OGG",
+     "dest": "TRACKS/FR/28.OGG",
+     "md5": "b2dbc1975241273ea5ed2963924ad1f0",
+     "optional": true
+    },
+    {
+     "name": "29.OGG",
+     "dest": "TRACKS/FR/29.OGG",
+     "md5": "6e3aaa25376ccfded4fb5f31f755588c",
+     "optional": true
+    },
+    {
+     "name": "30.OGG",
+     "dest": "TRACKS/FR/30.OGG",
+     "md5": "62c0e08dee1630a365e28ade076efb3c",
+     "optional": true
+    },
+    {
+     "name": "31.OGG",
+     "dest": "TRACKS/FR/31.OGG",
+     "md5": "107e5352db8a522e99d6d9013173405e",
+     "optional": true
+    },
+    {
+     "name": "32.OGG",
+     "dest": "TRACKS/FR/32.OGG",
+     "md5": "414eca89a310b9175dbcaa09cbf5c9b6",
+     "optional": true
+    },
+    {
+     "name": "33.OGG",
+     "dest": "TRACKS/FR/33.OGG",
+     "md5": "dbe44d5124e4b02686666399286fd23f",
+     "optional": true
+    },
+    {
+     "name": "34.OGG",
+     "dest": "TRACKS/FR/34.OGG",
+     "md5": "895b6d29438f159dfca0955b5a56e014",
+     "optional": true
+    },
+    {
+     "name": "35.OGG",
+     "dest": "TRACKS/FR/35.OGG",
+     "md5": "735f629116023b72890f9e61e7beaa4e",
+     "optional": true
+    },
+    {
+     "name": "36.OGG",
+     "dest": "TRACKS/FR/36.OGG",
+     "md5": "76b5c01ad688928c18ee6b18552013fb",
+     "optional": true
+    },
+    {
+     "name": "37.OGG",
+     "dest": "TRACKS/FR/37.OGG",
+     "md5": "ebfcb7acc3e44622e3029cbf177a4130",
+     "optional": true
+    },
+    {
+     "name": "38.OGG",
+     "dest": "TRACKS/FR/38.OGG",
+     "md5": "cc8ffca9d6e9f507db2de7563177ff22",
+     "optional": true
+    },
+    {
+     "name": "39.OGG",
+     "dest": "TRACKS/FR/39.OGG",
+     "md5": "3a9a828014c0dc5bd3bfb236ae7d13ff",
+     "optional": true
+    },
+    {
+     "name": "40.OGG",
+     "dest": "TRACKS/FR/40.OGG",
+     "md5": "f0cb8a45909689a2609fa98fd16d6e4d",
+     "optional": true
+    },
+    {
+     "name": "41.OGG",
+     "dest": "TRACKS/FR/41.OGG",
+     "md5": "9f5f80a7e6a8547b0c68cc0151f5038a",
+     "optional": true
+    },
+    {
+     "name": "42.OGG",
+     "dest": "TRACKS/FR/42.OGG",
+     "md5": "278dc5aa9bfbec09d92b7e024b05202b",
+     "optional": true
+    },
+    {
+     "name": "43.OGG",
+     "dest": "TRACKS/FR/43.OGG",
+     "md5": "f6a8b3780e97133a717719d4026ca478",
+     "optional": true
+    },
+    {
+     "name": "44.OGG",
+     "dest": "TRACKS/FR/44.OGG",
+     "md5": "04fa2f043bc2f3b23e4daa5e250a1537",
+     "optional": true
+    },
+    {
+     "name": "45.OGG",
+     "dest": "TRACKS/FR/45.OGG",
+     "md5": "886a3acfa97294911c7f6046d72ae0b6",
+     "optional": true
+    },
+    {
+     "name": "46.OGG",
+     "dest": "TRACKS/FR/46.OGG",
+     "md5": "840ad7722a0a806bc555f3f6bd0c1d27",
+     "optional": true
+    },
+    {
+     "name": "47.OGG",
+     "dest": "TRACKS/FR/47.OGG",
+     "md5": "0084ec54031482f17245ec1615aa18b7",
+     "optional": true
+    },
+    {
+     "name": "48.OGG",
+     "dest": "TRACKS/FR/48.OGG",
+     "md5": "1ab27ebed75f0785c1e8000d73c8d033",
+     "optional": true
+    },
+    {
+     "name": "49.OGG",
+     "dest": "TRACKS/FR/49.OGG",
+     "md5": "d152f455541dc504f9f887366ee7ec2e",
+     "optional": true
+    },
+    {
+     "name": "50.OGG",
+     "dest": "TRACKS/FR/50.OGG",
+     "md5": "d6098f53ec5a1f7865f6219ec3df8a69",
+     "optional": true
+    },
+    {
+     "name": "51.OGG",
+     "dest": "TRACKS/FR/51.OGG",
+     "md5": "9b095b1d4ab221bdf7dbc09fd18108ef",
+     "optional": true
+    },
+    {
+     "name": "52.OGG",
+     "dest": "TRACKS/FR/52.OGG",
+     "md5": "8912d014c97f1516032e6a45782f52dc",
+     "optional": true
+    },
+    {
+     "name": "53.OGG",
+     "dest": "TRACKS/FR/53.OGG",
+     "md5": "61591236fccd2f3bfa709e6350b4c895",
+     "optional": true
+    },
+    {
+     "name": "54.OGG",
+     "dest": "TRACKS/FR/54.OGG",
+     "md5": "7739ae2febbb3f8b50d95aa18bfe323c",
+     "optional": true
+    },
+    {
+     "name": "55.OGG",
+     "dest": "TRACKS/FR/55.OGG",
+     "md5": "161018368284f44133e3fe57039d1c1a",
+     "optional": true
+    },
+    {
+     "name": "56.OGG",
+     "dest": "TRACKS/FR/56.OGG",
+     "md5": "9a53613f370041310e1ad58c419bb528",
+     "optional": true
+    },
+    {
+     "name": "CAFE.OGG",
+     "dest": "TRACKS/FR/CAFE.OGG",
+     "md5": "bdd16d5a133347be53941ef235b5cf85",
+     "optional": true
+    },
+    {
+     "name": "CANYON.OGG",
+     "dest": "TRACKS/FR/CANYON.OGG",
+     "md5": "c07ac1d401bad804cb2601c0ecf836fe",
+     "optional": true
+    },
+    {
+     "name": "LIFT.OGG",
+     "dest": "TRACKS/FR/LIFT.OGG",
+     "md5": "7074b3896b9529767be594edcba485e9",
+     "optional": true
+    },
+    {
+     "name": "PRISON.OGG",
+     "dest": "TRACKS/FR/PRISON.OGG",
+     "md5": "2511e6a9520c2d069e7721aee858c6bf",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/JA/22.OGG",
+     "md5": "0db257520ee4aba2b84d35020529ce17",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/JA/23.OGG",
+     "md5": "f6a7b542b3042b0469592ea0a208b64f",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/JA/25.OGG",
+     "md5": "4a848d45668cad06018da7e35c0ad806",
+     "optional": true
+    },
+    {
+     "name": "26.OGG",
+     "dest": "TRACKS/JA/26.OGG",
+     "md5": "fc884b9ea9a41f2a9e01538e409dcb72",
+     "optional": true
+    },
+    {
+     "name": "27.OGG",
+     "dest": "TRACKS/JA/27.OGG",
+     "md5": "a026e86972261f32b0a8452ca865aaef",
+     "optional": true
+    },
+    {
+     "name": "28.OGG",
+     "dest": "TRACKS/JA/28.OGG",
+     "md5": "8697529c85b4988911993b28446e1e63",
+     "optional": true
+    },
+    {
+     "name": "29.OGG",
+     "dest": "TRACKS/JA/29.OGG",
+     "md5": "b2441519862df63343434f0379a3a694",
+     "optional": true
+    },
+    {
+     "name": "30.OGG",
+     "dest": "TRACKS/JA/30.OGG",
+     "md5": "61a5017e20d79e743a885602be5c306f",
+     "optional": true
+    },
+    {
+     "name": "31.OGG",
+     "dest": "TRACKS/JA/31.OGG",
+     "md5": "82969dd764569bbc0bb6d1a4f0b049c8",
+     "optional": true
+    },
+    {
+     "name": "32.OGG",
+     "dest": "TRACKS/JA/32.OGG",
+     "md5": "c87dd1c92f90b8f32ac742a82c0b013d",
+     "optional": true
+    },
+    {
+     "name": "33.OGG",
+     "dest": "TRACKS/JA/33.OGG",
+     "md5": "ec3fca4774dbb270597caccd03633364",
+     "optional": true
+    },
+    {
+     "name": "34.OGG",
+     "dest": "TRACKS/JA/34.OGG",
+     "md5": "f4b11fb23bf719b0d921ff913e540c1d",
+     "optional": true
+    },
+    {
+     "name": "35.OGG",
+     "dest": "TRACKS/JA/35.OGG",
+     "md5": "9e300859c2e18fcdf6e2aa702c4ad848",
+     "optional": true
+    },
+    {
+     "name": "36.OGG",
+     "dest": "TRACKS/JA/36.OGG",
+     "md5": "9550e8a088606c3c02c6857f97181afb",
+     "optional": true
+    },
+    {
+     "name": "37.OGG",
+     "dest": "TRACKS/JA/37.OGG",
+     "md5": "a6573f8ef2b13c3bf2c715db776b3dcc",
+     "optional": true
+    },
+    {
+     "name": "38.OGG",
+     "dest": "TRACKS/JA/38.OGG",
+     "md5": "a8ab75d55d0deda2f53869aae227c936",
+     "optional": true
+    },
+    {
+     "name": "39.OGG",
+     "dest": "TRACKS/JA/39.OGG",
+     "md5": "edd50881e826943b844078ac221bdc38",
+     "optional": true
+    },
+    {
+     "name": "40.OGG",
+     "dest": "TRACKS/JA/40.OGG",
+     "md5": "a2a28551db5f15a46d2b7e62760fca56",
+     "optional": true
+    },
+    {
+     "name": "41.OGG",
+     "dest": "TRACKS/JA/41.OGG",
+     "md5": "97e5113032fcf501d72d848211820533",
+     "optional": true
+    },
+    {
+     "name": "42.OGG",
+     "dest": "TRACKS/JA/42.OGG",
+     "md5": "7384dadd256b5447cf9a3dae6d17533b",
+     "optional": true
+    },
+    {
+     "name": "43.OGG",
+     "dest": "TRACKS/JA/43.OGG",
+     "md5": "1db8fef0590dffd5153dac901ad6d307",
+     "optional": true
+    },
+    {
+     "name": "44.OGG",
+     "dest": "TRACKS/JA/44.OGG",
+     "md5": "e1d0b876f0de2b1651332c32261bee7d",
+     "optional": true
+    },
+    {
+     "name": "45.OGG",
+     "dest": "TRACKS/JA/45.OGG",
+     "md5": "197f7ad9bd93e535eafd6f4baa217097",
+     "optional": true
+    },
+    {
+     "name": "46.OGG",
+     "dest": "TRACKS/JA/46.OGG",
+     "md5": "a63b0a2180f7a16ad81af2d3cc5056ab",
+     "optional": true
+    },
+    {
+     "name": "47.OGG",
+     "dest": "TRACKS/JA/47.OGG",
+     "md5": "b3fce88ac90e868faeb32ab84823855e",
+     "optional": true
+    },
+    {
+     "name": "48.OGG",
+     "dest": "TRACKS/JA/48.OGG",
+     "md5": "77c0117f29d68b8dcf99b0c18cd5d533",
+     "optional": true
+    },
+    {
+     "name": "49.OGG",
+     "dest": "TRACKS/JA/49.OGG",
+     "md5": "374c9482cd8f2da77ed0d03490eb158a",
+     "optional": true
+    },
+    {
+     "name": "50.OGG",
+     "dest": "TRACKS/JA/50.OGG",
+     "md5": "0851a5d4f5b5082e96b6135af19abac6",
+     "optional": true
+    },
+    {
+     "name": "51.OGG",
+     "dest": "TRACKS/JA/51.OGG",
+     "md5": "9d18bea58c0695e998566cebe4693108",
+     "optional": true
+    },
+    {
+     "name": "52.OGG",
+     "dest": "TRACKS/JA/52.OGG",
+     "md5": "fc05470c003a8de710d81af4775f21df",
+     "optional": true
+    },
+    {
+     "name": "53.OGG",
+     "dest": "TRACKS/JA/53.OGG",
+     "md5": "793f72b33037c52f442a76dde5580846",
+     "optional": true
+    },
+    {
+     "name": "54.OGG",
+     "dest": "TRACKS/JA/54.OGG",
+     "md5": "1c031f9051a35ae6068ba06cb7cb7a6e",
+     "optional": true
+    },
+    {
+     "name": "55.OGG",
+     "dest": "TRACKS/JA/55.OGG",
+     "md5": "3bb580145f3740cd0e36c4410071798d",
+     "optional": true
+    },
+    {
+     "name": "56.OGG",
+     "dest": "TRACKS/JA/56.OGG",
+     "md5": "49d8245c39bb0a3d64f4c874901fec8e",
+     "optional": true
+    },
+    {
+     "name": "CAFE.OGG",
+     "dest": "TRACKS/JA/CAFE.OGG",
+     "md5": "2942d760efbf9ac2db5c648b2c9d3be9",
+     "optional": true
+    },
+    {
+     "name": "CANYON.OGG",
+     "dest": "TRACKS/JA/CANYON.OGG",
+     "md5": "a3a8f6a3b7f3bc8dac5ba1d0f33d5269",
+     "optional": true
+    },
+    {
+     "name": "LIFT.OGG",
+     "dest": "TRACKS/JA/LIFT.OGG",
+     "md5": "549e1360be86b6593be827726c892361",
+     "optional": true
+    },
+    {
+     "name": "PRISON.OGG",
+     "dest": "TRACKS/JA/PRISON.OGG",
+     "md5": "eb1aa53b4aa4b0870ee4aa3c1c5261b8",
+     "optional": true
+    },
+    {
+     "name": "SNOW.OGG",
+     "dest": "TRACKS/JA/SNOW.OGG",
+     "md5": "1bcbf6b6cd41041aae66435538c40df9",
+     "optional": true
+    },
+    {
+     "name": "MANSION.OGG",
+     "dest": "TRACKS/MANSION.OGG",
+     "md5": "8fefca3f391af108f4823a9d7c0bfb23",
+     "optional": true
+    },
+    {
+     "name": "PYRAMID.OGG",
+     "dest": "TRACKS/PYRAMID.OGG",
+     "md5": "7865ef1774951f4ce038208a67ee35c2",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/RU/22.OGG",
+     "md5": "4ee194dca778e8f3a056b9edfc7391e5",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/RU/23.OGG",
+     "md5": "db09d4c0905074a21b4577ce2889ab67",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/RU/25.OGG",
+     "md5": "716d7b2b8dc4a810a6d33c869062068f",
+     "optional": true
+    },
+    {
+     "name": "26.OGG",
+     "dest": "TRACKS/RU/26.OGG",
+     "md5": "23c074423f167718b7c1cfca85db73d2",
+     "optional": true
+    },
+    {
+     "name": "27.OGG",
+     "dest": "TRACKS/RU/27.OGG",
+     "md5": "c277dfd9a4d9c0f0553fb275f4ca4cf2",
+     "optional": true
+    },
+    {
+     "name": "28.OGG",
+     "dest": "TRACKS/RU/28.OGG",
+     "md5": "04a1f9b36199b43da329338aff1eaa67",
+     "optional": true
+    },
+    {
+     "name": "29.OGG",
+     "dest": "TRACKS/RU/29.OGG",
+     "md5": "391a0d00bf6534ebc09a4a9f5523a7aa",
+     "optional": true
+    },
+    {
+     "name": "30.OGG",
+     "dest": "TRACKS/RU/30.OGG",
+     "md5": "6daede97ae6988a91d5ab4c27f1b92b5",
+     "optional": true
+    },
+    {
+     "name": "31.OGG",
+     "dest": "TRACKS/RU/31.OGG",
+     "md5": "48462350c8e9ec93d7eeeee541f95f1d",
+     "optional": true
+    },
+    {
+     "name": "32.OGG",
+     "dest": "TRACKS/RU/32.OGG",
+     "md5": "92921a4baa19d11b3da034579535344e",
+     "optional": true
+    },
+    {
+     "name": "33.OGG",
+     "dest": "TRACKS/RU/33.OGG",
+     "md5": "7ba7b6d70d3968503da2c15c7df112b5",
+     "optional": true
+    },
+    {
+     "name": "34.OGG",
+     "dest": "TRACKS/RU/34.OGG",
+     "md5": "7cf6d49a7748c801121b65192aeaac08",
+     "optional": true
+    },
+    {
+     "name": "35.OGG",
+     "dest": "TRACKS/RU/35.OGG",
+     "md5": "694e0919319287facc899e1d408af089",
+     "optional": true
+    },
+    {
+     "name": "36.OGG",
+     "dest": "TRACKS/RU/36.OGG",
+     "md5": "9e8025d8320c48b5c17ef48f9463609f",
+     "optional": true
+    },
+    {
+     "name": "37.OGG",
+     "dest": "TRACKS/RU/37.OGG",
+     "md5": "ad0a3dce03e60f0e3f068f266900b74a",
+     "optional": true
+    },
+    {
+     "name": "38.OGG",
+     "dest": "TRACKS/RU/38.OGG",
+     "md5": "6c0e88c33b88ab119a90dab86deab83c",
+     "optional": true
+    },
+    {
+     "name": "39.OGG",
+     "dest": "TRACKS/RU/39.OGG",
+     "md5": "a87f6f90e46d2fd3dff860c049ff22c7",
+     "optional": true
+    },
+    {
+     "name": "40.OGG",
+     "dest": "TRACKS/RU/40.OGG",
+     "md5": "6d3a7664c5939c1ddc77e01c567554f2",
+     "optional": true
+    },
+    {
+     "name": "41.OGG",
+     "dest": "TRACKS/RU/41.OGG",
+     "md5": "e44703ece0c85492b6d4d599df1042d2",
+     "optional": true
+    },
+    {
+     "name": "42.OGG",
+     "dest": "TRACKS/RU/42.OGG",
+     "md5": "0b5c3cdc0f4ae9036cd31e3ed3b17344",
+     "optional": true
+    },
+    {
+     "name": "43.OGG",
+     "dest": "TRACKS/RU/43.OGG",
+     "md5": "ed65658b98683119288b54c5be8d1a63",
+     "optional": true
+    },
+    {
+     "name": "44.OGG",
+     "dest": "TRACKS/RU/44.OGG",
+     "md5": "d5758517f7204e3a985bad350626c9f1",
+     "optional": true
+    },
+    {
+     "name": "45.OGG",
+     "dest": "TRACKS/RU/45.OGG",
+     "md5": "5f116b2345989b3331607a42713a3fb6",
+     "optional": true
+    },
+    {
+     "name": "46.OGG",
+     "dest": "TRACKS/RU/46.OGG",
+     "md5": "a44ef39e11da67b2c3e8368f4ae001aa",
+     "optional": true
+    },
+    {
+     "name": "47.OGG",
+     "dest": "TRACKS/RU/47.OGG",
+     "md5": "a694c65a618c75c49fa42117dbb99af0",
+     "optional": true
+    },
+    {
+     "name": "48.OGG",
+     "dest": "TRACKS/RU/48.OGG",
+     "md5": "2885b00686ab53dbb8905d82ceac7fd0",
+     "optional": true
+    },
+    {
+     "name": "49.OGG",
+     "dest": "TRACKS/RU/49.OGG",
+     "md5": "109de9859df25896f899d69b60968610",
+     "optional": true
+    },
+    {
+     "name": "50.OGG",
+     "dest": "TRACKS/RU/50.OGG",
+     "md5": "4fb6c4b345e112604906ab75d43b95e6",
+     "optional": true
+    },
+    {
+     "name": "51.OGG",
+     "dest": "TRACKS/RU/51.OGG",
+     "md5": "085687c90ed940853757fddb03f18073",
+     "optional": true
+    },
+    {
+     "name": "52.OGG",
+     "dest": "TRACKS/RU/52.OGG",
+     "md5": "3fafeeac8ca0073b7ed5d846b9fa0a5a",
+     "optional": true
+    },
+    {
+     "name": "53.OGG",
+     "dest": "TRACKS/RU/53.OGG",
+     "md5": "4935fb447ab27db13065c447a181f066",
+     "optional": true
+    },
+    {
+     "name": "54.OGG",
+     "dest": "TRACKS/RU/54.OGG",
+     "md5": "0fa306127f2ef08a043d92913be560dc",
+     "optional": true
+    },
+    {
+     "name": "55.OGG",
+     "dest": "TRACKS/RU/55.OGG",
+     "md5": "95e07ca63880ecdc9b8df84277a39d34",
+     "optional": true
+    },
+    {
+     "name": "56.OGG",
+     "dest": "TRACKS/RU/56.OGG",
+     "md5": "609e533ae0129835d6bcf22d1d378db2",
+     "optional": true
+    },
+    {
+     "name": "CAFE.OGG",
+     "dest": "TRACKS/RU/CAFE.OGG",
+     "md5": "df6b7508a4bf3d7084558d9867312cf1",
+     "optional": true
+    },
+    {
+     "name": "CANYON.OGG",
+     "dest": "TRACKS/RU/CANYON.OGG",
+     "md5": "68326365a4210b5f4562272e2739dcef",
+     "optional": true
+    },
+    {
+     "name": "LIFT.OGG",
+     "dest": "TRACKS/RU/LIFT.OGG",
+     "md5": "699a9cc0edad88746f6623eba32b15d2",
+     "optional": true
+    },
+    {
+     "name": "PRISON.OGG",
+     "dest": "TRACKS/RU/PRISON.OGG",
+     "md5": "ca965ccd8f7d9f8353e4667062c5d4ae",
+     "optional": true
+    },
+    {
+     "name": "SNOW.OGG",
+     "dest": "TRACKS/SNOW.OGG",
+     "md5": "c291480ee1c1cc64eff0d0eb2a87f48a",
+     "optional": true
+    },
+    {
+     "name": "VISION.OGG",
+     "dest": "TRACKS/VISION.OGG",
+     "md5": "bf8315324121b994bbac29ed92160d01",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "tomb-raider-ii-remastered-gog-1-1-2a",
+   "game": "Tomb Raider II",
+   "release": "Remastered (GOG 1.1.2a)",
+   "family": "Tomb Raider",
+   "ports": [
+    "OpenLara"
+   ],
+   "source": "recorded from the GOG installer's own file list; not in a public database",
+   "files": [
+    {
+     "name": "ASSAULT.TR2",
+     "dest": "DATA/ASSAULT.TR2",
+     "md5": "d6f218e32d172e67db60daa35ef7e114"
+    },
+    {
+     "name": "BOAT.TR2",
+     "dest": "DATA/BOAT.TR2",
+     "md5": "3aaf0aee44fbd2f52b3e17cb44b98e3b"
+    },
+    {
+     "name": "CATACOMB.TR2",
+     "dest": "DATA/CATACOMB.TR2",
+     "md5": "629eefb9558a215e452c87c35bfcc95a"
+    },
+    {
+     "name": "CUT1.TR2",
+     "dest": "DATA/CUT1.TR2",
+     "md5": "bc6bd4af656c6ce5ea4c388b23365f0a"
+    },
+    {
+     "name": "CUT2.TR2",
+     "dest": "DATA/CUT2.TR2",
+     "md5": "b3992380d8aa167b13f8e01a20ce2d7f"
+    },
+    {
+     "name": "CUT3.TR2",
+     "dest": "DATA/CUT3.TR2",
+     "md5": "170950c16fc31be97dbd42547acbf398"
+    },
+    {
+     "name": "CUT4.TR2",
+     "dest": "DATA/CUT4.TR2",
+     "md5": "afda52933e133a64f7cf624371e7445a"
+    },
+    {
+     "name": "DECK.TR2",
+     "dest": "DATA/DECK.TR2",
+     "md5": "5f3b660dac21f1ff182eef75343913f4"
+    },
+    {
+     "name": "EMPRTOMB.TR2",
+     "dest": "DATA/EMPRTOMB.TR2",
+     "md5": "3d3413eb305b54e0fc67d028accf413b"
+    },
+    {
+     "name": "FLOATING.TR2",
+     "dest": "DATA/FLOATING.TR2",
+     "md5": "4756d792860b1a8bb86effa7bdd0ce80"
+    },
+    {
+     "name": "LEVEL1.TR2",
+     "dest": "DATA/GM/LEVEL1.TR2",
+     "md5": "ecf84476a8ca3eb1330d0078203d36e3"
+    },
+    {
+     "name": "LEVEL2.TR2",
+     "dest": "DATA/GM/LEVEL2.TR2",
+     "md5": "338df62a6a7bd6eb4b7d2f303eeec429"
+    },
+    {
+     "name": "LEVEL3.TR2",
+     "dest": "DATA/GM/LEVEL3.TR2",
+     "md5": "f0cb2aafd4ddbb6cd09b1d21d9eda8c6"
+    },
+    {
+     "name": "LEVEL4.TR2",
+     "dest": "DATA/GM/LEVEL4.TR2",
+     "md5": "a43bacce79dd110f55fdf635b95523bf"
+    },
+    {
+     "name": "LEVEL5.TR2",
+     "dest": "DATA/GM/LEVEL5.TR2",
+     "md5": "7b31bc1d20cdf295d4c0883ac1383894"
+    },
+    {
+     "name": "HOUSE.TR2",
+     "dest": "DATA/HOUSE.TR2",
+     "md5": "07f7fde736c6a3a9c46f877bf275e1aa"
+    },
+    {
+     "name": "ICECAVE.TR2",
+     "dest": "DATA/ICECAVE.TR2",
+     "md5": "cf4f784bdfa0b5794b3437e4d9ed04d8"
+    },
+    {
+     "name": "KEEL.TR2",
+     "dest": "DATA/KEEL.TR2",
+     "md5": "90b734cbe488b2a926a8d02d7c7b24f8"
+    },
+    {
+     "name": "LIVING.TR2",
+     "dest": "DATA/LIVING.TR2",
+     "md5": "3bb6c263b3758e781e0823cd0e4e5366"
+    },
+    {
+     "name": "MONASTRY.TR2",
+     "dest": "DATA/MONASTRY.TR2",
+     "md5": "79e3f05f963acac6f864ba81555cc15d"
+    },
+    {
+     "name": "OPERA.TR2",
+     "dest": "DATA/OPERA.TR2",
+     "md5": "e2c74ab8e0fb81c45e85d1644392812a"
+    },
+    {
+     "name": "PLATFORM.TR2",
+     "dest": "DATA/PLATFORM.TR2",
+     "md5": "4edcca946398df186af62a50a5a0efcc"
+    },
+    {
+     "name": "RIG.TR2",
+     "dest": "DATA/RIG.TR2",
+     "md5": "7eee55f021b37a71068f4df9e628268d"
+    },
+    {
+     "name": "SKIDOO.TR2",
+     "dest": "DATA/SKIDOO.TR2",
+     "md5": "f60792466773c2fdd476ae11f9ad22e7"
+    },
+    {
+     "name": "TITLE.TR2",
+     "dest": "DATA/TITLE.TR2",
+     "md5": "5154d720880db8774c7dfbefdd16f2a8"
+    },
+    {
+     "name": "UNWATER.TR2",
+     "dest": "DATA/UNWATER.TR2",
+     "md5": "54b750469b48153af58af6922b4c1dff"
+    },
+    {
+     "name": "VENICE.TR2",
+     "dest": "DATA/VENICE.TR2",
+     "md5": "cab8e60a93bf0d57e6596770060cc174"
+    },
+    {
+     "name": "WALL.TR2",
+     "dest": "DATA/WALL.TR2",
+     "md5": "2afebdbb1c43fea9bf999f793b76ffa9"
+    },
+    {
+     "name": "XIAN.TR2",
+     "dest": "DATA/XIAN.TR2",
+     "md5": "25c5f07faecbe656e1c2190378d01e34"
+    },
+    {
+     "name": "MAIN.SFX",
+     "dest": "SFX/MAIN.SFX",
+     "md5": "7e91ba103bcf00a24f415acecdf12e99"
+    },
+    {
+     "name": "24.OGG",
+     "dest": "TRACKS/24.OGG",
+     "md5": "7fb29c02c9bd0d60f44d4d42251917b0",
+     "optional": true
+    },
+    {
+     "name": "26.OGG",
+     "dest": "TRACKS/26.OGG",
+     "md5": "142ff2b0eb849b1a99f22f81b00a2bba",
+     "optional": true
+    },
+    {
+     "name": "27.OGG",
+     "dest": "TRACKS/27.OGG",
+     "md5": "a301898e4289a55e3e32479cff396396",
+     "optional": true
+    },
+    {
+     "name": "28.OGG",
+     "dest": "TRACKS/28.OGG",
+     "md5": "0d81720034f4f9b6f15fd04cd0c8e1db",
+     "optional": true
+    },
+    {
+     "name": "29.OGG",
+     "dest": "TRACKS/29.OGG",
+     "md5": "6065308575b7f5d641a8545f67442fa4",
+     "optional": true
+    },
+    {
+     "name": "30.OGG",
+     "dest": "TRACKS/30.OGG",
+     "md5": "ddf4916bab3b31e4129d6791e3de7e69",
+     "optional": true
+    },
+    {
+     "name": "31.OGG",
+     "dest": "TRACKS/31.OGG",
+     "md5": "1e99c72ea19448253cfbf6372f339262",
+     "optional": true
+    },
+    {
+     "name": "32.OGG",
+     "dest": "TRACKS/32.OGG",
+     "md5": "9f577b61b36b0ef6a13bdbbeeaa11ef6",
+     "optional": true
+    },
+    {
+     "name": "33.OGG",
+     "dest": "TRACKS/33.OGG",
+     "md5": "31af3beeff14854dc3e848f906bae353",
+     "optional": true
+    },
+    {
+     "name": "34.OGG",
+     "dest": "TRACKS/34.OGG",
+     "md5": "5b5ea0b2f10da33188aa4ce3aaf05825",
+     "optional": true
+    },
+    {
+     "name": "35.OGG",
+     "dest": "TRACKS/35.OGG",
+     "md5": "8d4bc88d1998989c173a42baba0baa71",
+     "optional": true
+    },
+    {
+     "name": "36.OGG",
+     "dest": "TRACKS/36.OGG",
+     "md5": "24abf6c4f7602e7f562c11578c029e7a",
+     "optional": true
+    },
+    {
+     "name": "37.OGG",
+     "dest": "TRACKS/37.OGG",
+     "md5": "e745db5aeb020058ab166a9644a8ad0d",
+     "optional": true
+    },
+    {
+     "name": "38.OGG",
+     "dest": "TRACKS/38.OGG",
+     "md5": "f03170c859ae8f235a85058cf9f61253",
+     "optional": true
+    },
+    {
+     "name": "39.OGG",
+     "dest": "TRACKS/39.OGG",
+     "md5": "ccf20adb2937e512dec100e546ab78a0",
+     "optional": true
+    },
+    {
+     "name": "40.OGG",
+     "dest": "TRACKS/40.OGG",
+     "md5": "fec08fe57db404eabbcd5fb246e4d140",
+     "optional": true
+    },
+    {
+     "name": "41.OGG",
+     "dest": "TRACKS/41.OGG",
+     "md5": "3aadcfb59a1e466543ddae3be3415c9c",
+     "optional": true
+    },
+    {
+     "name": "42.OGG",
+     "dest": "TRACKS/42.OGG",
+     "md5": "66d1221dac47ea92249a39df62a81623",
+     "optional": true
+    },
+    {
+     "name": "43.OGG",
+     "dest": "TRACKS/43.OGG",
+     "md5": "f2ede0afcaccc9e637135358852af474",
+     "optional": true
+    },
+    {
+     "name": "44.OGG",
+     "dest": "TRACKS/44.OGG",
+     "md5": "f93e453e3bf5bbc030979a6626818899",
+     "optional": true
+    },
+    {
+     "name": "45.OGG",
+     "dest": "TRACKS/45.OGG",
+     "md5": "c1a5b3d462418b0acd2f17962fdea806",
+     "optional": true
+    },
+    {
+     "name": "46.OGG",
+     "dest": "TRACKS/46.OGG",
+     "md5": "e68113f0834e019c1e011064887e2703",
+     "optional": true
+    },
+    {
+     "name": "47.OGG",
+     "dest": "TRACKS/47.OGG",
+     "md5": "ee1e7bc54c085d08a240902ea268b761",
+     "optional": true
+    },
+    {
+     "name": "48.OGG",
+     "dest": "TRACKS/48.OGG",
+     "md5": "a1232c2db5f43c40561f7cd7eb653ffe",
+     "optional": true
+    },
+    {
+     "name": "49.OGG",
+     "dest": "TRACKS/49.OGG",
+     "md5": "aa54b378d26f2a93ca52291dda3c1fe1",
+     "optional": true
+    },
+    {
+     "name": "50.OGG",
+     "dest": "TRACKS/50.OGG",
+     "md5": "c6dbc2f2662d42e05dccbb47f119b9e5",
+     "optional": true
+    },
+    {
+     "name": "51.OGG",
+     "dest": "TRACKS/51.OGG",
+     "md5": "d7714a7a64babca37fb47dbe8f4d98f8",
+     "optional": true
+    },
+    {
+     "name": "52.OGG",
+     "dest": "TRACKS/52.OGG",
+     "md5": "539b43082001914d46a4aaf5e87a140f",
+     "optional": true
+    },
+    {
+     "name": "53.OGG",
+     "dest": "TRACKS/53.OGG",
+     "md5": "48910c3bba05b0a5c61a3bc75398767e",
+     "optional": true
+    },
+    {
+     "name": "54.OGG",
+     "dest": "TRACKS/54.OGG",
+     "md5": "1cb4caef3c30dd3b2dd558efc0effa28",
+     "optional": true
+    },
+    {
+     "name": "55.OGG",
+     "dest": "TRACKS/55.OGG",
+     "md5": "3c3ae8a209386becb8ce0e1f765f8377",
+     "optional": true
+    },
+    {
+     "name": "56.OGG",
+     "dest": "TRACKS/56.OGG",
+     "md5": "99cc0ed696b5cd1082e15ef8f4210bdb",
+     "optional": true
+    },
+    {
+     "name": "57.OGG",
+     "dest": "TRACKS/57.OGG",
+     "md5": "b1f5c9e24a2a3bbb22eb4086fe1a328f",
+     "optional": true
+    },
+    {
+     "name": "59.OGG",
+     "dest": "TRACKS/59.OGG",
+     "md5": "93574620deda13149200c66e22aef14f",
+     "optional": true
+    },
+    {
+     "name": "60.OGG",
+     "dest": "TRACKS/60.OGG",
+     "md5": "8c0c0876cc840cbfeab819c5130f33ab",
+     "optional": true
+    },
+    {
+     "name": "61.OGG",
+     "dest": "TRACKS/61.OGG",
+     "md5": "248785a54912437c010792047ce74ba9",
+     "optional": true
+    },
+    {
+     "name": "ANCIENT.OGG",
+     "dest": "TRACKS/ANCIENT.OGG",
+     "md5": "69188454623b9d3d0458189b6057b72a",
+     "optional": true
+    },
+    {
+     "name": "CRASH.OGG",
+     "dest": "TRACKS/CRASH.OGG",
+     "md5": "4743b3941738b4a934d0e858d9bfe5c4",
+     "optional": true
+    },
+    {
+     "name": "10.OGG",
+     "dest": "TRACKS/DE/10.OGG",
+     "md5": "c991dfa51dedd250aeb1b58d61dc10a5",
+     "optional": true
+    },
+    {
+     "name": "11.OGG",
+     "dest": "TRACKS/DE/11.OGG",
+     "md5": "880667c39b0e6c29d57868cf94f765ca",
+     "optional": true
+    },
+    {
+     "name": "12.OGG",
+     "dest": "TRACKS/DE/12.OGG",
+     "md5": "8a30e19a44454a49883578d5ea90197d",
+     "optional": true
+    },
+    {
+     "name": "13.OGG",
+     "dest": "TRACKS/DE/13.OGG",
+     "md5": "b3d142392977f018c20909ea13c97d8b",
+     "optional": true
+    },
+    {
+     "name": "14.OGG",
+     "dest": "TRACKS/DE/14.OGG",
+     "md5": "4ff4c08e20f8cf995c104e375ad7ff2e",
+     "optional": true
+    },
+    {
+     "name": "15.OGG",
+     "dest": "TRACKS/DE/15.OGG",
+     "md5": "59dd4f3a9271ddb03a6bf5dccf0e7031",
+     "optional": true
+    },
+    {
+     "name": "16.OGG",
+     "dest": "TRACKS/DE/16.OGG",
+     "md5": "1c7511518f1caf3e1d5c581ae7fae489",
+     "optional": true
+    },
+    {
+     "name": "17.OGG",
+     "dest": "TRACKS/DE/17.OGG",
+     "md5": "656f04edaf58974ede0528c3305e49b3",
+     "optional": true
+    },
+    {
+     "name": "18.OGG",
+     "dest": "TRACKS/DE/18.OGG",
+     "md5": "24ee24a432463238ae5c1b82911241a9",
+     "optional": true
+    },
+    {
+     "name": "19.OGG",
+     "dest": "TRACKS/DE/19.OGG",
+     "md5": "22461b9571890bdacd7258f23f3e9373",
+     "optional": true
+    },
+    {
+     "name": "2.OGG",
+     "dest": "TRACKS/DE/2.OGG",
+     "md5": "bd6eac5d7423edf417276222c46f310e",
+     "optional": true
+    },
+    {
+     "name": "20.OGG",
+     "dest": "TRACKS/DE/20.OGG",
+     "md5": "79412d711f275ce3714a81a2128d4774",
+     "optional": true
+    },
+    {
+     "name": "21.OGG",
+     "dest": "TRACKS/DE/21.OGG",
+     "md5": "a0064ceaff802dc2e92434b991d30b28",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/DE/22.OGG",
+     "md5": "548d2704d8b3fd1be0d4090feda51e93",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/DE/23.OGG",
+     "md5": "82e7a9e9814f8e4ccc6d14627d4449de",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/DE/25.OGG",
+     "md5": "5368913e83f6b165a7829d88647bfac3",
+     "optional": true
+    },
+    {
+     "name": "3.OGG",
+     "dest": "TRACKS/DE/3.OGG",
+     "md5": "3d8f9e7e513b26ffc064621b09f12c43",
+     "optional": true
+    },
+    {
+     "name": "4.OGG",
+     "dest": "TRACKS/DE/4.OGG",
+     "md5": "b22ffd774dfee9eec20433f07ed59369",
+     "optional": true
+    },
+    {
+     "name": "5.OGG",
+     "dest": "TRACKS/DE/5.OGG",
+     "md5": "2e8750c81b7c4b6da793fc6a0d4014e7",
+     "optional": true
+    },
+    {
+     "name": "58.OGG",
+     "dest": "TRACKS/DE/58.OGG",
+     "md5": "c5b85b6037b2f2c22b9066b6432c641d",
+     "optional": true
+    },
+    {
+     "name": "6.OGG",
+     "dest": "TRACKS/DE/6.OGG",
+     "md5": "867287e5970839e51750891fdb03ceab",
+     "optional": true
+    },
+    {
+     "name": "7.OGG",
+     "dest": "TRACKS/DE/7.OGG",
+     "md5": "f7d36ac2031f56287c78360a49103bb2",
+     "optional": true
+    },
+    {
+     "name": "8.OGG",
+     "dest": "TRACKS/DE/8.OGG",
+     "md5": "6412c7711c47534153fa5ea8ff0e660e",
+     "optional": true
+    },
+    {
+     "name": "9.OGG",
+     "dest": "TRACKS/DE/9.OGG",
+     "md5": "ce7dbc8d07089be44c24e3e455d81f8d",
+     "optional": true
+    },
+    {
+     "name": "10.OGG",
+     "dest": "TRACKS/EN/10.OGG",
+     "md5": "9ac4e077d82cc0018fd682e7f9178d2d",
+     "optional": true
+    },
+    {
+     "name": "11.OGG",
+     "dest": "TRACKS/EN/11.OGG",
+     "md5": "144197678203a8de4305109c3134864a",
+     "optional": true
+    },
+    {
+     "name": "12.OGG",
+     "dest": "TRACKS/EN/12.OGG",
+     "md5": "17336ae0252066447fe9642a1df0f5e5",
+     "optional": true
+    },
+    {
+     "name": "13.OGG",
+     "dest": "TRACKS/EN/13.OGG",
+     "md5": "36f9b5a25dee5f1e58be6237930f0381",
+     "optional": true
+    },
+    {
+     "name": "14.OGG",
+     "dest": "TRACKS/EN/14.OGG",
+     "md5": "8f2ff7876df8194e70defec902ebe4d6",
+     "optional": true
+    },
+    {
+     "name": "15.OGG",
+     "dest": "TRACKS/EN/15.OGG",
+     "md5": "1d3ad807f84609389aa56e116dc45228",
+     "optional": true
+    },
+    {
+     "name": "16.OGG",
+     "dest": "TRACKS/EN/16.OGG",
+     "md5": "f75bb41674acf0baf7db9a1cab6e63fb",
+     "optional": true
+    },
+    {
+     "name": "17.OGG",
+     "dest": "TRACKS/EN/17.OGG",
+     "md5": "41c0d8a4d676797ae07a952347e42532",
+     "optional": true
+    },
+    {
+     "name": "18.OGG",
+     "dest": "TRACKS/EN/18.OGG",
+     "md5": "44b64deab848231fc508b1a1ed8dd896",
+     "optional": true
+    },
+    {
+     "name": "19.OGG",
+     "dest": "TRACKS/EN/19.OGG",
+     "md5": "b93aa8f149083ed3d58742c02dddf0b8",
+     "optional": true
+    },
+    {
+     "name": "2.OGG",
+     "dest": "TRACKS/EN/2.OGG",
+     "md5": "3fe403ef8483f36a6cabdd15c6a347b5",
+     "optional": true
+    },
+    {
+     "name": "20.OGG",
+     "dest": "TRACKS/EN/20.OGG",
+     "md5": "b354bb155dec69282e9a7c11f8bf4a52",
+     "optional": true
+    },
+    {
+     "name": "21.OGG",
+     "dest": "TRACKS/EN/21.OGG",
+     "md5": "e035c4a0706ba51c521575a020ea7f48",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/EN/22.OGG",
+     "md5": "64731423534b05f52c1e8398de2cc7ee",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/EN/23.OGG",
+     "md5": "0f8b6406630cfb1093fa375570407579",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/EN/25.OGG",
+     "md5": "d665c8a920a461d7686a1be96556638a",
+     "optional": true
+    },
+    {
+     "name": "3.OGG",
+     "dest": "TRACKS/EN/3.OGG",
+     "md5": "8c2898fa74a569ce694519fd03aa9dc7",
+     "optional": true
+    },
+    {
+     "name": "4.OGG",
+     "dest": "TRACKS/EN/4.OGG",
+     "md5": "2af0dba52f7bc6c283a0d06a6eac6d26",
+     "optional": true
+    },
+    {
+     "name": "5.OGG",
+     "dest": "TRACKS/EN/5.OGG",
+     "md5": "0ad8cc985549f897bda4e7c18367ba07",
+     "optional": true
+    },
+    {
+     "name": "58.OGG",
+     "dest": "TRACKS/EN/58.OGG",
+     "md5": "1e24d15865a1e0ca975d656fb9b3599c",
+     "optional": true
+    },
+    {
+     "name": "6.OGG",
+     "dest": "TRACKS/EN/6.OGG",
+     "md5": "266870b014e2cb88244f5635228cfdc1",
+     "optional": true
+    },
+    {
+     "name": "7.OGG",
+     "dest": "TRACKS/EN/7.OGG",
+     "md5": "538b1bb31451ea9243585b83d4023585",
+     "optional": true
+    },
+    {
+     "name": "8.OGG",
+     "dest": "TRACKS/EN/8.OGG",
+     "md5": "029b835461079b8e75a19b1ff993f9a2",
+     "optional": true
+    },
+    {
+     "name": "9.OGG",
+     "dest": "TRACKS/EN/9.OGG",
+     "md5": "987a48cd76db8150342c3a8d73fc9b9f",
+     "optional": true
+    },
+    {
+     "name": "END.OGG",
+     "dest": "TRACKS/END.OGG",
+     "md5": "00febbf8bd8a3f74c54c2523cc4056d3",
+     "optional": true
+    },
+    {
+     "name": "10.OGG",
+     "dest": "TRACKS/FR/10.OGG",
+     "md5": "95745a542d2cee6ad2872e2978220ab5",
+     "optional": true
+    },
+    {
+     "name": "11.OGG",
+     "dest": "TRACKS/FR/11.OGG",
+     "md5": "d2b4ad11b4e213fa8ee5c614284afd05",
+     "optional": true
+    },
+    {
+     "name": "12.OGG",
+     "dest": "TRACKS/FR/12.OGG",
+     "md5": "74f6d5b15baf694ef444cae66b986345",
+     "optional": true
+    },
+    {
+     "name": "13.OGG",
+     "dest": "TRACKS/FR/13.OGG",
+     "md5": "c9261e2ef55695d8af7d80b401c58a00",
+     "optional": true
+    },
+    {
+     "name": "14.OGG",
+     "dest": "TRACKS/FR/14.OGG",
+     "md5": "f73287b6c64afc3816f2a98503131a3d",
+     "optional": true
+    },
+    {
+     "name": "15.OGG",
+     "dest": "TRACKS/FR/15.OGG",
+     "md5": "8349f3786f7c42f6b9734b7167bb3653",
+     "optional": true
+    },
+    {
+     "name": "16.OGG",
+     "dest": "TRACKS/FR/16.OGG",
+     "md5": "2d71dc2a2103b9a8f38ab424cd411d35",
+     "optional": true
+    },
+    {
+     "name": "17.OGG",
+     "dest": "TRACKS/FR/17.OGG",
+     "md5": "8ed0664584e2f5d49a65dfd57435de45",
+     "optional": true
+    },
+    {
+     "name": "18.OGG",
+     "dest": "TRACKS/FR/18.OGG",
+     "md5": "f115007716fcbc23ff91596c0f0eda6d",
+     "optional": true
+    },
+    {
+     "name": "19.OGG",
+     "dest": "TRACKS/FR/19.OGG",
+     "md5": "1f4c7c5586ec3595409cd037c6d0e5c4",
+     "optional": true
+    },
+    {
+     "name": "2.OGG",
+     "dest": "TRACKS/FR/2.OGG",
+     "md5": "d0124d7b67f5d05bf83f2a9c17adfcf6",
+     "optional": true
+    },
+    {
+     "name": "20.OGG",
+     "dest": "TRACKS/FR/20.OGG",
+     "md5": "34d03c732496316ac67424ce22098e2b",
+     "optional": true
+    },
+    {
+     "name": "21.OGG",
+     "dest": "TRACKS/FR/21.OGG",
+     "md5": "f3f843cf9743fcca90dd4cc9f41062d1",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/FR/22.OGG",
+     "md5": "08474994366f1a9f3d4633367398dcae",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/FR/23.OGG",
+     "md5": "ecdc25785c5eb58aa268a08b4a936315",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/FR/25.OGG",
+     "md5": "a1578706c0357841ff25bf01bf89dc1d",
+     "optional": true
+    },
+    {
+     "name": "3.OGG",
+     "dest": "TRACKS/FR/3.OGG",
+     "md5": "d3b4e99f1b55292414b1d362d3e73011",
+     "optional": true
+    },
+    {
+     "name": "4.OGG",
+     "dest": "TRACKS/FR/4.OGG",
+     "md5": "44cff71c82c1af03a57f613418ced46b",
+     "optional": true
+    },
+    {
+     "name": "5.OGG",
+     "dest": "TRACKS/FR/5.OGG",
+     "md5": "cf292bf8904d15d299824467ad91edca",
+     "optional": true
+    },
+    {
+     "name": "58.OGG",
+     "dest": "TRACKS/FR/58.OGG",
+     "md5": "82007bc1e2ec06f8e2652017477f5fb5",
+     "optional": true
+    },
+    {
+     "name": "6.OGG",
+     "dest": "TRACKS/FR/6.OGG",
+     "md5": "bce25619a65ffb69c0dbbb0f3a6170cf",
+     "optional": true
+    },
+    {
+     "name": "7.OGG",
+     "dest": "TRACKS/FR/7.OGG",
+     "md5": "a25f9acd6f3fa9b3ac340ec7a455a804",
+     "optional": true
+    },
+    {
+     "name": "8.OGG",
+     "dest": "TRACKS/FR/8.OGG",
+     "md5": "aae7eb07949b094e1166da97c3325c45",
+     "optional": true
+    },
+    {
+     "name": "9.OGG",
+     "dest": "TRACKS/FR/9.OGG",
+     "md5": "4d964cf2c528ebbaf8743dfe9d5aa878",
+     "optional": true
+    },
+    {
+     "name": "10.OGG",
+     "dest": "TRACKS/IT/10.OGG",
+     "md5": "e221bc79a45e20acdf7b2ccc27999163",
+     "optional": true
+    },
+    {
+     "name": "11.OGG",
+     "dest": "TRACKS/IT/11.OGG",
+     "md5": "eaff4372c1f79ceca22420707be9a5b7",
+     "optional": true
+    },
+    {
+     "name": "12.OGG",
+     "dest": "TRACKS/IT/12.OGG",
+     "md5": "b7b3337922e9d5c698438cd7d3982c94",
+     "optional": true
+    },
+    {
+     "name": "13.OGG",
+     "dest": "TRACKS/IT/13.OGG",
+     "md5": "f12beb338ab988d55f8310e68eac1290",
+     "optional": true
+    },
+    {
+     "name": "14.OGG",
+     "dest": "TRACKS/IT/14.OGG",
+     "md5": "fdca7d8cbf14e5ad9b94328440a1e304",
+     "optional": true
+    },
+    {
+     "name": "15.OGG",
+     "dest": "TRACKS/IT/15.OGG",
+     "md5": "ff3bff88eee044759fa2bcadeb5f1304",
+     "optional": true
+    },
+    {
+     "name": "16.OGG",
+     "dest": "TRACKS/IT/16.OGG",
+     "md5": "b206e99ee259d6b2bed5972f8c1c123b",
+     "optional": true
+    },
+    {
+     "name": "17.OGG",
+     "dest": "TRACKS/IT/17.OGG",
+     "md5": "e10f7c93cc8807876de4f35777c0fbb1",
+     "optional": true
+    },
+    {
+     "name": "18.OGG",
+     "dest": "TRACKS/IT/18.OGG",
+     "md5": "ceeb52fd7b361997b749db8c93b68454",
+     "optional": true
+    },
+    {
+     "name": "19.OGG",
+     "dest": "TRACKS/IT/19.OGG",
+     "md5": "22f9ec88e6b3de8e95fc58335e40f5e8",
+     "optional": true
+    },
+    {
+     "name": "2.OGG",
+     "dest": "TRACKS/IT/2.OGG",
+     "md5": "177af3409377f29495590f8a72da421f",
+     "optional": true
+    },
+    {
+     "name": "20.OGG",
+     "dest": "TRACKS/IT/20.OGG",
+     "md5": "b38ea316fca6c1e9214d7abedc70fabb",
+     "optional": true
+    },
+    {
+     "name": "21.OGG",
+     "dest": "TRACKS/IT/21.OGG",
+     "md5": "fe96260b15e160995c824569ad6994e0",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/IT/22.OGG",
+     "md5": "c4cd184449b37a6e714d079f3c9a1d9f",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/IT/23.OGG",
+     "md5": "92556b41ce6ae7c0acc47a18fb132f0e",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/IT/25.OGG",
+     "md5": "6670eddaa7bb283c5264c35a76602569",
+     "optional": true
+    },
+    {
+     "name": "3.OGG",
+     "dest": "TRACKS/IT/3.OGG",
+     "md5": "bdbeb395d2096b5c62bdfd0731fd64d1",
+     "optional": true
+    },
+    {
+     "name": "4.OGG",
+     "dest": "TRACKS/IT/4.OGG",
+     "md5": "ec428609feba2e12bc686549e515b50a",
+     "optional": true
+    },
+    {
+     "name": "5.OGG",
+     "dest": "TRACKS/IT/5.OGG",
+     "md5": "2481575896ab142a0deeaf5e869c3a08",
+     "optional": true
+    },
+    {
+     "name": "58.OGG",
+     "dest": "TRACKS/IT/58.OGG",
+     "md5": "7b985568f79dd0775ad7e42b600dc0d7",
+     "optional": true
+    },
+    {
+     "name": "6.OGG",
+     "dest": "TRACKS/IT/6.OGG",
+     "md5": "b77c886ce8881df73543a8b0752190a2",
+     "optional": true
+    },
+    {
+     "name": "7.OGG",
+     "dest": "TRACKS/IT/7.OGG",
+     "md5": "6dbb497efac70cc1694f35d7909d1f3e",
+     "optional": true
+    },
+    {
+     "name": "8.OGG",
+     "dest": "TRACKS/IT/8.OGG",
+     "md5": "4a6b63cbb9f4fca0d97c494b91592a92",
+     "optional": true
+    },
+    {
+     "name": "9.OGG",
+     "dest": "TRACKS/IT/9.OGG",
+     "md5": "d2c13da573b0071a83128393311e3ef2",
+     "optional": true
+    },
+    {
+     "name": "10.OGG",
+     "dest": "TRACKS/JA/10.OGG",
+     "md5": "ba29ad96eb971664d98d092a9119ac31",
+     "optional": true
+    },
+    {
+     "name": "11.OGG",
+     "dest": "TRACKS/JA/11.OGG",
+     "md5": "d15bcd617f0f6e9692ef881241f3adc9",
+     "optional": true
+    },
+    {
+     "name": "12.OGG",
+     "dest": "TRACKS/JA/12.OGG",
+     "md5": "f21d40946e89c46555c3d8ddd9b3b0ba",
+     "optional": true
+    },
+    {
+     "name": "13.OGG",
+     "dest": "TRACKS/JA/13.OGG",
+     "md5": "bf1af2640b1d10a60539c6d35f35064a",
+     "optional": true
+    },
+    {
+     "name": "14.OGG",
+     "dest": "TRACKS/JA/14.OGG",
+     "md5": "85fb446eeebc0b7b32922dd6221dcde6",
+     "optional": true
+    },
+    {
+     "name": "15.OGG",
+     "dest": "TRACKS/JA/15.OGG",
+     "md5": "2c09a9c6d4ff050b09578778630ba4c8",
+     "optional": true
+    },
+    {
+     "name": "16.OGG",
+     "dest": "TRACKS/JA/16.OGG",
+     "md5": "e58678b8e7db5d35b357f74f619bee17",
+     "optional": true
+    },
+    {
+     "name": "17.OGG",
+     "dest": "TRACKS/JA/17.OGG",
+     "md5": "50f6a14e13076653ce4d9c9bb55ccae2",
+     "optional": true
+    },
+    {
+     "name": "18.OGG",
+     "dest": "TRACKS/JA/18.OGG",
+     "md5": "ee73bdf3b2403b4eb4788a8a7a51b99a",
+     "optional": true
+    },
+    {
+     "name": "19.OGG",
+     "dest": "TRACKS/JA/19.OGG",
+     "md5": "ec1e45656f03dac87b7479d0b8a8037e",
+     "optional": true
+    },
+    {
+     "name": "2.OGG",
+     "dest": "TRACKS/JA/2.OGG",
+     "md5": "56a0a008f89a7b557c6dd12efb3ce8e1",
+     "optional": true
+    },
+    {
+     "name": "20.OGG",
+     "dest": "TRACKS/JA/20.OGG",
+     "md5": "41b91cf89b474cc8647dc1d6aa17331f",
+     "optional": true
+    },
+    {
+     "name": "21.OGG",
+     "dest": "TRACKS/JA/21.OGG",
+     "md5": "0fe3a7b84cdd75d5e34bf3b2ed805436",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/JA/22.OGG",
+     "md5": "714676e41b2e4e2c878265dd0e65e3ac",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/JA/23.OGG",
+     "md5": "9a7197d0af469f462a0bcfb0949bb9c8",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/JA/25.OGG",
+     "md5": "3896df77642cdb8f851b5b9a5b023819",
+     "optional": true
+    },
+    {
+     "name": "3.OGG",
+     "dest": "TRACKS/JA/3.OGG",
+     "md5": "68f288d528fab6017c6e363f77bfbd0c",
+     "optional": true
+    },
+    {
+     "name": "4.OGG",
+     "dest": "TRACKS/JA/4.OGG",
+     "md5": "8ba9c4b0099b7e3ae04c9ab6b9cfd2e0",
+     "optional": true
+    },
+    {
+     "name": "5.OGG",
+     "dest": "TRACKS/JA/5.OGG",
+     "md5": "3ff05363e937a30b7abd3acef484f8c4",
+     "optional": true
+    },
+    {
+     "name": "58.OGG",
+     "dest": "TRACKS/JA/58.OGG",
+     "md5": "49e5107c703bef593d2ca95123622486",
+     "optional": true
+    },
+    {
+     "name": "6.OGG",
+     "dest": "TRACKS/JA/6.OGG",
+     "md5": "2a735024a38788f912c556ea8c266b73",
+     "optional": true
+    },
+    {
+     "name": "7.OGG",
+     "dest": "TRACKS/JA/7.OGG",
+     "md5": "1f2268307b5d410806006043ee6553a5",
+     "optional": true
+    },
+    {
+     "name": "8.OGG",
+     "dest": "TRACKS/JA/8.OGG",
+     "md5": "9af77024708f60781e399b91b42b1457",
+     "optional": true
+    },
+    {
+     "name": "9.OGG",
+     "dest": "TRACKS/JA/9.OGG",
+     "md5": "07cffdecdb81d9b2faea9235a4bcf6c7",
+     "optional": true
+    },
+    {
+     "name": "JEEP.OGG",
+     "dest": "TRACKS/JEEP.OGG",
+     "md5": "f69740208fcd475250ba04b7b482f22b",
+     "optional": true
+    },
+    {
+     "name": "LANDING.OGG",
+     "dest": "TRACKS/LANDING.OGG",
+     "md5": "0a9f22b4b5bc3143580684485d96d5d7",
+     "optional": true
+    },
+    {
+     "name": "MODERN.OGG",
+     "dest": "TRACKS/MODERN.OGG",
+     "md5": "a16effb8782c74d1d0fc96e5685792a1",
+     "optional": true
+    },
+    {
+     "name": "MS.OGG",
+     "dest": "TRACKS/MS.OGG",
+     "md5": "acbfcc4459519c0e2a20f1c02d230d21",
+     "optional": true
+    },
+    {
+     "name": "10.OGG",
+     "dest": "TRACKS/RU/10.OGG",
+     "md5": "c6d14fa08a3477c6574c7a3e9591c509",
+     "optional": true
+    },
+    {
+     "name": "11.OGG",
+     "dest": "TRACKS/RU/11.OGG",
+     "md5": "74a8546ebf71c6d7d38901fb0e265cc0",
+     "optional": true
+    },
+    {
+     "name": "12.OGG",
+     "dest": "TRACKS/RU/12.OGG",
+     "md5": "6caa8a27438f20d1183e8811bdba574b",
+     "optional": true
+    },
+    {
+     "name": "13.OGG",
+     "dest": "TRACKS/RU/13.OGG",
+     "md5": "ba4577548cfd6c7f072676d3308cd22f",
+     "optional": true
+    },
+    {
+     "name": "14.OGG",
+     "dest": "TRACKS/RU/14.OGG",
+     "md5": "cb70c08ea77bf13d504a1a7472c35ad0",
+     "optional": true
+    },
+    {
+     "name": "15.OGG",
+     "dest": "TRACKS/RU/15.OGG",
+     "md5": "a5d42163ad11891706167071c8474906",
+     "optional": true
+    },
+    {
+     "name": "16.OGG",
+     "dest": "TRACKS/RU/16.OGG",
+     "md5": "6cf338ab7d0fe91a9c06897823c57d2f",
+     "optional": true
+    },
+    {
+     "name": "17.OGG",
+     "dest": "TRACKS/RU/17.OGG",
+     "md5": "61821ad10907f05157e7f68217c10279",
+     "optional": true
+    },
+    {
+     "name": "18.OGG",
+     "dest": "TRACKS/RU/18.OGG",
+     "md5": "4a7aec00d4cdc82c020df484a0d9d859",
+     "optional": true
+    },
+    {
+     "name": "19.OGG",
+     "dest": "TRACKS/RU/19.OGG",
+     "md5": "f4cbbadb009da168218c656b3a199252",
+     "optional": true
+    },
+    {
+     "name": "2.OGG",
+     "dest": "TRACKS/RU/2.OGG",
+     "md5": "4ca48c91726af02e3603bb5a70135e92",
+     "optional": true
+    },
+    {
+     "name": "20.OGG",
+     "dest": "TRACKS/RU/20.OGG",
+     "md5": "270c50bf108fb35dfd547e4c8c2f9da2",
+     "optional": true
+    },
+    {
+     "name": "21.OGG",
+     "dest": "TRACKS/RU/21.OGG",
+     "md5": "546078fd46b6f95fd70fd93f6a7170c4",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/RU/22.OGG",
+     "md5": "67908542922d534b831592fa3fe4762b",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/RU/23.OGG",
+     "md5": "3284ad0680e6122e91ab39d7f5eac80c",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/RU/25.OGG",
+     "md5": "ae6755e06e863e4bed2341c547e9f9d3",
+     "optional": true
+    },
+    {
+     "name": "3.OGG",
+     "dest": "TRACKS/RU/3.OGG",
+     "md5": "eb9295e737e396828d566e75311ba4b4",
+     "optional": true
+    },
+    {
+     "name": "4.OGG",
+     "dest": "TRACKS/RU/4.OGG",
+     "md5": "0ccd0131df7099d427a918357279e3eb",
+     "optional": true
+    },
+    {
+     "name": "5.OGG",
+     "dest": "TRACKS/RU/5.OGG",
+     "md5": "0853272fcbafc28613d676e55d0fdce5",
+     "optional": true
+    },
+    {
+     "name": "58.OGG",
+     "dest": "TRACKS/RU/58.OGG",
+     "md5": "dbef3ab8f6e2dacf35cbbbf065877619",
+     "optional": true
+    },
+    {
+     "name": "6.OGG",
+     "dest": "TRACKS/RU/6.OGG",
+     "md5": "cccc50e23512527ccaae5ee232db7092",
+     "optional": true
+    },
+    {
+     "name": "7.OGG",
+     "dest": "TRACKS/RU/7.OGG",
+     "md5": "5b6f22af5769c2006151acf8a10c3a6b",
+     "optional": true
+    },
+    {
+     "name": "8.OGG",
+     "dest": "TRACKS/RU/8.OGG",
+     "md5": "9f3e0ed7b2ed5b4e4435b595498d9467",
+     "optional": true
+    },
+    {
+     "name": "9.OGG",
+     "dest": "TRACKS/RU/9.OGG",
+     "md5": "14b89446e9922c2f1d3997ffccea9bcb",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "tomb-raider-iii-remastered-gog-1-1-2a",
+   "game": "Tomb Raider III",
+   "release": "Remastered (GOG 1.1.2a)",
+   "family": "Tomb Raider",
+   "ports": [
+    "OpenLara"
+   ],
+   "source": "recorded from the GOG installer's own file list; not in a public database",
+   "files": [
+    {
+     "name": "ANTARC.TR2",
+     "dest": "DATA/ANTARC.TR2",
+     "md5": "9a1f7162eb7e2b3a57a17e92e0edfbb6"
+    },
+    {
+     "name": "AREA51.TR2",
+     "dest": "DATA/AREA51.TR2",
+     "md5": "5e4d62be8333842ef61ac6720b8b77c3"
+    },
+    {
+     "name": "CHAMBER.TR2",
+     "dest": "DATA/CHAMBER.TR2",
+     "md5": "ee94ce8722881ab7a1c66cda17bef933"
+    },
+    {
+     "name": "CITY.TR2",
+     "dest": "DATA/CITY.TR2",
+     "md5": "436620ba935ffc3cd798cf598ee46ae4"
+    },
+    {
+     "name": "COMPOUND.TR2",
+     "dest": "DATA/COMPOUND.TR2",
+     "md5": "150b8eae81456cc7b928a40c1c9992ce"
+    },
+    {
+     "name": "CRASH.TR2",
+     "dest": "DATA/CRASH.TR2",
+     "md5": "005183d2dd54f5fbb4ccf3293d643964"
+    },
+    {
+     "name": "HOUSE.TR2",
+     "dest": "DATA/HOUSE.TR2",
+     "md5": "7894cb25312114d969b79d7a7fb17f67"
+    },
+    {
+     "name": "JUNGLE.TR2",
+     "dest": "DATA/JUNGLE.TR2",
+     "md5": "bd2ded2e22845cd467b78d77aa01bf39"
+    },
+    {
+     "name": "CHUNNEL.TR2",
+     "dest": "DATA/LA/CHUNNEL.TR2",
+     "md5": "b99c1af5f462344c267a2141b238fcb4"
+    },
+    {
+     "name": "SCOTLAND.TR2",
+     "dest": "DATA/LA/SCOTLAND.TR2",
+     "md5": "6efcc71cace4527a0b79128111910eb7"
+    },
+    {
+     "name": "SLINC.TR2",
+     "dest": "DATA/LA/SLINC.TR2",
+     "md5": "ac3b508ae772b3fbd4b16b83b829dfc6"
+    },
+    {
+     "name": "UNDERSEA.TR2",
+     "dest": "DATA/LA/UNDERSEA.TR2",
+     "md5": "1a715a8b7c21e1077bdd31882b7bc822"
+    },
+    {
+     "name": "WILLSDEN.TR2",
+     "dest": "DATA/LA/WILLSDEN.TR2",
+     "md5": "8dc5ff814b23b0654a0b261e501d0320"
+    },
+    {
+     "name": "ZOO.TR2",
+     "dest": "DATA/LA/ZOO.TR2",
+     "md5": "3c68eaa0be796ab6521307f8e19e7503"
+    },
+    {
+     "name": "MINES.TR2",
+     "dest": "DATA/MINES.TR2",
+     "md5": "d107f57cecfc03b53d00a46a0111dce5"
+    },
+    {
+     "name": "NEVADA.TR2",
+     "dest": "DATA/NEVADA.TR2",
+     "md5": "62893b73166013b21e2fb3d9c8d9d606"
+    },
+    {
+     "name": "OFFICE.TR2",
+     "dest": "DATA/OFFICE.TR2",
+     "md5": "69a07074215c08a547a0055b774bacec"
+    },
+    {
+     "name": "QUADCHAS.TR2",
+     "dest": "DATA/QUADCHAS.TR2",
+     "md5": "e4d88cb486c8054f7db6076ab9748792"
+    },
+    {
+     "name": "RAPIDS.TR2",
+     "dest": "DATA/RAPIDS.TR2",
+     "md5": "0cebb72fee215b40b722f0e96106a3a9"
+    },
+    {
+     "name": "ROOFS.TR2",
+     "dest": "DATA/ROOFS.TR2",
+     "md5": "633b0245e14c5b7faab90d1f549ac488"
+    },
+    {
+     "name": "SEWER.TR2",
+     "dest": "DATA/SEWER.TR2",
+     "md5": "864a61e73a371dfe0c593f8a233930ec"
+    },
+    {
+     "name": "SHORE.TR2",
+     "dest": "DATA/SHORE.TR2",
+     "md5": "8080e2eb148541bc44a74317fbb93ad2"
+    },
+    {
+     "name": "STPAUL.TR2",
+     "dest": "DATA/STPAUL.TR2",
+     "md5": "1c4249c0fff242da45728f5177122c10"
+    },
+    {
+     "name": "TEMPLE.TR2",
+     "dest": "DATA/TEMPLE.TR2",
+     "md5": "b7af59e80ae03e05202754764a8fb132"
+    },
+    {
+     "name": "TITLE.TR2",
+     "dest": "DATA/TITLE.TR2",
+     "md5": "27ff284790ad7eee1b4e947d5e5c461a"
+    },
+    {
+     "name": "TONYBOSS.TR2",
+     "dest": "DATA/TONYBOSS.TR2",
+     "md5": "93cbd2ad51822c133a92e8ac25e4834f"
+    },
+    {
+     "name": "TOWER.TR2",
+     "dest": "DATA/TOWER.TR2",
+     "md5": "57a207f21c00362ce60f0ad3f5455a07"
+    },
+    {
+     "name": "TRIBOSS.TR2",
+     "dest": "DATA/TRIBOSS.TR2",
+     "md5": "5c18e057ea40e4c1ceecebc5a9d9cd65"
+    },
+    {
+     "name": "CUT1.TR2",
+     "dest": "CUTS/CUT1.TR2",
+     "md5": "e54ce1ac0106a76f72432db8e02c8dbf"
+    },
+    {
+     "name": "CUT11.TR2",
+     "dest": "CUTS/CUT11.TR2",
+     "md5": "a75d14b398ffbbca13bee7bc3ff0c080"
+    },
+    {
+     "name": "CUT12.TR2",
+     "dest": "CUTS/CUT12.TR2",
+     "md5": "0bfe24996a41984434de13470e359b05"
+    },
+    {
+     "name": "CUT2.TR2",
+     "dest": "CUTS/CUT2.TR2",
+     "md5": "81ff9f99044738510cccacc3646fc347"
+    },
+    {
+     "name": "CUT3.TR2",
+     "dest": "CUTS/CUT3.TR2",
+     "md5": "3135f022bceccc129c43997c2e53320c"
+    },
+    {
+     "name": "CUT4.TR2",
+     "dest": "CUTS/CUT4.TR2",
+     "md5": "4a061d14750d36c236ae4e2c22e75aa4"
+    },
+    {
+     "name": "CUT5.TR2",
+     "dest": "CUTS/CUT5.TR2",
+     "md5": "86290b1ac08dfb0d500357d9e861c072"
+    },
+    {
+     "name": "CUT6.TR2",
+     "dest": "CUTS/CUT6.TR2",
+     "md5": "21577b6e5828f1535ece0ca45b63ad5a"
+    },
+    {
+     "name": "CUT7.TR2",
+     "dest": "CUTS/CUT7.TR2",
+     "md5": "19b04538646d2603308f37cea64d8e66"
+    },
+    {
+     "name": "CUT8.TR2",
+     "dest": "CUTS/CUT8.TR2",
+     "md5": "ab459301b03aab6c35327284cacbd0bd"
+    },
+    {
+     "name": "CUT9.TR2",
+     "dest": "CUTS/CUT9.TR2",
+     "md5": "28180b6e049b439413cd657870bf8474"
+    },
+    {
+     "name": "MAIN.SFX",
+     "dest": "SFX/MAIN.SFX",
+     "md5": "1b8cc731b696de9a8bff8734af8fa863"
+    },
+    {
+     "name": "10.OGG",
+     "dest": "TRACKS/10.OGG",
+     "md5": "23bbfc6854f58d041bdb55172ef60050",
+     "optional": true
+    },
+    {
+     "name": "11.OGG",
+     "dest": "TRACKS/11.OGG",
+     "md5": "09d74179d02478a17fde1e94f8085b70",
+     "optional": true
+    },
+    {
+     "name": "12.OGG",
+     "dest": "TRACKS/12.OGG",
+     "md5": "8b515fc8a18a9fd045b5068c7b573af0",
+     "optional": true
+    },
+    {
+     "name": "120.OGG",
+     "dest": "TRACKS/120.OGG",
+     "md5": "0bf3ca9106d0cbe295133839ea411637",
+     "optional": true
+    },
+    {
+     "name": "121.OGG",
+     "dest": "TRACKS/121.OGG",
+     "md5": "cc3130aa48a37d88f92e892f4c1fbe7c",
+     "optional": true
+    },
+    {
+     "name": "122.OGG",
+     "dest": "TRACKS/122.OGG",
+     "md5": "c77938435028a58b201f0b598d7b08d5",
+     "optional": true
+    },
+    {
+     "name": "123.OGG",
+     "dest": "TRACKS/123.OGG",
+     "md5": "8c803516af06e77bd9ad0a470cc9e7bc",
+     "optional": true
+    },
+    {
+     "name": "13.OGG",
+     "dest": "TRACKS/13.OGG",
+     "md5": "341285320d53153ad229ca0f2edd3010",
+     "optional": true
+    },
+    {
+     "name": "14.OGG",
+     "dest": "TRACKS/14.OGG",
+     "md5": "5aecfdeeb0cdd12f18536479d635e798",
+     "optional": true
+    },
+    {
+     "name": "15.OGG",
+     "dest": "TRACKS/15.OGG",
+     "md5": "c9a1f4d81e4c2c80842344cbfc88ebc2",
+     "optional": true
+    },
+    {
+     "name": "16.OGG",
+     "dest": "TRACKS/16.OGG",
+     "md5": "dce369103b53dd06f43a0bf2cf4570ab",
+     "optional": true
+    },
+    {
+     "name": "17.OGG",
+     "dest": "TRACKS/17.OGG",
+     "md5": "0d772710c595cb2667b13ba4a36ac3c3",
+     "optional": true
+    },
+    {
+     "name": "18.OGG",
+     "dest": "TRACKS/18.OGG",
+     "md5": "a4f91080c4066965af996ef60aaecc6e",
+     "optional": true
+    },
+    {
+     "name": "19.OGG",
+     "dest": "TRACKS/19.OGG",
+     "md5": "a0e512ad372fb3fcda6d1d1e99766b20",
+     "optional": true
+    },
+    {
+     "name": "2.OGG",
+     "dest": "TRACKS/2.OGG",
+     "md5": "ed06be13a78acdeaab980f8538b999e1",
+     "optional": true
+    },
+    {
+     "name": "20.OGG",
+     "dest": "TRACKS/20.OGG",
+     "md5": "80cef2c8c4a76da4a9d25a7a28f03c61",
+     "optional": true
+    },
+    {
+     "name": "21.OGG",
+     "dest": "TRACKS/21.OGG",
+     "md5": "190b5e50f89ba1d081abd6c9dc4e92c8",
+     "optional": true
+    },
+    {
+     "name": "22.OGG",
+     "dest": "TRACKS/22.OGG",
+     "md5": "85815c0b200a815db3219c460391fb2f",
+     "optional": true
+    },
+    {
+     "name": "23.OGG",
+     "dest": "TRACKS/23.OGG",
+     "md5": "be6dd5bfb0fea0a1ccb6618be1ba31c8",
+     "optional": true
+    },
+    {
+     "name": "24.OGG",
+     "dest": "TRACKS/24.OGG",
+     "md5": "691e661853f1cfdb448d55111a78b454",
+     "optional": true
+    },
+    {
+     "name": "25.OGG",
+     "dest": "TRACKS/25.OGG",
+     "md5": "9f70ad32ced807626b4e5215079dc6cc",
+     "optional": true
+    },
+    {
+     "name": "26.OGG",
+     "dest": "TRACKS/26.OGG",
+     "md5": "3ca56414f86a3f91cb6adf308d1641ec",
+     "optional": true
+    },
+    {
+     "name": "27.OGG",
+     "dest": "TRACKS/27.OGG",
+     "md5": "300722c5da500c8a6915997129c71bd1",
+     "optional": true
+    },
+    {
+     "name": "28.OGG",
+     "dest": "TRACKS/28.OGG",
+     "md5": "7334094f542763e8ca00803708cb5038",
+     "optional": true
+    },
+    {
+     "name": "29.OGG",
+     "dest": "TRACKS/29.OGG",
+     "md5": "587360e7d24782b79c260b6df434b315",
+     "optional": true
+    },
+    {
+     "name": "3.OGG",
+     "dest": "TRACKS/3.OGG",
+     "md5": "2e856ef2bfde16242c4222ccf0baa5c1",
+     "optional": true
+    },
+    {
+     "name": "30.OGG",
+     "dest": "TRACKS/30.OGG",
+     "md5": "47ccfbc13868883f30585bbe59d8f4c5",
+     "optional": true
+    },
+    {
+     "name": "31.OGG",
+     "dest": "TRACKS/31.OGG",
+     "md5": "e3c352dc16dea241ade44a8e1d09010b",
+     "optional": true
+    },
+    {
+     "name": "32.OGG",
+     "dest": "TRACKS/32.OGG",
+     "md5": "1012b01bf4b3678e0de914ae8122c215",
+     "optional": true
+    },
+    {
+     "name": "33.OGG",
+     "dest": "TRACKS/33.OGG",
+     "md5": "ea0cbc33b91efe82814659a80b5f6690",
+     "optional": true
+    },
+    {
+     "name": "34.OGG",
+     "dest": "TRACKS/34.OGG",
+     "md5": "1e2196d2f39293fd3fe227922a401fbe",
+     "optional": true
+    },
+    {
+     "name": "35.OGG",
+     "dest": "TRACKS/35.OGG",
+     "md5": "d0adc410ddb9e4a73c940773e43f3467",
+     "optional": true
+    },
+    {
+     "name": "36.OGG",
+     "dest": "TRACKS/36.OGG",
+     "md5": "196fb43cb9077d9db4ee6e3565b30564",
+     "optional": true
+    },
+    {
+     "name": "37.OGG",
+     "dest": "TRACKS/37.OGG",
+     "md5": "64aa5c9e2af48e1fc981e91e8ff59591",
+     "optional": true
+    },
+    {
+     "name": "38.OGG",
+     "dest": "TRACKS/38.OGG",
+     "md5": "2c417af301a90ec6bca0213ed7081b6a",
+     "optional": true
+    },
+    {
+     "name": "39.OGG",
+     "dest": "TRACKS/39.OGG",
+     "md5": "0f950d57732e555b2bcc4718380d7c03",
+     "optional": true
+    },
+    {
+     "name": "4.OGG",
+     "dest": "TRACKS/4.OGG",
+     "md5": "2585a0d75ce194f6af82217071dacc84",
+     "optional": true
+    },
+    {
+     "name": "40.OGG",
+     "dest": "TRACKS/40.OGG",
+     "md5": "86af03786b4140ee23efa8622e32f43d",
+     "optional": true
+    },
+    {
+     "name": "41.OGG",
+     "dest": "TRACKS/41.OGG",
+     "md5": "c948768d174c1582e4e232e940dd112d",
+     "optional": true
+    },
+    {
+     "name": "42.OGG",
+     "dest": "TRACKS/42.OGG",
+     "md5": "ad3450c7718756412528ccb53362d38b",
+     "optional": true
+    },
+    {
+     "name": "43.OGG",
+     "dest": "TRACKS/43.OGG",
+     "md5": "e38abd70d0030872d146b8f29b560209",
+     "optional": true
+    },
+    {
+     "name": "44.OGG",
+     "dest": "TRACKS/44.OGG",
+     "md5": "a0efe07369a88529aecc6e1ad79ecd4c",
+     "optional": true
+    },
+    {
+     "name": "45.OGG",
+     "dest": "TRACKS/45.OGG",
+     "md5": "3a3bf36644ab5b72718dd5ece8afa7b2",
+     "optional": true
+    },
+    {
+     "name": "46.OGG",
+     "dest": "TRACKS/46.OGG",
+     "md5": "f32ab917d389d73b34bf170750145282",
+     "optional": true
+    },
+    {
+     "name": "47.OGG",
+     "dest": "TRACKS/47.OGG",
+     "md5": "0a0ca2a3d6c92ce82a010276ae3d1cc6",
+     "optional": true
+    },
+    {
+     "name": "48.OGG",
+     "dest": "TRACKS/48.OGG",
+     "md5": "5cd1ce73d21010a52a3979e653f6cf96",
+     "optional": true
+    },
+    {
+     "name": "49.OGG",
+     "dest": "TRACKS/49.OGG",
+     "md5": "6ef88bc977b688371afa9dab44309504",
+     "optional": true
+    },
+    {
+     "name": "5.OGG",
+     "dest": "TRACKS/5.OGG",
+     "md5": "ea2c3a5e294ccbd63e8e07f86e07d6d5",
+     "optional": true
+    },
+    {
+     "name": "50.OGG",
+     "dest": "TRACKS/50.OGG",
+     "md5": "75c12e6fb519e15910fc5640b38fb433",
+     "optional": true
+    },
+    {
+     "name": "51.OGG",
+     "dest": "TRACKS/51.OGG",
+     "md5": "d3b11778aed36ed3dd00e67b08716a27",
+     "optional": true
+    },
+    {
+     "name": "52.OGG",
+     "dest": "TRACKS/52.OGG",
+     "md5": "0f8e7dab541364459bc46994154152b3",
+     "optional": true
+    },
+    {
+     "name": "53.OGG",
+     "dest": "TRACKS/53.OGG",
+     "md5": "46a2a85bc2b592ea6f9398f19e274909",
+     "optional": true
+    },
+    {
+     "name": "54.OGG",
+     "dest": "TRACKS/54.OGG",
+     "md5": "331b842710bf03b89884d880e13aaeee",
+     "optional": true
+    },
+    {
+     "name": "55.OGG",
+     "dest": "TRACKS/55.OGG",
+     "md5": "f97004c9dd78156f95da46604c5d2676",
+     "optional": true
+    },
+    {
+     "name": "56.OGG",
+     "dest": "TRACKS/56.OGG",
+     "md5": "4056f3b3e966be8dd5c0de4196614dee",
+     "optional": true
+    },
+    {
+     "name": "57.OGG",
+     "dest": "TRACKS/57.OGG",
+     "md5": "b7ab069ceb3e447cafab5563ad72b841",
+     "optional": true
+    },
+    {
+     "name": "58.OGG",
+     "dest": "TRACKS/58.OGG",
+     "md5": "803037719f815a8e7175bc4ab106e03e",
+     "optional": true
+    },
+    {
+     "name": "59.OGG",
+     "dest": "TRACKS/59.OGG",
+     "md5": "20f6e60f9e05e67c4232bda828fdfa20",
+     "optional": true
+    },
+    {
+     "name": "6.OGG",
+     "dest": "TRACKS/6.OGG",
+     "md5": "951ef98336eb4b987794290b3246f2e8",
+     "optional": true
+    },
+    {
+     "name": "60.OGG",
+     "dest": "TRACKS/60.OGG",
+     "md5": "fb9649490ef427ed8951c3f1a99ffd6d",
+     "optional": true
+    },
+    {
+     "name": "61.OGG",
+     "dest": "TRACKS/61.OGG",
+     "md5": "e5abdb92f5776c1bf3289a634b40134b",
+     "optional": true
+    },
+    {
+     "name": "66.OGG",
+     "dest": "TRACKS/66.OGG",
+     "md5": "8b95bd5f8d1cb4e70cf8de48bb99efc9",
+     "optional": true
+    },
+    {
+     "name": "69.OGG",
+     "dest": "TRACKS/69.OGG",
+     "md5": "9d6285844c8359c8cdb00b7fc7545a1a",
+     "optional": true
+    },
+    {
+     "name": "7.OGG",
+     "dest": "TRACKS/7.OGG",
+     "md5": "91ce31f693e3f0d91dcf8aa29ac96599",
+     "optional": true
+    },
+    {
+     "name": "73.OGG",
+     "dest": "TRACKS/73.OGG",
+     "md5": "bc35873ad9f185393509fb60501940a1",
+     "optional": true
+    },
+    {
+     "name": "74.OGG",
+     "dest": "TRACKS/74.OGG",
+     "md5": "bd962784a65e374efc7e581f1f91ac8b",
+     "optional": true
+    },
+    {
+     "name": "75.OGG",
+     "dest": "TRACKS/75.OGG",
+     "md5": "ee27353c99bf84eab61143aa4c56a384",
+     "optional": true
+    },
+    {
+     "name": "76.OGG",
+     "dest": "TRACKS/76.OGG",
+     "md5": "843943f17dd3847d71e0b4e54ec3b323",
+     "optional": true
+    },
+    {
+     "name": "77.OGG",
+     "dest": "TRACKS/77.OGG",
+     "md5": "48c51faf11ce0086a020c3dae285d2f7",
+     "optional": true
+    },
+    {
+     "name": "78.OGG",
+     "dest": "TRACKS/78.OGG",
+     "md5": "a78f23ebbd6de4d55e8707c114f6c816",
+     "optional": true
+    },
+    {
+     "name": "8.OGG",
+     "dest": "TRACKS/8.OGG",
+     "md5": "682312ecb57396c20b0312678e1e2f15",
+     "optional": true
+    },
+    {
+     "name": "9.OGG",
+     "dest": "TRACKS/9.OGG",
+     "md5": "6b8482ee86f526517f86cfcf23810106",
+     "optional": true
+    },
+    {
+     "name": "100.OGG",
+     "dest": "TRACKS/DE/100.OGG",
+     "md5": "3a35bd335a8ec5860adde061c7ad0a60",
+     "optional": true
+    },
+    {
+     "name": "101.OGG",
+     "dest": "TRACKS/DE/101.OGG",
+     "md5": "898a12c67d56d14bb7c7fa07a92fa80f",
+     "optional": true
+    },
+    {
+     "name": "102.OGG",
+     "dest": "TRACKS/DE/102.OGG",
+     "md5": "e7e8b5f56617bad305fdfe30e8c4e7a5",
+     "optional": true
+    },
+    {
+     "name": "103.OGG",
+     "dest": "TRACKS/DE/103.OGG",
+     "md5": "82d6e01ea206e18b6f4ac86938fc6862",
+     "optional": true
+    },
+    {
+     "name": "104.OGG",
+     "dest": "TRACKS/DE/104.OGG",
+     "md5": "4bd74c6b8eb8b2a71c7c7194989d0a54",
+     "optional": true
+    },
+    {
+     "name": "105.OGG",
+     "dest": "TRACKS/DE/105.OGG",
+     "md5": "52ebc4732c51cc7b9cd81d4d88b2c013",
+     "optional": true
+    },
+    {
+     "name": "106.OGG",
+     "dest": "TRACKS/DE/106.OGG",
+     "md5": "cbf2cf1511f6bf98db5f988df58996c4",
+     "optional": true
+    },
+    {
+     "name": "107.OGG",
+     "dest": "TRACKS/DE/107.OGG",
+     "md5": "c9895617acbba5dedd7005e447956289",
+     "optional": true
+    },
+    {
+     "name": "108.OGG",
+     "dest": "TRACKS/DE/108.OGG",
+     "md5": "d721fc959a28071f0d0c8579913df9d8",
+     "optional": true
+    },
+    {
+     "name": "109.OGG",
+     "dest": "TRACKS/DE/109.OGG",
+     "md5": "e9994fc5b037c330051158d247a5ddbd",
+     "optional": true
+    },
+    {
+     "name": "110.OGG",
+     "dest": "TRACKS/DE/110.OGG",
+     "md5": "619b8c8aa9f6cab8f94f27b54fd8b8c3",
+     "optional": true
+    },
+    {
+     "name": "111.OGG",
+     "dest": "TRACKS/DE/111.OGG",
+     "md5": "a46479a15911bf122a423f5be8971d69",
+     "optional": true
+    },
+    {
+     "name": "112.OGG",
+     "dest": "TRACKS/DE/112.OGG",
+     "md5": "c6141e989d091f96c9eb3661ee3a73f2",
+     "optional": true
+    },
+    {
+     "name": "113.OGG",
+     "dest": "TRACKS/DE/113.OGG",
+     "md5": "796cf4afd1e266877310c304530b44e0",
+     "optional": true
+    },
+    {
+     "name": "114.OGG",
+     "dest": "TRACKS/DE/114.OGG",
+     "md5": "9fead896e54861d6bbeea56941a7181f",
+     "optional": true
+    },
+    {
+     "name": "115.OGG",
+     "dest": "TRACKS/DE/115.OGG",
+     "md5": "71d3358f4d6be26ff64d90287ac1b76b",
+     "optional": true
+    },
+    {
+     "name": "116.OGG",
+     "dest": "TRACKS/DE/116.OGG",
+     "md5": "f55edd46240b0800f5e2273b4f2af741",
+     "optional": true
+    },
+    {
+     "name": "117.OGG",
+     "dest": "TRACKS/DE/117.OGG",
+     "md5": "33364ce560d820c45651ec2db9274d51",
+     "optional": true
+    },
+    {
+     "name": "118.OGG",
+     "dest": "TRACKS/DE/118.OGG",
+     "md5": "e773a968f664c2d09429bab0b4a575d4",
+     "optional": true
+    },
+    {
+     "name": "119.OGG",
+     "dest": "TRACKS/DE/119.OGG",
+     "md5": "cfb52850dff8bc8447b0ca4a26b3e0da",
+     "optional": true
+    },
+    {
+     "name": "62.OGG",
+     "dest": "TRACKS/DE/62.OGG",
+     "md5": "1dc99ffa3b22a52088caa9e8b38f5552",
+     "optional": true
+    },
+    {
+     "name": "63.OGG",
+     "dest": "TRACKS/DE/63.OGG",
+     "md5": "cd3058672b3adab04dca1df31b1fab4b",
+     "optional": true
+    },
+    {
+     "name": "64.OGG",
+     "dest": "TRACKS/DE/64.OGG",
+     "md5": "bd965cd34d9cd831be730392671f37d9",
+     "optional": true
+    },
+    {
+     "name": "65.OGG",
+     "dest": "TRACKS/DE/65.OGG",
+     "md5": "58c0c3a0e7c0f4ed13160cb7b4a86349",
+     "optional": true
+    },
+    {
+     "name": "67.OGG",
+     "dest": "TRACKS/DE/67.OGG",
+     "md5": "6137351d3253e78686db9285e876c621",
+     "optional": true
+    },
+    {
+     "name": "68.OGG",
+     "dest": "TRACKS/DE/68.OGG",
+     "md5": "5c62cded4e1e2e59f3661f8af603b34f",
+     "optional": true
+    },
+    {
+     "name": "70.OGG",
+     "dest": "TRACKS/DE/70.OGG",
+     "md5": "81801f98799a6818385db1254855209b",
+     "optional": true
+    },
+    {
+     "name": "71.OGG",
+     "dest": "TRACKS/DE/71.OGG",
+     "md5": "afb8a6bb0ba8958921361944bd2827ec",
+     "optional": true
+    },
+    {
+     "name": "72.OGG",
+     "dest": "TRACKS/DE/72.OGG",
+     "md5": "447496758793f2897b92eaaadfa4f94d",
+     "optional": true
+    },
+    {
+     "name": "82.OGG",
+     "dest": "TRACKS/DE/82.OGG",
+     "md5": "99144d1723ea240848a60fd61e28c94f",
+     "optional": true
+    },
+    {
+     "name": "83.OGG",
+     "dest": "TRACKS/DE/83.OGG",
+     "md5": "250a78d0c8214ea8038a81c969a78a07",
+     "optional": true
+    },
+    {
+     "name": "84.OGG",
+     "dest": "TRACKS/DE/84.OGG",
+     "md5": "7fcbb09d185a0686fce2b64ac02545ca",
+     "optional": true
+    },
+    {
+     "name": "85.OGG",
+     "dest": "TRACKS/DE/85.OGG",
+     "md5": "f96c3dab4f51b268ae8559af41b0b931",
+     "optional": true
+    },
+    {
+     "name": "86.OGG",
+     "dest": "TRACKS/DE/86.OGG",
+     "md5": "765728c156e9a6a0d6ed30062dfdd190",
+     "optional": true
+    },
+    {
+     "name": "87.OGG",
+     "dest": "TRACKS/DE/87.OGG",
+     "md5": "37f8fd7b6c648f6e1830bafd522a27bf",
+     "optional": true
+    },
+    {
+     "name": "88.OGG",
+     "dest": "TRACKS/DE/88.OGG",
+     "md5": "224ab53873e0679919cf854ffc6ca7ff",
+     "optional": true
+    },
+    {
+     "name": "89.OGG",
+     "dest": "TRACKS/DE/89.OGG",
+     "md5": "821ed1b8f98bd2907c27d95cfb0c3a15",
+     "optional": true
+    },
+    {
+     "name": "90.OGG",
+     "dest": "TRACKS/DE/90.OGG",
+     "md5": "e064b76db3245a160032c2866f0c9932",
+     "optional": true
+    },
+    {
+     "name": "91.OGG",
+     "dest": "TRACKS/DE/91.OGG",
+     "md5": "222d3ea9c9098327470d7fcd7ff02e74",
+     "optional": true
+    },
+    {
+     "name": "92.OGG",
+     "dest": "TRACKS/DE/92.OGG",
+     "md5": "4b2c898e0399b51a2711ff1abb0e56a8",
+     "optional": true
+    },
+    {
+     "name": "93.OGG",
+     "dest": "TRACKS/DE/93.OGG",
+     "md5": "8bca2fd33a91d6293a383c8500588fd2",
+     "optional": true
+    },
+    {
+     "name": "94.OGG",
+     "dest": "TRACKS/DE/94.OGG",
+     "md5": "c454d2e3d764e295eec4670ef45dcb2c",
+     "optional": true
+    },
+    {
+     "name": "95.OGG",
+     "dest": "TRACKS/DE/95.OGG",
+     "md5": "edf3a05c0c22e4516be57587414caf56",
+     "optional": true
+    },
+    {
+     "name": "96.OGG",
+     "dest": "TRACKS/DE/96.OGG",
+     "md5": "8bab1a7f9913e03b6be6f0959beeb438",
+     "optional": true
+    },
+    {
+     "name": "97.OGG",
+     "dest": "TRACKS/DE/97.OGG",
+     "md5": "631864fa3b391048635ee0c04edfdbcd",
+     "optional": true
+    },
+    {
+     "name": "98.OGG",
+     "dest": "TRACKS/DE/98.OGG",
+     "md5": "08485465bcf6674b31ca441577bf9d62",
+     "optional": true
+    },
+    {
+     "name": "99.OGG",
+     "dest": "TRACKS/DE/99.OGG",
+     "md5": "001210158aac0313b8c601e3193f37b3",
+     "optional": true
+    },
+    {
+     "name": "HUEY.OGG",
+     "dest": "TRACKS/DE/HUEY.OGG",
+     "md5": "1ce61655af33591cb700467fbf032bb0",
+     "optional": true
+    },
+    {
+     "name": "INTRO.OGG",
+     "dest": "TRACKS/DE/INTRO.OGG",
+     "md5": "76ea5018d4251eeab0c44c087b1ca8c1",
+     "optional": true
+    },
+    {
+     "name": "LAGOON.OGG",
+     "dest": "TRACKS/DE/LAGOON.OGG",
+     "md5": "d665492984545bba8a0411f0ad17a43a",
+     "optional": true
+    },
+    {
+     "name": "100.OGG",
+     "dest": "TRACKS/EN/100.OGG",
+     "md5": "e85a76577b116e560e422e50692cb044",
+     "optional": true
+    },
+    {
+     "name": "101.OGG",
+     "dest": "TRACKS/EN/101.OGG",
+     "md5": "dec6ada872f8e937fc7467f30ac48d26",
+     "optional": true
+    },
+    {
+     "name": "102.OGG",
+     "dest": "TRACKS/EN/102.OGG",
+     "md5": "908f41b57af1a0352ab2a16915ac25ce",
+     "optional": true
+    },
+    {
+     "name": "103.OGG",
+     "dest": "TRACKS/EN/103.OGG",
+     "md5": "345777476a2e135b905412c282f5758a",
+     "optional": true
+    },
+    {
+     "name": "104.OGG",
+     "dest": "TRACKS/EN/104.OGG",
+     "md5": "631d0259312557bc0fa8a998b4d391dc",
+     "optional": true
+    },
+    {
+     "name": "105.OGG",
+     "dest": "TRACKS/EN/105.OGG",
+     "md5": "a5a036455312f06c9224162a32ccfc3e",
+     "optional": true
+    },
+    {
+     "name": "106.OGG",
+     "dest": "TRACKS/EN/106.OGG",
+     "md5": "0979616e8ed2dc2f80ba09456a214822",
+     "optional": true
+    },
+    {
+     "name": "107.OGG",
+     "dest": "TRACKS/EN/107.OGG",
+     "md5": "8e51261655bca631d97eb80c1abc02bf",
+     "optional": true
+    },
+    {
+     "name": "108.OGG",
+     "dest": "TRACKS/EN/108.OGG",
+     "md5": "ed59141fd04d5a79cdda16cef72a3219",
+     "optional": true
+    },
+    {
+     "name": "109.OGG",
+     "dest": "TRACKS/EN/109.OGG",
+     "md5": "6985d2cabf7610c3f32d8212e33696b4",
+     "optional": true
+    },
+    {
+     "name": "110.OGG",
+     "dest": "TRACKS/EN/110.OGG",
+     "md5": "563e2acdf655fce9d0fece946fca6138",
+     "optional": true
+    },
+    {
+     "name": "111.OGG",
+     "dest": "TRACKS/EN/111.OGG",
+     "md5": "4647838df575d6ac8f442530a4a0d006",
+     "optional": true
+    },
+    {
+     "name": "112.OGG",
+     "dest": "TRACKS/EN/112.OGG",
+     "md5": "fb1778779610d55f172ff6614e523bce",
+     "optional": true
+    },
+    {
+     "name": "113.OGG",
+     "dest": "TRACKS/EN/113.OGG",
+     "md5": "122db983b48f49cac9e79c273a1fe9bf",
+     "optional": true
+    },
+    {
+     "name": "114.OGG",
+     "dest": "TRACKS/EN/114.OGG",
+     "md5": "96ebf8a4cac847277af12bf9bec3f6ed",
+     "optional": true
+    },
+    {
+     "name": "115.OGG",
+     "dest": "TRACKS/EN/115.OGG",
+     "md5": "23c318bfb829adf736674ef5c14c3c87",
+     "optional": true
+    },
+    {
+     "name": "116.OGG",
+     "dest": "TRACKS/EN/116.OGG",
+     "md5": "b2743f9dc90c6349c21b2824bb758d74",
+     "optional": true
+    },
+    {
+     "name": "117.OGG",
+     "dest": "TRACKS/EN/117.OGG",
+     "md5": "099c78dc0864a4c9643ab84191d6f261",
+     "optional": true
+    },
+    {
+     "name": "118.OGG",
+     "dest": "TRACKS/EN/118.OGG",
+     "md5": "e30e87ca45386f5212f9798c214ed7a0",
+     "optional": true
+    },
+    {
+     "name": "119.OGG",
+     "dest": "TRACKS/EN/119.OGG",
+     "md5": "ed5dbf57b9a6f0a9cbbbfe41fbafb06f",
+     "optional": true
+    },
+    {
+     "name": "62.OGG",
+     "dest": "TRACKS/EN/62.OGG",
+     "md5": "c4381de11c3da95c6facf8dc9a2ea848",
+     "optional": true
+    },
+    {
+     "name": "63.OGG",
+     "dest": "TRACKS/EN/63.OGG",
+     "md5": "32793631c2f7cb8ea62d7132295e6977",
+     "optional": true
+    },
+    {
+     "name": "64.OGG",
+     "dest": "TRACKS/EN/64.OGG",
+     "md5": "541d243fe3129f9e1c7a0e979df4a10e",
+     "optional": true
+    },
+    {
+     "name": "65.OGG",
+     "dest": "TRACKS/EN/65.OGG",
+     "md5": "4b5b1c05242cb78afe1688ca8ba65799",
+     "optional": true
+    },
+    {
+     "name": "66.OGG",
+     "dest": "TRACKS/EN/66.OGG",
+     "md5": "135591129bfd98df8700057be2539d48",
+     "optional": true
+    },
+    {
+     "name": "67.OGG",
+     "dest": "TRACKS/EN/67.OGG",
+     "md5": "83028e6c82b33dac7e98dc22b374304c",
+     "optional": true
+    },
+    {
+     "name": "68.OGG",
+     "dest": "TRACKS/EN/68.OGG",
+     "md5": "8d64e6a877a7e78bcb5c33f6275da5c0",
+     "optional": true
+    },
+    {
+     "name": "70.OGG",
+     "dest": "TRACKS/EN/70.OGG",
+     "md5": "20f62c1d5ea5349a675d4c68fc8ab741",
+     "optional": true
+    },
+    {
+     "name": "71.OGG",
+     "dest": "TRACKS/EN/71.OGG",
+     "md5": "38ab8e369e1c4f910fa5cf60db06161a",
+     "optional": true
+    },
+    {
+     "name": "72.OGG",
+     "dest": "TRACKS/EN/72.OGG",
+     "md5": "1575214e76de215dbeb4a0f0527c9219",
+     "optional": true
+    },
+    {
+     "name": "82.OGG",
+     "dest": "TRACKS/EN/82.OGG",
+     "md5": "b030828e3b3a15042d20eaf473d07cd1",
+     "optional": true
+    },
+    {
+     "name": "83.OGG",
+     "dest": "TRACKS/EN/83.OGG",
+     "md5": "a37f58aac93c1e62685a9537db063fca",
+     "optional": true
+    },
+    {
+     "name": "84.OGG",
+     "dest": "TRACKS/EN/84.OGG",
+     "md5": "bedad0b4cbd1d78abe5abd23f1c7dcd8",
+     "optional": true
+    },
+    {
+     "name": "85.OGG",
+     "dest": "TRACKS/EN/85.OGG",
+     "md5": "72fc6795d8312c9d23932a48e847e89d",
+     "optional": true
+    },
+    {
+     "name": "86.OGG",
+     "dest": "TRACKS/EN/86.OGG",
+     "md5": "dfcd5f06975d9b22e44529aaccee4c92",
+     "optional": true
+    },
+    {
+     "name": "87.OGG",
+     "dest": "TRACKS/EN/87.OGG",
+     "md5": "1d69062ad4b491a51d5299e2e359f64f",
+     "optional": true
+    },
+    {
+     "name": "88.OGG",
+     "dest": "TRACKS/EN/88.OGG",
+     "md5": "f59f350e9c000c177bd045269bbedd9f",
+     "optional": true
+    },
+    {
+     "name": "89.OGG",
+     "dest": "TRACKS/EN/89.OGG",
+     "md5": "4f333e6508779aa4be59753f8b88f89f",
+     "optional": true
+    },
+    {
+     "name": "90.OGG",
+     "dest": "TRACKS/EN/90.OGG",
+     "md5": "078344dd9ce74b1f5d55974a3c59bbb5",
+     "optional": true
+    },
+    {
+     "name": "91.OGG",
+     "dest": "TRACKS/EN/91.OGG",
+     "md5": "30b4ad7524d0e66755795d5e9e34890f",
+     "optional": true
+    },
+    {
+     "name": "92.OGG",
+     "dest": "TRACKS/EN/92.OGG",
+     "md5": "e0ef41074bd0fd2c8ebe35f3c8d5e8f0",
+     "optional": true
+    },
+    {
+     "name": "93.OGG",
+     "dest": "TRACKS/EN/93.OGG",
+     "md5": "3f7bfc177a6ad26d28108c7fd10a7c00",
+     "optional": true
+    },
+    {
+     "name": "94.OGG",
+     "dest": "TRACKS/EN/94.OGG",
+     "md5": "7bb0e5ecea712a509b99860a27592ac8",
+     "optional": true
+    },
+    {
+     "name": "95.OGG",
+     "dest": "TRACKS/EN/95.OGG",
+     "md5": "29ffb011c1f5b0541c5c94abbdb85478",
+     "optional": true
+    },
+    {
+     "name": "96.OGG",
+     "dest": "TRACKS/EN/96.OGG",
+     "md5": "ec30d9f4249b45b2359c8cbd969a466f",
+     "optional": true
+    },
+    {
+     "name": "97.OGG",
+     "dest": "TRACKS/EN/97.OGG",
+     "md5": "77b90a57b1693342e18084451a700f01",
+     "optional": true
+    },
+    {
+     "name": "98.OGG",
+     "dest": "TRACKS/EN/98.OGG",
+     "md5": "49a7efcf634e612cc4d19091dd92ed5d",
+     "optional": true
+    },
+    {
+     "name": "99.OGG",
+     "dest": "TRACKS/EN/99.OGG",
+     "md5": "aeb579310a0fa9c48fb837588d769edf",
+     "optional": true
+    },
+    {
+     "name": "HUEY.OGG",
+     "dest": "TRACKS/EN/HUEY.OGG",
+     "md5": "8eec8004d5c46e476ef2169a5c825492",
+     "optional": true
+    },
+    {
+     "name": "INTRO.OGG",
+     "dest": "TRACKS/EN/INTRO.OGG",
+     "md5": "bf0a8c616a9a370cb081fdabf3eb95ab",
+     "optional": true
+    },
+    {
+     "name": "LAGOON.OGG",
+     "dest": "TRACKS/EN/LAGOON.OGG",
+     "md5": "a37a3ba1a8ed9ae4b1a7acb7680d26c4",
+     "optional": true
+    },
+    {
+     "name": "END.OGG",
+     "dest": "TRACKS/END.OGG",
+     "md5": "252e085adffdf942736a52b69b49f942",
+     "optional": true
+    },
+    {
+     "name": "100.OGG",
+     "dest": "TRACKS/ES/100.OGG",
+     "md5": "c68bc8c39378d5b359fa35eb95a27953",
+     "optional": true
+    },
+    {
+     "name": "101.OGG",
+     "dest": "TRACKS/ES/101.OGG",
+     "md5": "4e2f39c899481d7b51e829f19ab909f8",
+     "optional": true
+    },
+    {
+     "name": "102.OGG",
+     "dest": "TRACKS/ES/102.OGG",
+     "md5": "c4ebd4684c267f1d8c57ba9d9fe7690f",
+     "optional": true
+    },
+    {
+     "name": "103.OGG",
+     "dest": "TRACKS/ES/103.OGG",
+     "md5": "b225b1d3273fc8a976825f793c683748",
+     "optional": true
+    },
+    {
+     "name": "104.OGG",
+     "dest": "TRACKS/ES/104.OGG",
+     "md5": "18f843ad2c9ebc1ca5fd62132acb9222",
+     "optional": true
+    },
+    {
+     "name": "105.OGG",
+     "dest": "TRACKS/ES/105.OGG",
+     "md5": "531e8b7d1aefcb94aa4b6449dce7a2a7",
+     "optional": true
+    },
+    {
+     "name": "106.OGG",
+     "dest": "TRACKS/ES/106.OGG",
+     "md5": "94119f8abfd70428f274a5aa9fef3247",
+     "optional": true
+    },
+    {
+     "name": "107.OGG",
+     "dest": "TRACKS/ES/107.OGG",
+     "md5": "444a1bb0f4e26c4b1c40d03d0e9f6673",
+     "optional": true
+    },
+    {
+     "name": "108.OGG",
+     "dest": "TRACKS/ES/108.OGG",
+     "md5": "7d72e986c9e7da3c514ae90612934dc9",
+     "optional": true
+    },
+    {
+     "name": "109.OGG",
+     "dest": "TRACKS/ES/109.OGG",
+     "md5": "064460c150f745d057aca7d2d42d2fd7",
+     "optional": true
+    },
+    {
+     "name": "110.OGG",
+     "dest": "TRACKS/ES/110.OGG",
+     "md5": "cf3e051393ec08f555dffc69844c37af",
+     "optional": true
+    },
+    {
+     "name": "111.OGG",
+     "dest": "TRACKS/ES/111.OGG",
+     "md5": "f45e05642790ac73e82139fa75a8e852",
+     "optional": true
+    },
+    {
+     "name": "112.OGG",
+     "dest": "TRACKS/ES/112.OGG",
+     "md5": "b4da55c6ae9dce9561a24b140b3f91e3",
+     "optional": true
+    },
+    {
+     "name": "113.OGG",
+     "dest": "TRACKS/ES/113.OGG",
+     "md5": "3fd1d48885e25b4e6493cc8c1fc544d4",
+     "optional": true
+    },
+    {
+     "name": "114.OGG",
+     "dest": "TRACKS/ES/114.OGG",
+     "md5": "b510bebe4bf005f9fc1d4ae309b9d8fc",
+     "optional": true
+    },
+    {
+     "name": "115.OGG",
+     "dest": "TRACKS/ES/115.OGG",
+     "md5": "0d7393011983d0db6aa2ebd55238fcb4",
+     "optional": true
+    },
+    {
+     "name": "116.OGG",
+     "dest": "TRACKS/ES/116.OGG",
+     "md5": "72fbdc2021a2eca5f93684f1c907a3bc",
+     "optional": true
+    },
+    {
+     "name": "117.OGG",
+     "dest": "TRACKS/ES/117.OGG",
+     "md5": "b67b7946e8fa98934aa58c3f06d212cd",
+     "optional": true
+    },
+    {
+     "name": "118.OGG",
+     "dest": "TRACKS/ES/118.OGG",
+     "md5": "a7930fe1979dfc79568128a9aca8853b",
+     "optional": true
+    },
+    {
+     "name": "119.OGG",
+     "dest": "TRACKS/ES/119.OGG",
+     "md5": "6c2beca52ad313d0545381456d170729",
+     "optional": true
+    },
+    {
+     "name": "62.OGG",
+     "dest": "TRACKS/ES/62.OGG",
+     "md5": "374cffc25ab3d511c715dad85798f2d5",
+     "optional": true
+    },
+    {
+     "name": "63.OGG",
+     "dest": "TRACKS/ES/63.OGG",
+     "md5": "f151d01366a8abc752dfa8f52ce61666",
+     "optional": true
+    },
+    {
+     "name": "64.OGG",
+     "dest": "TRACKS/ES/64.OGG",
+     "md5": "304c44d4ca78ff7dc8aa00bb4f2be804",
+     "optional": true
+    },
+    {
+     "name": "65.OGG",
+     "dest": "TRACKS/ES/65.OGG",
+     "md5": "23c45a172bf027113ec7fe9d8027e68c",
+     "optional": true
+    },
+    {
+     "name": "67.OGG",
+     "dest": "TRACKS/ES/67.OGG",
+     "md5": "c036621a51074961efda593eb2984e79",
+     "optional": true
+    },
+    {
+     "name": "68.OGG",
+     "dest": "TRACKS/ES/68.OGG",
+     "md5": "2206e20d56783014049eede9dab2afca",
+     "optional": true
+    },
+    {
+     "name": "70.OGG",
+     "dest": "TRACKS/ES/70.OGG",
+     "md5": "6e277d075fb98cf73b58671a2f2b9b04",
+     "optional": true
+    },
+    {
+     "name": "71.OGG",
+     "dest": "TRACKS/ES/71.OGG",
+     "md5": "bb1795989c8744d06ed9cdf6ed43e0c3",
+     "optional": true
+    },
+    {
+     "name": "72.OGG",
+     "dest": "TRACKS/ES/72.OGG",
+     "md5": "4795be24060b113087ace8d4cc237dcf",
+     "optional": true
+    },
+    {
+     "name": "82.OGG",
+     "dest": "TRACKS/ES/82.OGG",
+     "md5": "21d4d3c36fd7ad06fed8d713efa5242a",
+     "optional": true
+    },
+    {
+     "name": "83.OGG",
+     "dest": "TRACKS/ES/83.OGG",
+     "md5": "28f4719500de247e923393915aa2ee76",
+     "optional": true
+    },
+    {
+     "name": "84.OGG",
+     "dest": "TRACKS/ES/84.OGG",
+     "md5": "19506fe0dcb790b258a0d84d9692692d",
+     "optional": true
+    },
+    {
+     "name": "85.OGG",
+     "dest": "TRACKS/ES/85.OGG",
+     "md5": "b8a7b5333ef261c8f0f4d8b0a5f869c7",
+     "optional": true
+    },
+    {
+     "name": "86.OGG",
+     "dest": "TRACKS/ES/86.OGG",
+     "md5": "cf13ea9cc8c5df6e3e0de78ffa868c90",
+     "optional": true
+    },
+    {
+     "name": "87.OGG",
+     "dest": "TRACKS/ES/87.OGG",
+     "md5": "1d215f9e1622273b7a19c4384c2b3767",
+     "optional": true
+    },
+    {
+     "name": "88.OGG",
+     "dest": "TRACKS/ES/88.OGG",
+     "md5": "c9c28e3ea42a810184292f07195de8d4",
+     "optional": true
+    },
+    {
+     "name": "89.OGG",
+     "dest": "TRACKS/ES/89.OGG",
+     "md5": "ad129ab132e6522dd67d291e9c32c406",
+     "optional": true
+    },
+    {
+     "name": "90.OGG",
+     "dest": "TRACKS/ES/90.OGG",
+     "md5": "bec3d21ba7e51869abc78c68eeb9de59",
+     "optional": true
+    },
+    {
+     "name": "91.OGG",
+     "dest": "TRACKS/ES/91.OGG",
+     "md5": "f8d7c4cc0199d33bdd75fe87dab4d7bf",
+     "optional": true
+    },
+    {
+     "name": "92.OGG",
+     "dest": "TRACKS/ES/92.OGG",
+     "md5": "0b2dc2bb01a82421fefcbd82891df8e4",
+     "optional": true
+    },
+    {
+     "name": "93.OGG",
+     "dest": "TRACKS/ES/93.OGG",
+     "md5": "31c6038a3a97ab2608846e6aa64f1b3b",
+     "optional": true
+    },
+    {
+     "name": "94.OGG",
+     "dest": "TRACKS/ES/94.OGG",
+     "md5": "b86b7f04096052f35cfe2625cb6e7835",
+     "optional": true
+    },
+    {
+     "name": "95.OGG",
+     "dest": "TRACKS/ES/95.OGG",
+     "md5": "9000cfdbe70ab68d1ccf0737da0321c7",
+     "optional": true
+    },
+    {
+     "name": "96.OGG",
+     "dest": "TRACKS/ES/96.OGG",
+     "md5": "380149953164c5e3dac8e3064315fb19",
+     "optional": true
+    },
+    {
+     "name": "97.OGG",
+     "dest": "TRACKS/ES/97.OGG",
+     "md5": "580ebb7150f366edabfbccaeba9ebcd1",
+     "optional": true
+    },
+    {
+     "name": "98.OGG",
+     "dest": "TRACKS/ES/98.OGG",
+     "md5": "745df7c08b2babb655b386971e919579",
+     "optional": true
+    },
+    {
+     "name": "99.OGG",
+     "dest": "TRACKS/ES/99.OGG",
+     "md5": "2b60c816cd13d95f622b8bdc42862473",
+     "optional": true
+    },
+    {
+     "name": "HUEY.OGG",
+     "dest": "TRACKS/ES/HUEY.OGG",
+     "md5": "fdd12f481c7e02873a558f3c573b2676",
+     "optional": true
+    },
+    {
+     "name": "INTRO.OGG",
+     "dest": "TRACKS/ES/INTRO.OGG",
+     "md5": "4aefa6066b4e50bc4003ce28e81461aa",
+     "optional": true
+    },
+    {
+     "name": "LAGOON.OGG",
+     "dest": "TRACKS/ES/LAGOON.OGG",
+     "md5": "043b7c999350c917b880e91b28d5a994",
+     "optional": true
+    },
+    {
+     "name": "100.OGG",
+     "dest": "TRACKS/FR/100.OGG",
+     "md5": "837258c0cba53a729f853e115cf15f17",
+     "optional": true
+    },
+    {
+     "name": "101.OGG",
+     "dest": "TRACKS/FR/101.OGG",
+     "md5": "cc30d269dcec0625467401d7bffaa270",
+     "optional": true
+    },
+    {
+     "name": "102.OGG",
+     "dest": "TRACKS/FR/102.OGG",
+     "md5": "da03d8f0103d17a444d8f0480631b814",
+     "optional": true
+    },
+    {
+     "name": "103.OGG",
+     "dest": "TRACKS/FR/103.OGG",
+     "md5": "a77ad97b2ec37c819e14a33de3217bfb",
+     "optional": true
+    },
+    {
+     "name": "104.OGG",
+     "dest": "TRACKS/FR/104.OGG",
+     "md5": "889817b7a8f8a05b1b8d2996d484d6b3",
+     "optional": true
+    },
+    {
+     "name": "105.OGG",
+     "dest": "TRACKS/FR/105.OGG",
+     "md5": "c163829849e159c17176dfc532ee072a",
+     "optional": true
+    },
+    {
+     "name": "106.OGG",
+     "dest": "TRACKS/FR/106.OGG",
+     "md5": "73bb6edd8a562812c6bb8fe9aed3bfb8",
+     "optional": true
+    },
+    {
+     "name": "107.OGG",
+     "dest": "TRACKS/FR/107.OGG",
+     "md5": "d02eb27b6f9604bca6fd78cefaa707fc",
+     "optional": true
+    },
+    {
+     "name": "108.OGG",
+     "dest": "TRACKS/FR/108.OGG",
+     "md5": "9e424ac4ac08214983d4adaed2518184",
+     "optional": true
+    },
+    {
+     "name": "109.OGG",
+     "dest": "TRACKS/FR/109.OGG",
+     "md5": "2da31523a4578a36933c59d028edd453",
+     "optional": true
+    },
+    {
+     "name": "110.OGG",
+     "dest": "TRACKS/FR/110.OGG",
+     "md5": "730555b2b36156c4b2ffb1531e62dcf6",
+     "optional": true
+    },
+    {
+     "name": "111.OGG",
+     "dest": "TRACKS/FR/111.OGG",
+     "md5": "d0f47990e3720b731b1e794806baa389",
+     "optional": true
+    },
+    {
+     "name": "112.OGG",
+     "dest": "TRACKS/FR/112.OGG",
+     "md5": "900d573466209533edc6a2c1c51dcc80",
+     "optional": true
+    },
+    {
+     "name": "113.OGG",
+     "dest": "TRACKS/FR/113.OGG",
+     "md5": "fb8cce04dd3c04ee7b5bf233e91b47a7",
+     "optional": true
+    },
+    {
+     "name": "114.OGG",
+     "dest": "TRACKS/FR/114.OGG",
+     "md5": "21bb8a02cda593b36549c769585a078e",
+     "optional": true
+    },
+    {
+     "name": "115.OGG",
+     "dest": "TRACKS/FR/115.OGG",
+     "md5": "81c4b168c6763385ba1b3aa6147a3ff3",
+     "optional": true
+    },
+    {
+     "name": "116.OGG",
+     "dest": "TRACKS/FR/116.OGG",
+     "md5": "8fd87f2f76ffbd4ad82c85ede7b1b95b",
+     "optional": true
+    },
+    {
+     "name": "117.OGG",
+     "dest": "TRACKS/FR/117.OGG",
+     "md5": "8c36aceadadbff64c10e65cdb87cb917",
+     "optional": true
+    },
+    {
+     "name": "118.OGG",
+     "dest": "TRACKS/FR/118.OGG",
+     "md5": "45124efd13598a1a73e53872c4c06886",
+     "optional": true
+    },
+    {
+     "name": "119.OGG",
+     "dest": "TRACKS/FR/119.OGG",
+     "md5": "ef7407a4cfff4e3102ad33df5cd03ecc",
+     "optional": true
+    },
+    {
+     "name": "62.OGG",
+     "dest": "TRACKS/FR/62.OGG",
+     "md5": "ae625fdf26272c53ebdafca6c949bdf6",
+     "optional": true
+    },
+    {
+     "name": "63.OGG",
+     "dest": "TRACKS/FR/63.OGG",
+     "md5": "fb1f6dde984746d40824ae436ca84dce",
+     "optional": true
+    },
+    {
+     "name": "64.OGG",
+     "dest": "TRACKS/FR/64.OGG",
+     "md5": "291fa31b76b53673ff2144eb3e888e26",
+     "optional": true
+    },
+    {
+     "name": "65.OGG",
+     "dest": "TRACKS/FR/65.OGG",
+     "md5": "5c839d72f99af688375d8e0561ff6797",
+     "optional": true
+    },
+    {
+     "name": "67.OGG",
+     "dest": "TRACKS/FR/67.OGG",
+     "md5": "631c5598b8b88ef3fe85d9017a5cd719",
+     "optional": true
+    },
+    {
+     "name": "68.OGG",
+     "dest": "TRACKS/FR/68.OGG",
+     "md5": "c68b5a3189e54d9c640ae8865e2b7f03",
+     "optional": true
+    },
+    {
+     "name": "70.OGG",
+     "dest": "TRACKS/FR/70.OGG",
+     "md5": "79d327b94f39f526c20daa933e2d79a1",
+     "optional": true
+    },
+    {
+     "name": "71.OGG",
+     "dest": "TRACKS/FR/71.OGG",
+     "md5": "728a823e97da52b92f99d2b79fda90cb",
+     "optional": true
+    },
+    {
+     "name": "72.OGG",
+     "dest": "TRACKS/FR/72.OGG",
+     "md5": "9221c6453101fc8b581860088a5baae8",
+     "optional": true
+    },
+    {
+     "name": "82.OGG",
+     "dest": "TRACKS/FR/82.OGG",
+     "md5": "832424e02e911186622ebfce0b539e2f",
+     "optional": true
+    },
+    {
+     "name": "83.OGG",
+     "dest": "TRACKS/FR/83.OGG",
+     "md5": "a3cdb19797f6f55577d50d8171241f7f",
+     "optional": true
+    },
+    {
+     "name": "84.OGG",
+     "dest": "TRACKS/FR/84.OGG",
+     "md5": "d14bbe4c1c701b84aabe1ac52634c426",
+     "optional": true
+    },
+    {
+     "name": "85.OGG",
+     "dest": "TRACKS/FR/85.OGG",
+     "md5": "6193287f4a6d0ff9a6a8b2824744771a",
+     "optional": true
+    },
+    {
+     "name": "86.OGG",
+     "dest": "TRACKS/FR/86.OGG",
+     "md5": "a32593ee67d7f9c4e645f31e029e1d70",
+     "optional": true
+    },
+    {
+     "name": "87.OGG",
+     "dest": "TRACKS/FR/87.OGG",
+     "md5": "cecb919a3b28158858baebf64fcb2159",
+     "optional": true
+    },
+    {
+     "name": "88.OGG",
+     "dest": "TRACKS/FR/88.OGG",
+     "md5": "ba04af2ad7b765a5796299119d656ccb",
+     "optional": true
+    },
+    {
+     "name": "89.OGG",
+     "dest": "TRACKS/FR/89.OGG",
+     "md5": "3b863cda6cc8349fe646530238efe0f8",
+     "optional": true
+    },
+    {
+     "name": "90.OGG",
+     "dest": "TRACKS/FR/90.OGG",
+     "md5": "091a1d0089a862c268c3054dda9c0f7d",
+     "optional": true
+    },
+    {
+     "name": "91.OGG",
+     "dest": "TRACKS/FR/91.OGG",
+     "md5": "b3aa53ed6d8b149c5314cb4989118586",
+     "optional": true
+    },
+    {
+     "name": "92.OGG",
+     "dest": "TRACKS/FR/92.OGG",
+     "md5": "4718192417e9636158aff2cf1da89d5e",
+     "optional": true
+    },
+    {
+     "name": "93.OGG",
+     "dest": "TRACKS/FR/93.OGG",
+     "md5": "df29f98ed16c47a003ed9adfcc2d651c",
+     "optional": true
+    },
+    {
+     "name": "94.OGG",
+     "dest": "TRACKS/FR/94.OGG",
+     "md5": "18003db60c7f2b96d4bedd62520e5038",
+     "optional": true
+    },
+    {
+     "name": "95.OGG",
+     "dest": "TRACKS/FR/95.OGG",
+     "md5": "43c3211273da4fcd81ca9e09320beb38",
+     "optional": true
+    },
+    {
+     "name": "96.OGG",
+     "dest": "TRACKS/FR/96.OGG",
+     "md5": "0a73c9ad035c6bd671bec14dbe8ba12b",
+     "optional": true
+    },
+    {
+     "name": "97.OGG",
+     "dest": "TRACKS/FR/97.OGG",
+     "md5": "a916bd872a1159431a1065ed9427c2bf",
+     "optional": true
+    },
+    {
+     "name": "98.OGG",
+     "dest": "TRACKS/FR/98.OGG",
+     "md5": "c94d8bf831ab5681c3d65b3bf65f6ad5",
+     "optional": true
+    },
+    {
+     "name": "99.OGG",
+     "dest": "TRACKS/FR/99.OGG",
+     "md5": "fe360855111558e28ad4e788d8321743",
+     "optional": true
+    },
+    {
+     "name": "HUEY.OGG",
+     "dest": "TRACKS/FR/HUEY.OGG",
+     "md5": "ddfffe7834fbd47179a5f11ef9314468",
+     "optional": true
+    },
+    {
+     "name": "INTRO.OGG",
+     "dest": "TRACKS/FR/INTRO.OGG",
+     "md5": "9610ce7359b6db2d892ef1da8351cd1a",
+     "optional": true
+    },
+    {
+     "name": "LAGOON.OGG",
+     "dest": "TRACKS/FR/LAGOON.OGG",
+     "md5": "464fcd568a0692cff41dbc12aff16660",
+     "optional": true
+    },
+    {
+     "name": "100.OGG",
+     "dest": "TRACKS/IT/100.OGG",
+     "md5": "1a4f10d7bf5a90ef29431395350c50ff",
+     "optional": true
+    },
+    {
+     "name": "101.OGG",
+     "dest": "TRACKS/IT/101.OGG",
+     "md5": "0d076616a99446f2e2496ed45936f754",
+     "optional": true
+    },
+    {
+     "name": "102.OGG",
+     "dest": "TRACKS/IT/102.OGG",
+     "md5": "29b99365d94f9e6779668383af32f8f7",
+     "optional": true
+    },
+    {
+     "name": "103.OGG",
+     "dest": "TRACKS/IT/103.OGG",
+     "md5": "c67314a1d820265eebf8f28101de50e0",
+     "optional": true
+    },
+    {
+     "name": "104.OGG",
+     "dest": "TRACKS/IT/104.OGG",
+     "md5": "aead963b3b4548147ab0050a5a5dd25b",
+     "optional": true
+    },
+    {
+     "name": "105.OGG",
+     "dest": "TRACKS/IT/105.OGG",
+     "md5": "226d0a41bf13ef9da018fddde1096ea1",
+     "optional": true
+    },
+    {
+     "name": "106.OGG",
+     "dest": "TRACKS/IT/106.OGG",
+     "md5": "82d088e1aa0b57041bbd0ee278af1ece",
+     "optional": true
+    },
+    {
+     "name": "107.OGG",
+     "dest": "TRACKS/IT/107.OGG",
+     "md5": "981b9bf21937be58dd746d72714f0b33",
+     "optional": true
+    },
+    {
+     "name": "108.OGG",
+     "dest": "TRACKS/IT/108.OGG",
+     "md5": "d8456561bd59b620c09ea4776b89b01b",
+     "optional": true
+    },
+    {
+     "name": "109.OGG",
+     "dest": "TRACKS/IT/109.OGG",
+     "md5": "85cc114d3a4ce8cf5320f47638e111ab",
+     "optional": true
+    },
+    {
+     "name": "110.OGG",
+     "dest": "TRACKS/IT/110.OGG",
+     "md5": "34c5503b8adb1a31431813f209d0ae55",
+     "optional": true
+    },
+    {
+     "name": "111.OGG",
+     "dest": "TRACKS/IT/111.OGG",
+     "md5": "a1c0b6b6cd0f1525406f9033c1dd631d",
+     "optional": true
+    },
+    {
+     "name": "112.OGG",
+     "dest": "TRACKS/IT/112.OGG",
+     "md5": "e81b88ab2438e5ebfd2fe920fde3311f",
+     "optional": true
+    },
+    {
+     "name": "113.OGG",
+     "dest": "TRACKS/IT/113.OGG",
+     "md5": "4fed67239905f92b0e9787876eb72372",
+     "optional": true
+    },
+    {
+     "name": "114.OGG",
+     "dest": "TRACKS/IT/114.OGG",
+     "md5": "36011576a0de6d551f41a2434bb09d6b",
+     "optional": true
+    },
+    {
+     "name": "115.OGG",
+     "dest": "TRACKS/IT/115.OGG",
+     "md5": "5b872ecbe7426d66f9e719e23cdcb110",
+     "optional": true
+    },
+    {
+     "name": "116.OGG",
+     "dest": "TRACKS/IT/116.OGG",
+     "md5": "0e6dfc6752e2d2964a1bb4bd93ad9404",
+     "optional": true
+    },
+    {
+     "name": "117.OGG",
+     "dest": "TRACKS/IT/117.OGG",
+     "md5": "95ce64ec294827a96fb08a0b8f1736b0",
+     "optional": true
+    },
+    {
+     "name": "118.OGG",
+     "dest": "TRACKS/IT/118.OGG",
+     "md5": "215a796d3134e7edb4ab812c3a6dcb97",
+     "optional": true
+    },
+    {
+     "name": "119.OGG",
+     "dest": "TRACKS/IT/119.OGG",
+     "md5": "46d4dce10c458667d84a92a3fc0aa84e",
+     "optional": true
+    },
+    {
+     "name": "62.OGG",
+     "dest": "TRACKS/IT/62.OGG",
+     "md5": "2ac0fbe2dc0bf177833245579289c586",
+     "optional": true
+    },
+    {
+     "name": "63.OGG",
+     "dest": "TRACKS/IT/63.OGG",
+     "md5": "0327a05b85fb7c6a3dcbf99c53cc453c",
+     "optional": true
+    },
+    {
+     "name": "64.OGG",
+     "dest": "TRACKS/IT/64.OGG",
+     "md5": "c0a8d65f6c4ac9c2a11b9f9a856a02d2",
+     "optional": true
+    },
+    {
+     "name": "65.OGG",
+     "dest": "TRACKS/IT/65.OGG",
+     "md5": "1f1d4d050bd4e1d7ec4f6906ad36e362",
+     "optional": true
+    },
+    {
+     "name": "67.OGG",
+     "dest": "TRACKS/IT/67.OGG",
+     "md5": "9abccc2998dd09d41914520fc297ac41",
+     "optional": true
+    },
+    {
+     "name": "68.OGG",
+     "dest": "TRACKS/IT/68.OGG",
+     "md5": "f27bc1d4ad0fc3ef57dfebe1d8105596",
+     "optional": true
+    },
+    {
+     "name": "70.OGG",
+     "dest": "TRACKS/IT/70.OGG",
+     "md5": "83fb4ddc01a6916b7fcfbd5d9339a707",
+     "optional": true
+    },
+    {
+     "name": "71.OGG",
+     "dest": "TRACKS/IT/71.OGG",
+     "md5": "0b36c854cd5fdf64a9a7f7a6cdf63bd0",
+     "optional": true
+    },
+    {
+     "name": "72.OGG",
+     "dest": "TRACKS/IT/72.OGG",
+     "md5": "bb1e1d758909a7fddef91c0e0e5dcf9b",
+     "optional": true
+    },
+    {
+     "name": "82.OGG",
+     "dest": "TRACKS/IT/82.OGG",
+     "md5": "ebe3ef360c1e791b93a8572fd807f8e5",
+     "optional": true
+    },
+    {
+     "name": "83.OGG",
+     "dest": "TRACKS/IT/83.OGG",
+     "md5": "dc3c6c72a6231b67b343d04ef4712566",
+     "optional": true
+    },
+    {
+     "name": "84.OGG",
+     "dest": "TRACKS/IT/84.OGG",
+     "md5": "b4868dbd65effadb8af9b3460c9bd900",
+     "optional": true
+    },
+    {
+     "name": "85.OGG",
+     "dest": "TRACKS/IT/85.OGG",
+     "md5": "35648d0fc604b5575c2afda950cc5146",
+     "optional": true
+    },
+    {
+     "name": "86.OGG",
+     "dest": "TRACKS/IT/86.OGG",
+     "md5": "91179d4afedcb2dcb2bc2b65c27c34be",
+     "optional": true
+    },
+    {
+     "name": "87.OGG",
+     "dest": "TRACKS/IT/87.OGG",
+     "md5": "de1c11a1e4330bfc0824635548c82106",
+     "optional": true
+    },
+    {
+     "name": "88.OGG",
+     "dest": "TRACKS/IT/88.OGG",
+     "md5": "5563909f04b9a2b68e0e7bd7d734f633",
+     "optional": true
+    },
+    {
+     "name": "89.OGG",
+     "dest": "TRACKS/IT/89.OGG",
+     "md5": "417c26b2dabbeb35c946e2ebe502e051",
+     "optional": true
+    },
+    {
+     "name": "90.OGG",
+     "dest": "TRACKS/IT/90.OGG",
+     "md5": "20f877e62ba21ef42a7e87acb744a019",
+     "optional": true
+    },
+    {
+     "name": "91.OGG",
+     "dest": "TRACKS/IT/91.OGG",
+     "md5": "30c7dc7cece9d43165e9671f48ff21d6",
+     "optional": true
+    },
+    {
+     "name": "92.OGG",
+     "dest": "TRACKS/IT/92.OGG",
+     "md5": "f659b024df6f5550a423efd42f2221d8",
+     "optional": true
+    },
+    {
+     "name": "93.OGG",
+     "dest": "TRACKS/IT/93.OGG",
+     "md5": "b8437d48106e1fcc5396eef9895d2d01",
+     "optional": true
+    },
+    {
+     "name": "94.OGG",
+     "dest": "TRACKS/IT/94.OGG",
+     "md5": "80a39b4c99bee4e22dbcef46532a4179",
+     "optional": true
+    },
+    {
+     "name": "95.OGG",
+     "dest": "TRACKS/IT/95.OGG",
+     "md5": "d1251a74078b357fc745c269bec12608",
+     "optional": true
+    },
+    {
+     "name": "96.OGG",
+     "dest": "TRACKS/IT/96.OGG",
+     "md5": "1fe4e836fdaa6f23c450b2f2a93e72fe",
+     "optional": true
+    },
+    {
+     "name": "97.OGG",
+     "dest": "TRACKS/IT/97.OGG",
+     "md5": "90eb5de81ddb51d74d516c1415dd1d98",
+     "optional": true
+    },
+    {
+     "name": "98.OGG",
+     "dest": "TRACKS/IT/98.OGG",
+     "md5": "3322750dce02e26d8bde4c14e0eb90e3",
+     "optional": true
+    },
+    {
+     "name": "99.OGG",
+     "dest": "TRACKS/IT/99.OGG",
+     "md5": "810858ece1caa83e48fb70c5728911b5",
+     "optional": true
+    },
+    {
+     "name": "HUEY.OGG",
+     "dest": "TRACKS/IT/HUEY.OGG",
+     "md5": "008ee042f5d5c90cc4946088fbacf3b8",
+     "optional": true
+    },
+    {
+     "name": "INTRO.OGG",
+     "dest": "TRACKS/IT/INTRO.OGG",
+     "md5": "32e7d2122778cb1e30715b8a6386073e",
+     "optional": true
+    },
+    {
+     "name": "LAGOON.OGG",
+     "dest": "TRACKS/IT/LAGOON.OGG",
+     "md5": "48b4fcccd626adf36e7e6149018822e3",
+     "optional": true
+    },
+    {
+     "name": "100.OGG",
+     "dest": "TRACKS/JA/100.OGG",
+     "md5": "b2b72cf951f857809a56132d1b1a28c6",
+     "optional": true
+    },
+    {
+     "name": "101.OGG",
+     "dest": "TRACKS/JA/101.OGG",
+     "md5": "ce60432ff3f3d077e1390733eee84828",
+     "optional": true
+    },
+    {
+     "name": "102.OGG",
+     "dest": "TRACKS/JA/102.OGG",
+     "md5": "b876e265a000e4e724bce39968bb6a4a",
+     "optional": true
+    },
+    {
+     "name": "103.OGG",
+     "dest": "TRACKS/JA/103.OGG",
+     "md5": "e8133140950b9590601f5c1fb5157e04",
+     "optional": true
+    },
+    {
+     "name": "104.OGG",
+     "dest": "TRACKS/JA/104.OGG",
+     "md5": "a93f632fd0505c673f38db3b111f4361",
+     "optional": true
+    },
+    {
+     "name": "105.OGG",
+     "dest": "TRACKS/JA/105.OGG",
+     "md5": "99f918ea57f2f8606bb836dc60890974",
+     "optional": true
+    },
+    {
+     "name": "106.OGG",
+     "dest": "TRACKS/JA/106.OGG",
+     "md5": "19db92364bd9413b5273b83f1d1b95c6",
+     "optional": true
+    },
+    {
+     "name": "107.OGG",
+     "dest": "TRACKS/JA/107.OGG",
+     "md5": "9b0a0392ec0a67c58d29389a7153d731",
+     "optional": true
+    },
+    {
+     "name": "108.OGG",
+     "dest": "TRACKS/JA/108.OGG",
+     "md5": "c7a2ac280ad150b8b813ffd799b1a545",
+     "optional": true
+    },
+    {
+     "name": "109.OGG",
+     "dest": "TRACKS/JA/109.OGG",
+     "md5": "5dee11f54b2d69d18a9be08c61192e17",
+     "optional": true
+    },
+    {
+     "name": "110.OGG",
+     "dest": "TRACKS/JA/110.OGG",
+     "md5": "7086ad02572e2c292fcfd4db3be6f108",
+     "optional": true
+    },
+    {
+     "name": "111.OGG",
+     "dest": "TRACKS/JA/111.OGG",
+     "md5": "ce6504652165fbe0e4b997f2cec93185",
+     "optional": true
+    },
+    {
+     "name": "112.OGG",
+     "dest": "TRACKS/JA/112.OGG",
+     "md5": "499491a4eff5498f4ab26dc66dc30bed",
+     "optional": true
+    },
+    {
+     "name": "113.OGG",
+     "dest": "TRACKS/JA/113.OGG",
+     "md5": "5f4bc3e8f46b76daa6e56092977f3c77",
+     "optional": true
+    },
+    {
+     "name": "114.OGG",
+     "dest": "TRACKS/JA/114.OGG",
+     "md5": "9360a174674bed234b99bbb8b182fff3",
+     "optional": true
+    },
+    {
+     "name": "115.OGG",
+     "dest": "TRACKS/JA/115.OGG",
+     "md5": "75c33227e16662c8ea2b89b93cc00765",
+     "optional": true
+    },
+    {
+     "name": "116.OGG",
+     "dest": "TRACKS/JA/116.OGG",
+     "md5": "1de88fe26f7c36d5c109808ff61c358b",
+     "optional": true
+    },
+    {
+     "name": "117.OGG",
+     "dest": "TRACKS/JA/117.OGG",
+     "md5": "02703bb90ee1b0f671cd2c821b667d43",
+     "optional": true
+    },
+    {
+     "name": "118.OGG",
+     "dest": "TRACKS/JA/118.OGG",
+     "md5": "3cf74a555a5ae68ea5fb00cce67d0359",
+     "optional": true
+    },
+    {
+     "name": "119.OGG",
+     "dest": "TRACKS/JA/119.OGG",
+     "md5": "7deb465917a91edca0c7d2448ff33bb0",
+     "optional": true
+    },
+    {
+     "name": "62.OGG",
+     "dest": "TRACKS/JA/62.OGG",
+     "md5": "345cfc017a6eaaac703d79017b2a3294",
+     "optional": true
+    },
+    {
+     "name": "63.OGG",
+     "dest": "TRACKS/JA/63.OGG",
+     "md5": "370c30e2bb45ac92770984879938f325",
+     "optional": true
+    },
+    {
+     "name": "64.OGG",
+     "dest": "TRACKS/JA/64.OGG",
+     "md5": "ff3b367372d613517b3aba625d6ca05a",
+     "optional": true
+    },
+    {
+     "name": "65.OGG",
+     "dest": "TRACKS/JA/65.OGG",
+     "md5": "7cae8c559a7baefd7aef4dd94ea645f3",
+     "optional": true
+    },
+    {
+     "name": "67.OGG",
+     "dest": "TRACKS/JA/67.OGG",
+     "md5": "3084296ded534702ac29de78bdb2f05f",
+     "optional": true
+    },
+    {
+     "name": "68.OGG",
+     "dest": "TRACKS/JA/68.OGG",
+     "md5": "f31a1927b433066c2cb1e1b8ce11c7df",
+     "optional": true
+    },
+    {
+     "name": "70.OGG",
+     "dest": "TRACKS/JA/70.OGG",
+     "md5": "629d5c675c85a9860b48104b32ca4b09",
+     "optional": true
+    },
+    {
+     "name": "71.OGG",
+     "dest": "TRACKS/JA/71.OGG",
+     "md5": "7b78b524373e104615cd6c0b27d0ecfb",
+     "optional": true
+    },
+    {
+     "name": "72.OGG",
+     "dest": "TRACKS/JA/72.OGG",
+     "md5": "7f0d8eb78d425fc190a955da565dcfca",
+     "optional": true
+    },
+    {
+     "name": "82.OGG",
+     "dest": "TRACKS/JA/82.OGG",
+     "md5": "13ed58e065c8c2cd738f437b0a1a692f",
+     "optional": true
+    },
+    {
+     "name": "83.OGG",
+     "dest": "TRACKS/JA/83.OGG",
+     "md5": "70b90c00092f0c4eb19475805b99ceba",
+     "optional": true
+    },
+    {
+     "name": "84.OGG",
+     "dest": "TRACKS/JA/84.OGG",
+     "md5": "89d0b35d03968c49094f726e3be5b758",
+     "optional": true
+    },
+    {
+     "name": "85.OGG",
+     "dest": "TRACKS/JA/85.OGG",
+     "md5": "a9616014c0fb163c1e2527cc4107cfa4",
+     "optional": true
+    },
+    {
+     "name": "86.OGG",
+     "dest": "TRACKS/JA/86.OGG",
+     "md5": "588760743227dee0d76b19fb10f2144f",
+     "optional": true
+    },
+    {
+     "name": "87.OGG",
+     "dest": "TRACKS/JA/87.OGG",
+     "md5": "a936002e0286a89a563fb39811f16b4f",
+     "optional": true
+    },
+    {
+     "name": "88.OGG",
+     "dest": "TRACKS/JA/88.OGG",
+     "md5": "ea79e69849b973d0600f92d494cf1946",
+     "optional": true
+    },
+    {
+     "name": "89.OGG",
+     "dest": "TRACKS/JA/89.OGG",
+     "md5": "7da49279a7c134b909b7cc9c55778a00",
+     "optional": true
+    },
+    {
+     "name": "90.OGG",
+     "dest": "TRACKS/JA/90.OGG",
+     "md5": "0d4ac789b9fa0b462c58d09100293c04",
+     "optional": true
+    },
+    {
+     "name": "91.OGG",
+     "dest": "TRACKS/JA/91.OGG",
+     "md5": "32fc21cb554e0418416d953e6949cc80",
+     "optional": true
+    },
+    {
+     "name": "92.OGG",
+     "dest": "TRACKS/JA/92.OGG",
+     "md5": "92232d4d3bb9b671c72f1748966ab07c",
+     "optional": true
+    },
+    {
+     "name": "93.OGG",
+     "dest": "TRACKS/JA/93.OGG",
+     "md5": "198f16000929149d553d1a77e2fd599b",
+     "optional": true
+    },
+    {
+     "name": "94.OGG",
+     "dest": "TRACKS/JA/94.OGG",
+     "md5": "cf4c0fb62906df0ad312314699c41868",
+     "optional": true
+    },
+    {
+     "name": "95.OGG",
+     "dest": "TRACKS/JA/95.OGG",
+     "md5": "0b054c12e851474fea930e83e584a7d4",
+     "optional": true
+    },
+    {
+     "name": "96.OGG",
+     "dest": "TRACKS/JA/96.OGG",
+     "md5": "eb705e0e214746d155b042cab02cdfcf",
+     "optional": true
+    },
+    {
+     "name": "97.OGG",
+     "dest": "TRACKS/JA/97.OGG",
+     "md5": "6dc83591843784603e48daf6bbb803f5",
+     "optional": true
+    },
+    {
+     "name": "98.OGG",
+     "dest": "TRACKS/JA/98.OGG",
+     "md5": "a17cb90df8de5be553a47a029fe4580d",
+     "optional": true
+    },
+    {
+     "name": "99.OGG",
+     "dest": "TRACKS/JA/99.OGG",
+     "md5": "48592ae7ae7b896b815e78c17382a203",
+     "optional": true
+    },
+    {
+     "name": "HUEY.OGG",
+     "dest": "TRACKS/JA/HUEY.OGG",
+     "md5": "9880a59954745ebc2ea3349aa6de0cce",
+     "optional": true
+    },
+    {
+     "name": "INTRO.OGG",
+     "dest": "TRACKS/JA/INTRO.OGG",
+     "md5": "5124dcb2b6d87014e47dd9d43b00fd67",
+     "optional": true
+    },
+    {
+     "name": "LAGOON.OGG",
+     "dest": "TRACKS/JA/LAGOON.OGG",
+     "md5": "7a172df6dd9b3baa4366a48d98ebb439",
+     "optional": true
+    },
+    {
+     "name": "100.OGG",
+     "dest": "TRACKS/RU/100.OGG",
+     "md5": "7cbd89aef8ffca56c8add63ed2acc4b7",
+     "optional": true
+    },
+    {
+     "name": "101.OGG",
+     "dest": "TRACKS/RU/101.OGG",
+     "md5": "860cb8f840cc7ab8da97b4f45b4b5ad4",
+     "optional": true
+    },
+    {
+     "name": "102.OGG",
+     "dest": "TRACKS/RU/102.OGG",
+     "md5": "7331a3ea5362007df21c38438d20a05c",
+     "optional": true
+    },
+    {
+     "name": "103.OGG",
+     "dest": "TRACKS/RU/103.OGG",
+     "md5": "099748ff70566b09f872e05b81070ed4",
+     "optional": true
+    },
+    {
+     "name": "104.OGG",
+     "dest": "TRACKS/RU/104.OGG",
+     "md5": "27f166b2aba3951aba825a6c9fd79ec9",
+     "optional": true
+    },
+    {
+     "name": "105.OGG",
+     "dest": "TRACKS/RU/105.OGG",
+     "md5": "582b34766eec08e8c5243e39f6c10219",
+     "optional": true
+    },
+    {
+     "name": "106.OGG",
+     "dest": "TRACKS/RU/106.OGG",
+     "md5": "22b2eb625dd4a3fbaf5d396d66f4e1a9",
+     "optional": true
+    },
+    {
+     "name": "107.OGG",
+     "dest": "TRACKS/RU/107.OGG",
+     "md5": "3cf1db5650d6fc459292718a1ba9b897",
+     "optional": true
+    },
+    {
+     "name": "108.OGG",
+     "dest": "TRACKS/RU/108.OGG",
+     "md5": "ddaa498c1cb2f746f560a721d871ad9d",
+     "optional": true
+    },
+    {
+     "name": "109.OGG",
+     "dest": "TRACKS/RU/109.OGG",
+     "md5": "59b078a9ec6cdcb54fc3610ebb39628f",
+     "optional": true
+    },
+    {
+     "name": "110.OGG",
+     "dest": "TRACKS/RU/110.OGG",
+     "md5": "c95fc9dac4697fc7df5f33037db761f2",
+     "optional": true
+    },
+    {
+     "name": "111.OGG",
+     "dest": "TRACKS/RU/111.OGG",
+     "md5": "2ab79871a0e3757db942526859bc162a",
+     "optional": true
+    },
+    {
+     "name": "112.OGG",
+     "dest": "TRACKS/RU/112.OGG",
+     "md5": "796517dcb8e17de56c87ba7d0f46c181",
+     "optional": true
+    },
+    {
+     "name": "113.OGG",
+     "dest": "TRACKS/RU/113.OGG",
+     "md5": "c16240d00b98db3d0a75cc7a4952ed5a",
+     "optional": true
+    },
+    {
+     "name": "114.OGG",
+     "dest": "TRACKS/RU/114.OGG",
+     "md5": "2942eff6a81242beff0d4d3a1ee0c760",
+     "optional": true
+    },
+    {
+     "name": "115.OGG",
+     "dest": "TRACKS/RU/115.OGG",
+     "md5": "4cfb84091afcd9fa2940a19a7e8d1c0a",
+     "optional": true
+    },
+    {
+     "name": "116.OGG",
+     "dest": "TRACKS/RU/116.OGG",
+     "md5": "9632301d85135e208c0d0ec4d4bba486",
+     "optional": true
+    },
+    {
+     "name": "117.OGG",
+     "dest": "TRACKS/RU/117.OGG",
+     "md5": "c5d6e9346136eb129e8754c386226122",
+     "optional": true
+    },
+    {
+     "name": "118.OGG",
+     "dest": "TRACKS/RU/118.OGG",
+     "md5": "09a6d30fd35a327aa4be1e3d07f02818",
+     "optional": true
+    },
+    {
+     "name": "119.OGG",
+     "dest": "TRACKS/RU/119.OGG",
+     "md5": "5b3ad215c4f78d8cc210509adeda16e5",
+     "optional": true
+    },
+    {
+     "name": "62.OGG",
+     "dest": "TRACKS/RU/62.OGG",
+     "md5": "c8eabd083715e20eb3dec4f345e81a3a",
+     "optional": true
+    },
+    {
+     "name": "63.OGG",
+     "dest": "TRACKS/RU/63.OGG",
+     "md5": "1b97affdff92141ac0accf73d1da297e",
+     "optional": true
+    },
+    {
+     "name": "64.OGG",
+     "dest": "TRACKS/RU/64.OGG",
+     "md5": "1f813d5920a7a786744487a3eb3ec069",
+     "optional": true
+    },
+    {
+     "name": "65.OGG",
+     "dest": "TRACKS/RU/65.OGG",
+     "md5": "cf33ba13f527c008fb5a4c62566827bc",
+     "optional": true
+    },
+    {
+     "name": "66.OGG",
+     "dest": "TRACKS/RU/66.OGG",
+     "md5": "f9e7f169f3fc7292342cacfd04242962",
+     "optional": true
+    },
+    {
+     "name": "67.OGG",
+     "dest": "TRACKS/RU/67.OGG",
+     "md5": "5ada83a53af6ff7c52cb361113005143",
+     "optional": true
+    },
+    {
+     "name": "68.OGG",
+     "dest": "TRACKS/RU/68.OGG",
+     "md5": "3aace3e96340476c4e041305bdf6ecad",
+     "optional": true
+    },
+    {
+     "name": "70.OGG",
+     "dest": "TRACKS/RU/70.OGG",
+     "md5": "daff5b94affbb030ea269e5165a51f4a",
+     "optional": true
+    },
+    {
+     "name": "71.OGG",
+     "dest": "TRACKS/RU/71.OGG",
+     "md5": "b80f1b00c2237669ee5cae17286174ae",
+     "optional": true
+    },
+    {
+     "name": "72.OGG",
+     "dest": "TRACKS/RU/72.OGG",
+     "md5": "eed65b34a34a6e98883fc67822e1673a",
+     "optional": true
+    },
+    {
+     "name": "82.OGG",
+     "dest": "TRACKS/RU/82.OGG",
+     "md5": "5cb533e3d42a01ff18fa38a18857258e",
+     "optional": true
+    },
+    {
+     "name": "83.OGG",
+     "dest": "TRACKS/RU/83.OGG",
+     "md5": "aae1f20fd731628e3cfede753c2ab601",
+     "optional": true
+    },
+    {
+     "name": "84.OGG",
+     "dest": "TRACKS/RU/84.OGG",
+     "md5": "41b8d0a64d53cab899ebd5a01befab1a",
+     "optional": true
+    },
+    {
+     "name": "85.OGG",
+     "dest": "TRACKS/RU/85.OGG",
+     "md5": "07e83a327e495c870cdc9019f6c0b3d0",
+     "optional": true
+    },
+    {
+     "name": "86.OGG",
+     "dest": "TRACKS/RU/86.OGG",
+     "md5": "98c6066f03a34430481123477ff23173",
+     "optional": true
+    },
+    {
+     "name": "87.OGG",
+     "dest": "TRACKS/RU/87.OGG",
+     "md5": "902d47037a9f33501e559a33cd4ef21b",
+     "optional": true
+    },
+    {
+     "name": "88.OGG",
+     "dest": "TRACKS/RU/88.OGG",
+     "md5": "d58f61eb73fea6bf9e59fd3f7d8666c4",
+     "optional": true
+    },
+    {
+     "name": "89.OGG",
+     "dest": "TRACKS/RU/89.OGG",
+     "md5": "e042feed07d0af745599beb301745aeb",
+     "optional": true
+    },
+    {
+     "name": "90.OGG",
+     "dest": "TRACKS/RU/90.OGG",
+     "md5": "57d1486d3dbd9c60193b183917d39b82",
+     "optional": true
+    },
+    {
+     "name": "91.OGG",
+     "dest": "TRACKS/RU/91.OGG",
+     "md5": "42dc4225cf319ec265e4e9af63a798c0",
+     "optional": true
+    },
+    {
+     "name": "92.OGG",
+     "dest": "TRACKS/RU/92.OGG",
+     "md5": "38d2c5c29e4f2ede4fff8bcf1eccd6a7",
+     "optional": true
+    },
+    {
+     "name": "93.OGG",
+     "dest": "TRACKS/RU/93.OGG",
+     "md5": "eec28d66da0d50fc83f05910bdf7ab7d",
+     "optional": true
+    },
+    {
+     "name": "94.OGG",
+     "dest": "TRACKS/RU/94.OGG",
+     "md5": "e97ecbb71cae6aa36f6da2fbb36c9b84",
+     "optional": true
+    },
+    {
+     "name": "95.OGG",
+     "dest": "TRACKS/RU/95.OGG",
+     "md5": "93dae2987435c72f406b07c6dd5f21b8",
+     "optional": true
+    },
+    {
+     "name": "96.OGG",
+     "dest": "TRACKS/RU/96.OGG",
+     "md5": "14dc8b95a3ce48fe797fe71fee9757cc",
+     "optional": true
+    },
+    {
+     "name": "97.OGG",
+     "dest": "TRACKS/RU/97.OGG",
+     "md5": "049d113b62b6a53e5c73cd7ff4549095",
+     "optional": true
+    },
+    {
+     "name": "98.OGG",
+     "dest": "TRACKS/RU/98.OGG",
+     "md5": "b262274006d5b60f3e5e1f0495532ec6",
+     "optional": true
+    },
+    {
+     "name": "99.OGG",
+     "dest": "TRACKS/RU/99.OGG",
+     "md5": "32e8682cff3f0cb310a8d547d781ced1",
+     "optional": true
+    },
+    {
+     "name": "HUEY.OGG",
+     "dest": "TRACKS/RU/HUEY.OGG",
+     "md5": "d24b47d9b764de50e5674b6b0d7c813f",
+     "optional": true
+    },
+    {
+     "name": "INTRO.OGG",
+     "dest": "TRACKS/RU/INTRO.OGG",
+     "md5": "af49a397300936612c9081a7b7c719bf",
+     "optional": true
+    },
+    {
+     "name": "LAGOON.OGG",
+     "dest": "TRACKS/RU/LAGOON.OGG",
+     "md5": "95ceb867c5a082d357c67c8b69d12771",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "undertale-1-08-gog",
+   "game": "Undertale",
+   "release": "1.08 (GOG)",
+   "family": "Undertale",
+   "ports": [
+    "Butterscotch",
+    "UndertaleNDS"
+   ],
+   "source": "recorded from the GOG installer's own file list; not in a public database",
+   "files": [
+    {
+     "name": "data.win",
+     "dest": "data.win",
+     "sha1": "845ce7e926ee2188821293707735fc56ac122b90"
     }
    ]
   }
