@@ -9,7 +9,7 @@ copies them out, ready to point a port at.
 
 Nothing is changed in the install folder. Files are matched by size and hash,
 never by name alone, so a mod called DOOM2.WAD is not mistaken for the real one.
-An IWAD no table entry knows (a newer re-release) is kept as unverified.
+An IWAD, GRP or HOG no table entry knows (a newer re-release) is kept as unverified.
 """
 from __future__ import annotations
 
@@ -64,20 +64,26 @@ class Found:
         r = self.release
         if r is None:
             return False
-        return bool(self.hits) if r.match == "any" else len({h.index for h in self.hits}) == len(r.files)
+        if r.match == "any":
+            return bool(self.hits)
+        return {i for i, f in enumerate(r.files) if not f.get("optional")} <= {h.index for h in self.hits}
 
     @property
     def count(self) -> str:
         r = self.release
         if r is None:
             return "1 unverified"
-        n = 1 if r.match == "any" else len(r.files)
-        return "%d/%d" % (min(len({h.index for h in self.hits}), n), n)
+        if r.match == "any":
+            return "1/1" if self.hits else "0/1"
+        need = {i for i, f in enumerate(r.files) if not f.get("optional")}
+        got = {h.index for h in self.hits}
+        extra = len(got - need)
+        return "%d/%d" % (len(got & need), len(need)) + ("+%d" % extra if extra else "")
 
     def to_dict(self):
         r = self.release
         return {"id": r.id if r else "unverified", "title": r.title if r else self.unverified_name,
-                "family": r.family if r else "Unverified IWADs", "ports": r.ports if r else [],
+                "family": r.family if r else "Unverified game data", "ports": r.ports if r else [],
                 "found": self.count, "complete": self.complete,
                 "files": [h.path for h in self.hits] + list(self.extras)}
 
@@ -89,8 +95,11 @@ def load_table(path: str = DATA) -> List[Release]:
                     g.get("match", "all"), g.get("companions", []), g.get("siblings", [])) for g in d["games"]]
 
 
-def hash_file(path: str, want_sha1: bool) -> Tuple[str, Optional[str]]:
-    crc, sha = 0, hashlib.sha1() if want_sha1 else None
+def hash_file(path: str, algos=("crc",)) -> Dict[str, str]:
+    """{'crc': ..., 'sha1': ..., 'md5': ...} for the algorithms asked for, in one read."""
+    crc = 0
+    sha = hashlib.sha1() if "sha1" in algos else None
+    md5 = hashlib.md5() if "md5" in algos else None
     with open(path, "rb") as f:
         while True:
             b = f.read(CHUNK)
@@ -99,21 +108,39 @@ def hash_file(path: str, want_sha1: bool) -> Tuple[str, Optional[str]]:
             crc = zlib.crc32(b, crc)
             if sha:
                 sha.update(b)
-    return "%08x" % (crc & 0xFFFFFFFF), sha.hexdigest() if sha else None
+            if md5:
+                md5.update(b)
+    out = {"crc": "%08x" % (crc & 0xFFFFFFFF)}
+    if sha:
+        out["sha1"] = sha.hexdigest()
+    if md5:
+        out["md5"] = md5.hexdigest()
+    return out
 
 
-def _agrees(entry: dict, crc: str, sha1: Optional[str]) -> bool:
-    if entry.get("sha1") and sha1 and entry["sha1"] != sha1:
-        return False
-    return entry["crc"] == crc
+def _agrees(entry: dict, h: Dict[str, str]) -> bool:
+    """Every hash the table has for this file must match, and it must have at least one."""
+    checked = [k for k in ("crc", "sha1", "md5") if entry.get(k) and k in h]
+    return bool(checked) and all(entry[k] == h[k] for k in checked)
 
 
-def is_iwad(path: str) -> bool:
+def _needs(entries) -> tuple:
+    entries = list(entries)
+    return tuple(k for k in ("sha1", "md5") if any(e.get(k) for e in entries))
+
+
+# Files no table entry knows, kept anyway when they are plainly a port's game data.
+MAGIC = {".wad": (b"IWAD",), ".grp": (b"KenSilverman",), ".hog": (b"DHF",)}
+
+
+def _magic_ok(path: str, name: str) -> bool:
+    ext = os.path.splitext(name.lower())[1]
     try:
         with open(path, "rb") as f:
-            return f.read(4) == b"IWAD"
+            head = f.read(12)
     except OSError:
         return False
+    return any(head.startswith(m) for m in MAGIC.get(ext, ()))
 
 
 def _walk(folders: Iterable[str]):
@@ -157,15 +184,15 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
         cands = list(by_size.get(size, ())) + list(by_name.get(name.lower(), ()))
         if cands:
             try:
-                crc, sha = hash_file(path, any(r.files[i].get("sha1") for r, i in cands))
+                h = hash_file(path, _needs(r.files[i] for r, i in cands))
             except OSError as e:
                 log("Can't read %s: %s" % (path, e.strerror or e))
                 continue
             for r, i in cands:
-                if _agrees(r.files[i], crc, sha) and (not r.files[i].get("size") or r.files[i]["size"] == size):
+                if _agrees(r.files[i], h) and (not r.files[i].get("size") or r.files[i]["size"] == size):
                     hits.setdefault(r.id, []).append(Hit(path, i))
                     verified_paths.add(path)
-        elif name.lower().endswith(".wad") and size > 100_000 and is_iwad(path):
+        elif size > 100_000 and name.lower().endswith(tuple(MAGIC)) and _magic_ok(path, name):
             iwads.append((path, size))
     log("Looked at %d files" % count)
     out: List[Found] = []
@@ -238,10 +265,10 @@ def plan(found: List[Found], out: str) -> List[dict]:
         for p, verified in [(h.path, h.verified) for h in f.hits] + [(e, True) for e in f.extras]:
             dest = os.path.join(folder, os.path.basename(p))
             if f.release is None:
-                crc, _ = hash_file(p, False)
+                crc = hash_file(p)["crc"]
                 stem, ext = os.path.splitext(os.path.basename(p))
                 dest = os.path.join(folder, "%s (unverified %s)%s" % (stem, crc.upper(), ext))
-            rows.append({"source": p, "dest": dest, "release": f.release.title if f.release else "Unverified IWAD",
+            rows.append({"source": p, "dest": dest, "release": f.release.title if f.release else "Unverified game data",
                          "verified": verified and f.release is not None,
                          "companion": p in f.extras})
     return rows

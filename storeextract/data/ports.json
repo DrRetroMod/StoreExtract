@@ -2,6 +2,7 @@
  "generated": "2026-12-24",
  "sources": [
   "libretro-database (DOOM, Quake, Quake II, Quake III, Wolfenstein 3D)",
+  "Debian game-data-packager (Descent, Descent II, Rise of the Triad)",
   "ZDoom/Raze grpinfo.txt"
  ],
  "games": [
@@ -2656,6 +2657,338 @@
      "name": null,
      "size": 27108170,
      "crc": "e3b172f1"
+    }
+   ]
+  },
+  {
+   "id": "descent-v1-5-gog",
+   "game": "Descent",
+   "release": "v1.5 (GOG)",
+   "family": "Descent",
+   "ports": [
+    "DXX-Rebirth (D1X)"
+   ],
+   "source": "Debian game-data-packager/descent1",
+   "files": [
+    {
+     "name": "descent.hog",
+     "size": 6856701,
+     "md5": "c792a21a30b869b1ec6d31ad64e9557e",
+     "sha1": "4d6fb40e943f92574aba2c9fc1574330de89905b"
+    },
+    {
+     "name": "descent.pig",
+     "size": 4920305,
+     "md5": "fa7e48b7b1495399af838e31ac13b7da",
+     "sha1": "53f6453d5a836cf660c6dcca0f636d46a28ee20c"
+    }
+   ]
+  },
+  {
+   "id": "descent-chaos-mission",
+   "game": "Descent",
+   "release": "Chaos mission",
+   "family": "Descent",
+   "ports": [
+    "DXX-Rebirth (D1X)"
+   ],
+   "source": "Debian game-data-packager/descent1",
+   "files": [
+    {
+     "name": "chaos.hog",
+     "size": 174751,
+     "md5": "42dd3b986ed1dfc89b88caafafd7f0e9",
+     "sha1": "85d6ffca86b3458b9349e4ece4615bf825baf7e9"
+    },
+    {
+     "name": "chaos.msn",
+     "size": 309,
+     "md5": "b426bdb95acdf7dddde503ad079e3a94",
+     "sha1": "20cf5157d021e456551478d40fa9cdea725c2a21"
+    }
+   ]
+  },
+  {
+   "id": "descent-ii-v1-2-gog",
+   "game": "Descent II",
+   "release": "v1.2 (GOG)",
+   "family": "Descent",
+   "ports": [
+    "DXX-Rebirth (D2X)"
+   ],
+   "source": "Debian game-data-packager/descent2",
+   "files": [
+    {
+     "name": "descent2.hog",
+     "size": 7595079,
+     "md5": "1d4cd6418dd7adfc5d312c04c265e5e6",
+     "sha1": "8e73beb4b64a7222fa2b5214282d5e671b313992"
+    },
+    {
+     "name": "descent2.ham",
+     "size": 1307598,
+     "md5": "7f30c3d7d4087b8584b49012a53ce022",
+     "sha1": "9f621706cbd601bd6938a44f5fb7e5cc55d4b61f"
+    },
+    {
+     "name": "groupa.pig",
+     "size": 4931752,
+     "md5": "b18a27d1ef0dd04aebbbf818c430a578",
+     "sha1": "fc3dd5059ff445986d05c143c54284bd7ec2ee68"
+    },
+    {
+     "name": "alien1.pig",
+     "size": 5016232,
+     "md5": "b0619642eeb50ac4d5198499a26b7355",
+     "sha1": "80e040199b347f8f17f31afb32d551113cf40956"
+    },
+    {
+     "name": "alien2.pig",
+     "size": 4912053,
+     "md5": "a242d46dfd0f16454f6f5377cbb424a5",
+     "sha1": "2bbb8d941f8b06b56d5ddc7f723a206907a95548"
+    },
+    {
+     "name": "fire.pig",
+     "size": 4973944,
+     "md5": "b40c8690c6a9467d76ef5732b9e10663",
+     "sha1": "6365ed9256411e883189e7c2149671f9de24526b"
+    },
+    {
+     "name": "ice.pig",
+     "size": 4926111,
+     "md5": "d2a2f49892935395592bb56ae1a0f21e",
+     "sha1": "f3df0545359e9f2a7f58a4dd07615bd87cce10bf"
+    },
+    {
+     "name": "water.pig",
+     "size": 4833463,
+     "md5": "4722f02a4c5bfb3b17fe8da8d4141191",
+     "sha1": "1874f70353680a803811a5ff2cce949e3f5d5076"
+    },
+    {
+     "name": "descent2.s11",
+     "size": 2602492,
+     "md5": "cc802a0558775498748d301b86257e92",
+     "sha1": "72372b2fc9f88553fae6e26aba34a7c433322051",
+     "optional": true
+    },
+    {
+     "name": "descent2.s22",
+     "size": 5160905,
+     "md5": "9a96c651e3e68b5c4febae6e1f492897",
+     "sha1": "f67d22b5aa2e06b286719e063b4e054169a765b1",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "descent-ii-vertigo-series",
+   "game": "Descent II",
+   "release": "Vertigo Series",
+   "family": "Descent",
+   "ports": [
+    "DXX-Rebirth (D2X)"
+   ],
+   "source": "Debian game-data-packager/descent2",
+   "files": [
+    {
+     "name": "d2x.hog",
+     "size": 4371791,
+     "md5": "a908ef519d68870e26945f04e9575dc6",
+     "sha1": "c6ad7c7f5b052b1be346edebdcd1673d5797755b"
+    },
+    {
+     "name": "d2x.mn2",
+     "size": 408,
+     "md5": "1ec88bed3edffe2fa9378ad25d37c645",
+     "sha1": "4951910d16e1765c647acfafb077c0d8063e4473"
+    },
+    {
+     "name": "hoard.ham",
+     "size": 172112,
+     "md5": "19e66f88e969123cf33d68d172a9d4ba",
+     "sha1": "9c68072b154d7e135bd8beb0a544cd4da4cde603"
+    },
+    {
+     "name": "panic.hog",
+     "size": 435804,
+     "md5": "555034f944e49539a7fdf67c4cc2c37d",
+     "sha1": "90bbf31be2e4f220a4ac623c48b48a10eb89e448"
+    },
+    {
+     "name": "panic.mn2",
+     "size": 174,
+     "md5": "8ffbc2abf06488172fa82522ae1d7152",
+     "sha1": "830ab8aed668b3485e17c08afa24fc55dd7cc56c"
+    },
+    {
+     "name": "d2x-h.mvl",
+     "size": 6076634,
+     "md5": "c8925d2bc5c72ab9baf4b9d86cbfcca8",
+     "sha1": "e04995cd04bd75024156b094968f84ab8dc23c7a",
+     "optional": true
+    },
+    {
+     "name": "d2x-l.mvl",
+     "size": 2010458,
+     "md5": "5e42094875d92f502af28b926280d80e",
+     "sha1": "2d391af492f86f285ad0126a7acb4501921e5545",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "descent-ii-extra-missions",
+   "game": "Descent II",
+   "release": "Extra missions",
+   "family": "Descent",
+   "ports": [
+    "DXX-Rebirth (D2X)"
+   ],
+   "source": "Debian game-data-packager/descent2",
+   "files": [
+    {
+     "name": "d2-2plyr.hog",
+     "size": 194870,
+     "md5": "de49d2cef498e744270a8fd48290cb44",
+     "sha1": "15767e36f12ed8667249e19e948686c13dd5d90b"
+    },
+    {
+     "name": "d2-2plyr.mn2",
+     "size": 93,
+     "md5": "02e864529ee9ea0d5003ca46c3766149"
+    },
+    {
+     "name": "d2chaos.hog",
+     "size": 331847,
+     "md5": "e096dfef3276ba575309501f85f15f06",
+     "sha1": "156f66ae7ae48fff582116bdf0e91e0f3386b3af"
+    },
+    {
+     "name": "d2chaos.mn2",
+     "size": 119,
+     "md5": "70624a8ef81f7278a7fef8be38aa2732"
+    }
+   ]
+  },
+  {
+   "id": "descent-ii-movies",
+   "game": "Descent II",
+   "release": "Movies",
+   "family": "Descent",
+   "ports": [
+    "DXX-Rebirth (D2X)"
+   ],
+   "source": "Debian game-data-packager/descent2",
+   "files": [
+    {
+     "name": "intro-h.mvl",
+     "size": 99782888,
+     "md5": "7853a531b3c2f0e20b3996f4cac14ae4",
+     "sha1": "9614aac967aa9f2efe10af553e506e27bb91e5ba"
+    },
+    {
+     "name": "other-h.mvl",
+     "size": 104199780,
+     "md5": "1a366be61a37311b051ff1e38bc9156f",
+     "sha1": "e8f1a2d643feb2731fc05974ab202c4cd3aea0fd"
+    },
+    {
+     "name": "robots-h.mvl",
+     "size": 16766970,
+     "md5": "2e10f1d66cf7ab69db05673a32a9ca72",
+     "sha1": "c130ecda730b5ce111947308a33b7911759fb3a5"
+    },
+    {
+     "name": "robots-l.mvl",
+     "size": 5087804,
+     "md5": "f4164b1db5b417aefa9558a0ccb4f6e1",
+     "sha1": "42be364b135bb2c3497ca39839533bde49c08644",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "rise-of-the-triad-dark-war-gog",
+   "game": "Rise of the Triad: Dark War",
+   "release": "GOG",
+   "family": "Rise of the Triad",
+   "ports": [
+    "Taradino",
+    "rottexpr"
+   ],
+   "source": "Debian game-data-packager/rott",
+   "files": [
+    {
+     "name": "DARKWAR.WAD",
+     "size": 14610149,
+     "md5": "e7bc1e06e6fa141e6601e64169f24697",
+     "sha1": "57f76d3fdd234522e66ef7a33bce3dfb38308cf2"
+    },
+    {
+     "name": "DARKWAR.RTL",
+     "size": 408096,
+     "md5": "93a91694e7c3dec45b72708fe5914b37",
+     "sha1": "6005b9e2b0ca32c86fe1fe2b7b96a0e815561d20"
+    },
+    {
+     "name": "REMOTE1.RTS",
+     "size": 110484,
+     "md5": "190c69835af502e4d8f08ee733c3fcc5",
+     "sha1": "945f1c126de553cd6e11b9c40e9dd05a103ee25a",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "rise-of-the-triad-dark-war-battle-levels",
+   "game": "Rise of the Triad: Dark War",
+   "release": "Battle levels",
+   "family": "Rise of the Triad",
+   "ports": [
+    "Taradino",
+    "rottexpr"
+   ],
+   "source": "Debian game-data-packager/rott",
+   "files": [
+    {
+     "name": "DARKWAR.RTC",
+     "size": 162646,
+     "md5": "2823fe5baa07fa2a5a05df3af0cf8265",
+     "sha1": "078384f66f48f8f3f26d62e49aaf0f908bbfa7e5"
+    },
+    {
+     "name": "ROTTCD.RTC",
+     "size": 207174,
+     "md5": "64c8e7123a7edcb7b8739b42cdae0120",
+     "sha1": "b3978add0bad4df10c03b90a07c288e816a7d31e"
+    },
+    {
+     "name": "ROTTSITE.RTC",
+     "size": 296840,
+     "md5": "1230e7ddc462b2154fbbf3f0587aea29",
+     "sha1": "e28cc5f820db3388284a2aa3a92c6f4cf08a8e9c"
+    }
+   ],
+   "match": "any"
+  },
+  {
+   "id": "extreme-rise-of-the-triad-expansion",
+   "game": "Extreme Rise of the Triad",
+   "release": "Expansion",
+   "family": "Rise of the Triad",
+   "ports": [
+    "Taradino",
+    "rottexpr"
+   ],
+   "source": "Debian game-data-packager/rott",
+   "files": [
+    {
+     "name": "EXTREME.RTL",
+     "size": 282646,
+     "md5": "576acd279638958127caaa4c677007b6",
+     "sha1": "098885bbd9a649d47f0792f563b6ef217e099951"
     }
    ]
   }

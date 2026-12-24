@@ -73,8 +73,10 @@ Besides ROMs, StoreExtract finds the original game files that source ports need 
 | Redneck Rampage | 2 | 2 | Raze, Rednukem |
 | NAM / WWII GI | 4 | 4 | Raze, EDuke32, Rednukem |
 | Powerslave / Exhumed | 2 | 2 | Raze, PCExhumed |
+| Descent | 2 | 6 | DXX-Rebirth (D1X), DXX-Rebirth (D2X) |
+| Rise of the Triad | 2 | 3 | Taradino, rottexpr |
 
-Hashes come from the [libretro database](https://github.com/libretro/libretro-database) DATs and [Raze's `grpinfo.txt`](https://github.com/ZDoom/Raze); `python3 tools/make_ports.py` rebuilds the table. Demos, betas, alphas, console ports and fan games are left out. A Doom IWAD the table doesn't know (a newer re-release, say) is kept under `_Unverified`.
+Hashes come from the [libretro database](https://github.com/libretro/libretro-database) DATs, [Raze's `grpinfo.txt`](https://github.com/ZDoom/Raze) and Debian's [game-data-packager](https://salsa.debian.org/games-team/game-data-packager) (Descent, Descent II and Rise of the Triad); `python3 tools/make_ports.py` rebuilds the table. Demos, betas, alphas, console ports and fan games are left out. An IWAD, GRP or HOG the table doesn't know (a newer re-release, say) is kept under `_Unverified`.
 
 ## Generic
 

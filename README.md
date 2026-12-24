@@ -1,7 +1,7 @@
 <h1 align="center"><img src="docs/logo.svg" width="96" alt=""><br>StoreExtract</h1>
 
 > [!WARNING]
-> **StoreExtract is in alpha (0.0.4).** It only reads your files and writes to the output folder you choose, but expect rough edges. Most collection modules are still untested against real installs.
+> **StoreExtract is in alpha (0.0.5).** It only reads your files and writes to the output folder you choose, but expect rough edges. Most collection modules are still untested against real installs.
 
 Find the games you've installed from **Steam, Epic Games and GOG** and extract the original retro ROMs that compilations ship inside them, such as Castlevania Anniversary Collection, TMNT: The Cowabunga Collection, SNK 40th Anniversary Collection and Mega Man Legacy Collection. Each ROM is confirmed by hash against No-Intro and Redump.
 
@@ -37,7 +37,7 @@ python3 -m storeextract ports list --paths
 python3 -m storeextract ports extract -o ~/Games/PortData
 ```
 
-The window has the same thing as a **Source port game data** card. Each file is matched by size and hash against a table of official releases (so the 1993 DOS build, the Unity re-release and the KEX re-release are told apart), and copied to `Source Port Data/<family>/<game>/`. Covered: Doom, Doom II, Final Doom, Master Levels, SIGIL, Heretic, Hexen, Strife, Doom 64, Quake (and the missions packs), Quake II, Quake III Arena, Wolfenstein 3D and Spear of Destiny, Duke Nukem 3D and its expansions, Blood, Shadow Warrior, Redneck Rampage, NAM, WWII GI and Powerslave/Exhumed. See [docs/coverage.md](docs/coverage.md). An IWAD that isn't in the table is saved under `_Unverified`. Nothing is changed in the install folder.
+The window has the same thing as a **Source port game data** card. Each file is matched by size and hash against a table of official releases (so the 1993 DOS build, the Unity re-release and the KEX re-release are told apart), and copied to `Source Port Data/<family>/<game>/`. Covered: Doom, Doom II, Final Doom, Master Levels, SIGIL, Heretic, Hexen, Strife, Doom 64, Quake (and the missions packs), Quake II, Quake III Arena, Wolfenstein 3D and Spear of Destiny, Duke Nukem 3D and its expansions, Blood, Shadow Warrior, Redneck Rampage, NAM, WWII GI, Powerslave/Exhumed, Descent, Descent II (with Vertigo, extra missions and movies) and Rise of the Triad: Dark War (with Extreme ROTT). See [docs/coverage.md](docs/coverage.md). An IWAD, GRP or HOG that isn't in the table is saved under `_Unverified`. Nothing is changed in the install folder.
 
 ## Command line
 

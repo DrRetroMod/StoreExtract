@@ -5,6 +5,8 @@
 Hashes come from two public databases, nothing is invented here:
   * libretro-database DATs (DOOM, Quake, Quake II, Quake III, Wolfenstein 3D):
     size, CRC32, MD5 and SHA-1 per file.
+  * Debian's game-data-packager (Descent, Descent II, Rise of the Triad): size,
+    MD5 and SHA-1 of the files in the GOG and Steam releases.
   * Raze's grpinfo.txt (Duke Nukem 3D, Blood, Shadow Warrior, Redneck Rampage,
     NAM/WWII GI, Powerslave...): size and CRC32 of the main file, and its
     companion files.
@@ -24,6 +26,7 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "storeextract", "data", "ports.json")
 LIBRETRO = "https://raw.githubusercontent.com/libretro/libretro-database/master/dat/%s.dat"
 RAZE = "https://raw.githubusercontent.com/ZDoom/Raze/master/wadsrc/static/engine/grpinfo.txt"
+GDP = "https://salsa.debian.org/games-team/game-data-packager/-/raw/master/data/%s.yaml"
 
 DOOM_PORTS = ["GZDoom", "UZDoom", "DSDA-Doom", "Woof!", "Crispy Doom", "Chocolate Doom", "Nugget Doom", "Eternity Engine"]
 BUILD_PORTS = ["EDuke32", "Raze"]
@@ -35,6 +38,8 @@ FAMILY = {
     "quake2": ("Quake II", ["Yamagi Quake II", "Q2PRO", "Q2REPRO"]),
     "quake3": ("Quake III Arena", ["ioquake3"]),
     "wolf": ("Wolfenstein 3D / Spear of Destiny", ["ECWolf", "Wolf4SDL"]),
+    "descent": ("Descent", ["DXX-Rebirth (D1X)"]), "descent2": ("Descent", ["DXX-Rebirth (D2X)"]),
+    "rott": ("Rise of the Triad", ["Taradino", "rottexpr"]),
     "duke": ("Duke Nukem 3D", BUILD_PORTS), "blood": ("Blood", ["NBlood", "Raze", "EDuke32"]),
     "sw": ("Shadow Warrior", ["Raze", "VoidSW (EDuke32)"]), "rr": ("Redneck Rampage", ["Raze", "Rednukem"]),
     "nam": ("NAM / WWII GI", ["Raze", "EDuke32", "Rednukem"]), "exhumed": ("Powerslave / Exhumed", ["Raze", "PCExhumed"]),
@@ -171,9 +176,66 @@ def from_raze():
     return out
 
 
+# (yaml, family, game, release, [(file, optional)], match)
+GDP_RELEASES = [
+    ("descent1", "descent", "Descent", "v1.5 (GOG)", [("descent.hog", 0), ("descent.pig", 0)], "all"),
+    ("descent1", "descent", "Descent", "Chaos mission", [("chaos.hog", 0), ("chaos.msn", 0)], "all"),
+    ("descent2", "descent2", "Descent II", "v1.2 (GOG)",
+     [(n, 0) for n in ("descent2.hog", "descent2.ham", "groupa.pig", "alien1.pig", "alien2.pig", "fire.pig",
+                       "ice.pig", "water.pig")] + [("descent2.s11", 1), ("descent2.s22", 1)], "all"),
+    ("descent2", "descent2", "Descent II", "Vertigo Series",
+     [("d2x.hog", 0), ("d2x.mn2", 0), ("hoard.ham", 0), ("missions/panic.hog", 0), ("missions/panic.mn2", 0),
+      ("d2x-h.mvl", 1), ("d2x-l.mvl", 1)], "all"),
+    ("descent2", "descent2", "Descent II", "Extra missions",
+     [("d2-2plyr.hog", 0), ("d2-2plyr.mn2", 0), ("d2chaos.hog", 0), ("d2chaos.mn2", 0)], "all"),
+    ("descent2", "descent2", "Descent II", "Movies",
+     [("intro-h.mvl", 0), ("other-h.mvl", 0), ("robots-h.mvl", 0), ("robots-l.mvl", 1)], "all"),
+    ("rott", "rott", "Rise of the Triad: Dark War", "GOG",
+     [("DARKWAR.WAD", 0), ("DARKWAR.RTL", 0), ("REMOTE1.RTS", 1)], "all"),
+    ("rott", "rott", "Rise of the Triad: Dark War", "Battle levels",
+     [("DARKWAR.RTC", 0), ("ROTTCD.RTC", 0), ("ROTTSITE.RTC", 0)], "any"),
+    ("rott", "rott", "Extreme Rise of the Triad", "Expansion", [("EXTREME.RTL", 0)], "all"),
+]
+
+
+def parse_gdp(text):
+    """name -> {size, md5, sha1} for the plain (no '?variant') files of a game-data-packager YAML."""
+    info = {}
+    for m in re.finditer(r"^\s+(\d+)\s+([0-9a-f]{32})\s+(\S+)\s*$", text, re.M):
+        info.setdefault(m.group(3), {"size": int(m.group(1)), "md5": m.group(2)})
+    sec = re.search(r"^sha1sums: \|\n(.*?)(?=^\S)", text, re.M | re.S)
+    for m in re.finditer(r"^\s+([0-9a-f]{40})\s+(\S+)\s*$", sec.group(1) if sec else "", re.M):
+        if m.group(2) in info:
+            info[m.group(2)]["sha1"] = m.group(1)
+    return info
+
+
+def from_gdp():
+    out, cache = [], {}
+    for yaml_name, fam, game, release, files, match in GDP_RELEASES:
+        info = cache.setdefault(yaml_name, parse_gdp(get(GDP % yaml_name)))
+        fl = []
+        for name, optional in files:
+            i = info.get(name)
+            if not i:
+                raise SystemExit("game-data-packager has no hash for %s/%s" % (yaml_name, name))
+            f = {"name": os.path.basename(name), "size": i["size"], "md5": i["md5"]}
+            if i.get("sha1"):
+                f["sha1"] = i["sha1"]
+            if optional:
+                f["optional"] = True
+            fl.append(f)
+        e = {"id": slug(game + " " + release), "game": game, "release": release, "family": FAMILY[fam][0],
+             "ports": FAMILY[fam][1], "source": "Debian game-data-packager/" + yaml_name, "files": fl}
+        if match == "any":
+            e["match"] = "any"
+        out.append(e)
+    return out
+
+
 def main():
     games, by = [], {}
-    for g in from_dats() + from_raze():
+    for g in from_dats() + from_raze() + from_gdp():
         k = (g["game"], g["release"])
         if k in by and by[k]["source"] == g["source"] and len(by[k]["files"]) == 1 == len(g["files"]):
             by[k]["files"] += g["files"]          # two known builds of one release
@@ -195,6 +257,7 @@ def main():
             g["id"] += "-%d" % (n + 1)
     data = {"generated": datetime.date.today().isoformat(),
             "sources": ["libretro-database (DOOM, Quake, Quake II, Quake III, Wolfenstein 3D)",
+                        "Debian game-data-packager (Descent, Descent II, Rise of the Triad)",
                         "ZDoom/Raze grpinfo.txt"],
             "games": games}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

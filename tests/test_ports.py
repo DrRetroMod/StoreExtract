@@ -86,13 +86,39 @@ class Ports(unittest.TestCase):
         rep = ports.extract(found, out, log=lambda m: None)
         self.assertEqual(sorted(f["state"] for f in rep["files"]), ["linked", "saved"])
 
+    def test_md5_only_entries_and_optional_files(self):
+        a, b = os.urandom(5000), os.urandom(6000)
+        ea = {"name": "main.hog", "size": len(a), "md5": hashlib.md5(a).hexdigest()}
+        eb = {"name": "extra.mvl", "size": len(b), "md5": hashlib.md5(b).hexdigest(), "optional": True}
+        r = Release("d", "D", "GOG", "Descent", [], [ea, eb])
+        self.write("g/main.hog", a)
+        f = ports.scan([self.root], [r])[0]
+        self.assertTrue(f.complete)
+        self.assertEqual(f.count, "1/1")
+        self.write("g/extra.mvl", b)
+        f = ports.scan([self.root], [r])[0]
+        self.assertEqual((f.complete, f.count), (True, "1/1+1"))
+        # a wrong main file is not a match even if the optional one is
+        os.remove(os.path.join(self.root, "g", "main.hog"))
+        self.write("g/main.hog", os.urandom(len(a)))
+        self.assertTrue(not ports.scan([self.root], [r]) or not ports.scan([self.root], [r])[0].complete)
+
+    def test_unknown_grp_and_hog_kept(self):
+        self.write("x/mystery.grp", b"KenSilverman" + os.urandom(200_000))
+        self.write("x/descent3.hog", b"DHF" + os.urandom(200_000))
+        self.write("x/other.grp", b"NOPE" + os.urandom(200_000))
+        names = sorted(f.unverified_name for f in ports.scan([self.root], self.table))
+        self.assertEqual(names, ["descent3.hog", "mystery.grp"])
+
     def test_table_is_well_formed(self):
         table = ports.load_table()
         self.assertGreater(len(table), 80)
         self.assertEqual(len({r.id for r in table}), len(table))
         for r in table:
             for f in r.files:
-                self.assertRegex(f["crc"], r"^[0-9a-f]{8}$")
+                self.assertTrue(f.get("crc") or f.get("sha1") or f.get("md5"), r.id)
+                if f.get("crc"):
+                    self.assertRegex(f["crc"], r"^[0-9a-f]{8}$")
                 self.assertTrue(f.get("size") or f.get("name"), r.id)
         ids = {r.id for r in table}
         self.assertTrue({"doom-v1-9", "doom-ii-hell-on-earth-v1-9"} <= ids)
