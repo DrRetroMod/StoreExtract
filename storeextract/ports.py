@@ -44,8 +44,19 @@ def _base(p: str) -> str:
     return os.path.basename(p.split(SEP)[-1].replace("\\", "/"))
 
 
+# A Mac app starts with a bare PATH, without Homebrew's folders.
+TOOL_DIRS = ("/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin", os.path.expanduser("~/.local/bin"))
+
+
 def inno_tool() -> Optional[str]:
-    return shutil.which("innoextract")
+    found = shutil.which("innoextract")
+    if found:
+        return found
+    for d in TOOL_DIRS:
+        p = os.path.join(d, "innoextract")
+        if os.path.isfile(p) and os.access(p, os.X_OK):
+            return p
+    return None
 
 
 def looks_like_inno(path: str, name: str, size: int) -> bool:
@@ -233,6 +244,7 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
     hits: Dict[str, List[Hit]] = {}          # release id -> hits
     verified_paths = set()
     iwads = []
+    missing_tool: List[str] = []
     count = 0
     for path, name in _walk(folders):
         if stop is not None and stop.is_set():
@@ -257,7 +269,9 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
                     verified_paths.add(path)
         elif size > 100_000 and name.lower().endswith(tuple(MAGIC)) and _magic_ok(path, name):
             iwads.append((path, size))
-        elif inno_tool() and looks_like_inno(path, name, size):
+        elif looks_like_inno(path, name, size) and not inno_tool():
+            missing_tool.append(name)
+        elif looks_like_inno(path, name, size):
             log("Looking inside installer %s" % name)
             for ent in inno_list(path):
                 for r, i in by_hash.get((ent["hashkey"], ent["hash"]), ()):
@@ -265,6 +279,9 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
                     hits.setdefault(r.id, []).append(Hit(path + SEP + inner, i))
                     verified_paths.add(path + SEP + inner)
     log("Looked at %d files" % count)
+    if missing_tool:
+        log("%d installer(s) were not searched because innoextract isn't installed (brew install innoextract): %s%s"
+            % (len(missing_tool), ", ".join(missing_tool[:3]), "..." if len(missing_tool) > 3 else ""))
     out: List[Found] = []
     for r in table:
         hs = hits.get(r.id)

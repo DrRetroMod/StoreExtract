@@ -157,3 +157,12 @@ class Ports(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ToolPath(unittest.TestCase):
+    def test_innoextract_found_outside_a_bare_path(self):
+        from unittest import mock
+        with mock.patch.object(ports.shutil, "which", return_value=None), \
+                mock.patch.object(ports.os.path, "isfile", side_effect=lambda p: p == "/opt/homebrew/bin/innoextract"), \
+                mock.patch.object(ports.os, "access", return_value=True):
+            self.assertEqual(ports.inno_tool(), "/opt/homebrew/bin/innoextract")

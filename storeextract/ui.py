@@ -42,15 +42,15 @@ PORTS_CARD = r"""
 PORTS_SCRIPT = r"""
 let PORTS=[],PORTS_OUT="";
 async function portsFind(){
-  $("ports-list").innerHTML='<li class="empty">Searching your installed games…</li>';$("ports-find").disabled=true;$("ports-sum").textContent="";
-  try{PORTS=(await api("/api/ports")).found||[];}catch(e){PORTS=[];}
+  $("ports-list").innerHTML='<li class="empty">Searching your installed games and the folders you added…</li>';$("ports-find").disabled=true;$("ports-sum").textContent="";
+  try{const j=await api("/api/ports");PORTS=j.found||[];window.PORTS_NOTE=(j.notes||[]).join(" ");}catch(e){PORTS=[];window.PORTS_NOTE="";}
   $("ports-find").disabled=false;renderPorts();
 }
 function renderPorts(){
   const ul=$("ports-list");
   ul.innerHTML=PORTS.length?PORTS.map(g=>`<li><div style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(g.files.join("\n"))}"><b>${esc(g.title)}</b> <i style="font-style:normal;color:var(--muted)">· ${esc(g.family)}${g.ports.length?" · for "+esc(g.ports.slice(0,3).join(", ")):""}</i></div><i style="font-style:normal;color:var(--muted)">${g.id=="unverified"?"unverified":esc(g.found)+" verified"}</i></li>`).join(""):`<li class="empty">No source port game data found in your installed games.</li>`;
   $("ports-copy").disabled=!PORTS.length;
-  $("ports-sum").textContent=PORTS.length?`${PORTS.length} release${PORTS.length==1?"":"s"} found.`:"";
+  $("ports-sum").textContent=PORTS.length?`${PORTS.length} release${PORTS.length==1?"":"s"} found. ${window.PORTS_NOTE||""}`:(window.PORTS_NOTE||"");
 }
 async function portsCopy(){
   $("ports-copy").disabled=true;$("ports-sum").textContent="Copying…";
@@ -122,8 +122,9 @@ def ports_scan() -> dict:
     # games the user added by hand on the Extract page count too
     from romextractor import app
     folders += [p for p in app.load_settings().get("inputs", []) if os.path.isdir(p)]
-    PORTS_STATE["found"] = ports.scan(list(dict.fromkeys(folders)))
-    return {"found": [f.to_dict() for f in sorted(
+    notes = []
+    PORTS_STATE["found"] = ports.scan(list(dict.fromkeys(folders)), log=notes.append)
+    return {"notes": [n for n in notes if "innoextract" in n], "found": [f.to_dict() for f in sorted(
         PORTS_STATE["found"], key=lambda f: (f.release.family if f.release else "~", f.release.title if f.release else f.unverified_name))]}
 
 
