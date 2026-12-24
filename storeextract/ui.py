@@ -25,6 +25,44 @@ CARD = r"""
 </div>
 """
 
+PORTS_CARD = r"""
+<div class="card" id="ports-card" style="margin-bottom:14px">
+  <h2>Source port game data</h2>
+  <p class="hint" style="margin-top:-4px">Finds the original game files that source ports need (Doom's IWADs, Duke Nukem 3D's GRP, Quake's PAKs, Wolfenstein 3D's data...) in your installed games, checks each against a table of official releases, and copies them into <code>Source Port Data</code> in your output folder. Nothing in the install is changed.</p>
+  <ul class="paths" id="ports-list"><li class="empty">Not searched yet</li></ul>
+  <div class="row">
+    <button class="btn" id="ports-find" onclick="portsFind()">Find game data</button>
+    <button class="btn" id="ports-copy" onclick="portsCopy()" disabled>Copy to output folder</button>
+    <button class="btn" id="ports-show" onclick="reveal(PORTS_OUT)" style="display:none">Show in Finder</button>
+  </div>
+  <p class="hint" id="ports-sum" style="margin-top:8px"></p>
+</div>
+"""
+
+PORTS_SCRIPT = r"""
+let PORTS=[],PORTS_OUT="";
+async function portsFind(){
+  $("ports-list").innerHTML='<li class="empty">Searching your installed games…</li>';$("ports-find").disabled=true;$("ports-sum").textContent="";
+  try{PORTS=(await api("/api/ports")).found||[];}catch(e){PORTS=[];}
+  $("ports-find").disabled=false;renderPorts();
+}
+function renderPorts(){
+  const ul=$("ports-list");
+  ul.innerHTML=PORTS.length?PORTS.map(g=>`<li><div style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(g.files.join("\n"))}"><b>${esc(g.title)}</b> <i style="font-style:normal;color:var(--muted)">· ${esc(g.family)}${g.ports.length?" · for "+esc(g.ports.slice(0,3).join(", ")):""}</i></div><i style="font-style:normal;color:var(--muted)">${g.id=="unverified"?"unverified":esc(g.found)+" verified"}</i></li>`).join(""):`<li class="empty">No source port game data found in your installed games.</li>`;
+  $("ports-copy").disabled=!PORTS.length;
+  $("ports-sum").textContent=PORTS.length?`${PORTS.length} release${PORTS.length==1?"":"s"} found.`:"";
+}
+async function portsCopy(){
+  $("ports-copy").disabled=true;$("ports-sum").textContent="Copying…";
+  const r=await api("/api/ports/extract",{});
+  $("ports-copy").disabled=false;
+  if(r.error){$("ports-sum").textContent=r.error;return;}
+  const n=(r.files||[]).filter(f=>f.state=="saved"||f.state=="linked").length,same=(r.files||[]).filter(f=>f.state=="already there").length,bad=(r.files||[]).filter(f=>f.state.startsWith("failed")).length;
+  PORTS_OUT=r.output;$("ports-show").style.display="";
+  $("ports-sum").textContent=`${n} file${n==1?"":"s"} copied${same?`, ${same} already there`:""}${bad?`, ${bad} failed`:""} → ${r.output}`;
+}
+"""
+
 SCRIPT = r"""
 <script>
 let STORE=[];
@@ -58,8 +96,8 @@ ACCENT = "#3B82F6"
 
 def page(html: bytes) -> bytes:
     t = html.decode("utf-8")
-    t = t.replace('<section id="v-extract">\n', '<section id="v-extract">\n' + CARD, 1)
-    t = t.replace("</body>", SCRIPT + "</body>", 1)
+    t = t.replace('<section id="v-extract">\n', '<section id="v-extract">\n' + CARD + PORTS_CARD, 1)
+    t = t.replace("</body>", SCRIPT.replace("</script>", PORTS_SCRIPT + "</script>", 1) + "</body>", 1)
     t = t.replace("No-Intro and Redump", "Steam · Epic · GOG")
     t = t.replace("RomExtract", "StoreExtract").replace("StoreExtract __VERSION__", "StoreExtract __VERSION__")
     t = t.replace("#FF8A1F", ACCENT)
@@ -73,6 +111,32 @@ def store_state() -> dict:
         by.setdefault(m.game.path, []).append({"title": m.collection.title, "id": m.collection.id,
                                                "status": m.collection.status, "extractable": m.extractable})
     return {"games": [dict(g.to_dict(), matches=by.get(g.path, [])) for g in games]}
+
+
+PORTS_STATE = {"found": []}
+
+
+def ports_scan() -> dict:
+    from . import ports
+    folders = [g.path for g in installed_games(STORES[:3])]
+    # games the user added by hand on the Extract page count too
+    from romextractor import app
+    folders += [p for p in app.load_settings().get("inputs", []) if os.path.isdir(p)]
+    PORTS_STATE["found"] = ports.scan(list(dict.fromkeys(folders)))
+    return {"found": [f.to_dict() for f in sorted(
+        PORTS_STATE["found"], key=lambda f: (f.release.family if f.release else "~", f.release.title if f.release else f.unverified_name))]}
+
+
+def ports_extract() -> dict:
+    from romextractor import app
+    from . import ports
+    if not PORTS_STATE["found"]:
+        return {"error": "Find game data first."}
+    out = os.path.abspath(os.path.expanduser(app.load_settings()["output"]))
+    try:
+        return ports.extract(PORTS_STATE["found"], out, log=lambda m: None)
+    except OSError as e:
+        return {"error": "Can't save to %s: %s" % (out, e.strerror or e)}
 
 
 def serve(port=0, open_browser=True):
@@ -90,11 +154,21 @@ def serve(port=0, open_browser=True):
             super()._send(code, body, ctype)
 
         def do_GET(self):
-            if self.path.split("?")[0] == "/api/stores":
+            path = self.path.split("?")[0]
+            if path in ("/api/stores", "/api/ports"):
                 if not self._authed():
                     return self._send(403, {"error": "forbidden"})
-                return self._send(200, store_state())
+                return self._send(200, store_state() if path == "/api/stores" else ports_scan())
             return super().do_GET()
+
+        def do_POST(self):
+            if self.path.split("?")[0] == "/api/ports/extract":
+                if not self._authed():
+                    return self._send(403, {"error": "forbidden"})
+                n = int(self.headers.get("Content-Length", 0) or 0)
+                self.rfile.read(n)
+                return self._send(200, ports_extract())
+            return super().do_POST()
 
     server.Handler = Handler
     server.__dict__["VERSION_LABEL"] = VERSION_LABEL

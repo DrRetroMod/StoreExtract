@@ -1,7 +1,7 @@
 <h1 align="center"><img src="docs/logo.svg" width="96" alt=""><br>StoreExtract</h1>
 
 > [!WARNING]
-> **StoreExtract is in alpha (0.0.3).** It only reads your files and writes to the output folder you choose, but expect rough edges. Most collection modules are still untested against real installs.
+> **StoreExtract is in alpha (0.0.4).** It only reads your files and writes to the output folder you choose, but expect rough edges. Most collection modules are still untested against real installs.
 
 Find the games you've installed from **Steam, Epic Games and GOG** and extract the original retro ROMs that compilations ship inside them, such as Castlevania Anniversary Collection, TMNT: The Cowabunga Collection, SNK 40th Anniversary Collection and Mega Man Legacy Collection. Each ROM is confirmed by hash against No-Intro and Redump.
 
@@ -28,6 +28,17 @@ Switch and Wii images also need `cryptography` (`/usr/bin/python3 -m pip install
 
 In the window, open **Extract**: your installed games that hold ROMs are listed first. Click **Add** (or **Add all games with ROMs**), then **Extract**. Everything else (the collection checklists, Results, Make it match, Settings) is RomExtract's.
 
+## Source port game data
+
+Doom, Duke Nukem 3D, Quake and other classics now have source ports (GZDoom, Woof!, EDuke32, Raze, QuakeSpasm, ECWolf...) that need the original game's data files. StoreExtract finds them in your Steam, Epic and GOG installs and copies them out:
+
+```bash
+python3 -m storeextract ports list --paths
+python3 -m storeextract ports extract -o ~/Games/PortData
+```
+
+The window has the same thing as a **Source port game data** card. Each file is matched by size and hash against a table of official releases (so the 1993 DOS build, the Unity re-release and the KEX re-release are told apart), and copied to `Source Port Data/<family>/<game>/`. Covered: Doom, Doom II, Final Doom, Master Levels, SIGIL, Heretic, Hexen, Strife, Doom 64, Quake (and the missions packs), Quake II, Quake III Arena, Wolfenstein 3D and Spear of Destiny, Duke Nukem 3D and its expansions, Blood, Shadow Warrior, Redneck Rampage, NAM, WWII GI and Powerslave/Exhumed. See [docs/coverage.md](docs/coverage.md). An IWAD that isn't in the table is saved under `_Unverified`. Nothing is changed in the install folder.
+
 ## Command line
 
 ```bash
@@ -53,7 +64,7 @@ python3 -m storeextract extract --library /Volumes/Games/GOG --store steam
 
 **Build the Mac app** (needs Xcode's Command Line Tools): `macos/build.sh` makes `dist/StoreExtract.app` and the release zip.
 
-Per-game status and notes are in [docs/coverage.md](docs/coverage.md), and `python3 -m romextractor collections` lists every module.
+Per-game results, release by release, are in the **[StoreExtract Compatibility Tracker](https://github.com/DrRetroMod/StoreExtract-Compatibility)**, which updates itself from this repository's releases; you can [send a test report](https://github.com/DrRetroMod/StoreExtract-Compatibility/issues/new?template=test-report.yml) or [ask for a game](https://github.com/DrRetroMod/StoreExtract-Compatibility/issues/new?template=game-request.yml). Notes are in [docs/coverage.md](docs/coverage.md), and `python3 -m romextractor collections` lists every module.
 
 ## Tests
 

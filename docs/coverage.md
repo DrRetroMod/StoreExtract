@@ -53,6 +53,29 @@ Anything found but not verifiable is kept in `_Unverified/`, since it may be a v
 | Wonder Boy: The Dragon's Trap | Epic Games / Steam | Module |  |
 | Zombies Ate My Neighbors and Ghoul Patrol | Steam / GOG | Module |  |
 
+## Source port game data
+
+Besides ROMs, StoreExtract finds the original game files that source ports need and copies them out (`python3 -m storeextract ports extract`, or the **Source port game data** card). Files are matched by size and hash against official releases, so the Steam, GOG, Unity and KEX re-release builds are told apart. Per-release status is in the [compatibility tracker](https://github.com/DrRetroMod/StoreExtract-Compatibility).
+
+| Family | Titles | Known releases | Ports that use them |
+|---|---:|---:|---|
+| Doom | 9 | 35 | GZDoom, UZDoom, DSDA-Doom, Woof!, Crispy Doom, Chocolate Doom, Nugget Doom, Eternity Engine |
+| Doom 64 | 1 | 1 | Doom64EX+, GZDoom |
+| Heretic / Hexen | 6 | 12 | GZDoom, UZDoom, DSDA-Doom, Woof!, Crispy Doom, Chocolate Doom, Nugget Doom, Eternity Engine |
+| Strife | 2 | 5 | GZDoom, UZDoom, Chocolate Strife, Rogue Engine |
+| Quake | 5 | 10 | QuakeSpasm, vkQuake, Ironwail, QuakeSpasm-Spiked |
+| Quake II | 1 | 1 | Yamagi Quake II, Q2PRO, Q2REPRO |
+| Quake III Arena | 1 | 1 | ioquake3 |
+| Wolfenstein 3D / Spear of Destiny | 4 | 5 | ECWolf, Wolf4SDL |
+| Duke Nukem 3D | 7 | 11 | EDuke32, Raze |
+| Blood | 4 | 4 | NBlood, Raze, EDuke32 |
+| Shadow Warrior | 3 | 6 | Raze, VoidSW (EDuke32) |
+| Redneck Rampage | 2 | 2 | Raze, Rednukem |
+| NAM / WWII GI | 4 | 4 | Raze, EDuke32, Rednukem |
+| Powerslave / Exhumed | 2 | 2 | Raze, PCExhumed |
+
+Hashes come from the [libretro database](https://github.com/libretro/libretro-database) DATs and [Raze's `grpinfo.txt`](https://github.com/ZDoom/Raze); `python3 tools/make_ports.py` rebuilds the table. Demos, betas, alphas, console ports and fan games are left out. A Doom IWAD the table doesn't know (a newer re-release, say) is kept under `_Unverified`.
+
 ## Generic
 
 Most of these ship the ROM as a plain file, so the scanner should find them with no module (untried): Super 3D Noah's Ark, Jim Power, Legend, Iron Commando, Dorke and Ymp, River City Girls Zero, Demons of Asteborg, Astebros, Snow Bros, Earnest Evans, Clock Tower Rewind, Rendering Ranger R2, Return of Double Dragon, Double Dragon Advance, Glover, Justice Ninja Casey, Feudal Bros, Psycho Dream, Griffin, Scurge: Hive, Dino Land, Final Zone, Traysia, Marron's Day, Sunsoft Is Back!, Route-16 Turbo, Abarenbou Tengu & Zombie Nation, Gargoyles Remastered, Top Racer.

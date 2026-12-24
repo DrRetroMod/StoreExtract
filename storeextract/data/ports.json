@@ -1,0 +1,2663 @@
+{
+ "generated": "2026-12-24",
+ "sources": [
+  "libretro-database (DOOM, Quake, Quake II, Quake III, Wolfenstein 3D)",
+  "ZDoom/Raze grpinfo.txt"
+ ],
+ "games": [
+  {
+   "id": "doom-v1-1",
+   "game": "Doom",
+   "release": "v1.1",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM.WAD",
+     "size": 10396254,
+     "crc": "66457ab9",
+     "md5": "981b03e6d1dc033301aa3095acc437ce",
+     "sha1": "df0040ccb29cc1622e74ceb3b7793a2304cca2c8"
+    }
+   ]
+  },
+  {
+   "id": "doom-v1-2",
+   "game": "Doom",
+   "release": "v1.2",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM.WAD",
+     "size": 10399316,
+     "crc": "a5da8930",
+     "md5": "792fd1fea023d61210857089a7c1e351",
+     "sha1": "b5f86a559642a2b3bdfb8a75e91c8da97f057fe6"
+    }
+   ]
+  },
+  {
+   "id": "doom-v1-666",
+   "game": "Doom",
+   "release": "v1.666",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM.WAD",
+     "size": 11159840,
+     "crc": "f756aab5",
+     "md5": "54978d12de87f162b9bcc011676cb3c0",
+     "sha1": "2e89b86859acd9fc1e552f587b710751efcffa8e"
+    }
+   ]
+  },
+  {
+   "id": "doom-v1-8",
+   "game": "Doom",
+   "release": "v1.8",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM.WAD",
+     "size": 11159840,
+     "crc": "8d242df9",
+     "md5": "11e1cd216801ea2657723abc86ecb01f",
+     "sha1": "2c8212631b37f21ad06d18b5638c733a75e179ff"
+    }
+   ]
+  },
+  {
+   "id": "doom-v1-9",
+   "game": "Doom",
+   "release": "v1.9",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM.WAD",
+     "size": 11159840,
+     "crc": "723e60f9",
+     "md5": "1cd63c5ddff1bf8ce844237f580e9cf3",
+     "sha1": "7742089b4468a736cadb659a7deca3320fe6dcbd"
+    }
+   ]
+  },
+  {
+   "id": "doom-kex",
+   "game": "Doom",
+   "release": "KEX",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "doom.wad",
+     "size": 12996515,
+     "crc": "d5f8c089",
+     "md5": "3b37188f6337f15718b617c16e6e7a9c",
+     "sha1": "87651324502044f9a6eed403e48853aa16c93e49"
+    }
+   ]
+  },
+  {
+   "id": "doom-legacy-of-rust-original",
+   "game": "Doom - Legacy of Rust",
+   "release": "Original",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "id1.wad",
+     "size": 34816890,
+     "crc": "666cb0e0",
+     "md5": "713c5a3c1734b1d55b2813a3dd0136d9",
+     "sha1": "ae0ad951f475e6b10dd258a8d3eb7f1ee57b1bb9"
+    },
+    {
+     "name": "id1-mus.wad",
+     "size": 784105,
+     "crc": "815c9ca8",
+     "md5": "436c83dd83a47f8dd251ba15108e9459",
+     "sha1": "ac55140ae9b89ca1dc08970505acb43b72f4bdeb"
+    },
+    {
+     "name": "id1-res.wad",
+     "size": 18266239,
+     "crc": "5b7dea04",
+     "md5": "f8fbab472230bfa090d6a9234d65fae6",
+     "sha1": "50bd7932c28c0d936de40529c2f13ca847855420"
+    },
+    {
+     "name": "id1-tex.wad",
+     "size": 16160047,
+     "crc": "128930f7",
+     "md5": "187bfe543f8328b379e46957976e800d",
+     "sha1": "92d30d29687eb17d0a7bebf64899e52332881aa4"
+    },
+    {
+     "name": "id1-weap.wad",
+     "size": 133656,
+     "crc": "ec52fdb9",
+     "md5": "85d25c8c3d06a05a1283ae4afe749c9f",
+     "sha1": "2e4e975208a95202aef3000d44795315197747eb"
+    },
+    {
+     "name": "id24res.wad",
+     "size": 2108038,
+     "crc": "6875903f",
+     "md5": "4f0651accebc007b853943ac12aa95b8",
+     "sha1": "ff85c552e2335f81811f11141f80a4c7c904cea1"
+    }
+   ]
+  },
+  {
+   "id": "doom-64-2020",
+   "game": "Doom 64",
+   "release": "2020",
+   "family": "Doom 64",
+   "ports": [
+    "Doom64EX+",
+    "GZDoom"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM64.WAD",
+     "size": 15103284,
+     "crc": "cb10a53d",
+     "md5": "e16e17f59afe7b3297f53ebe7e9de815",
+     "sha1": "ae363db8cd5645e1753d9bacc82cc0724e8e7f21"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-bethesda-net",
+   "game": "Doom II - Hell on Earth",
+   "release": "Bethesda.net",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM2.WAD",
+     "size": 14603212,
+     "crc": "62fd057f",
+     "md5": "97573aaf26957099ed45e61d81a0a1a3",
+     "sha1": "f1b6ba94352d53f646b67c01d2da88c5c40e3179"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-bfg-edition",
+   "game": "Doom II - Hell on Earth",
+   "release": "BFG Edition",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM2.WAD",
+     "size": 14691821,
+     "crc": "927a778a",
+     "md5": "c3bea40570c23e511a7ed3ebcd9865f7",
+     "sha1": "a59548125f59f6aa1a41c22f615557d3dd2e85a9"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-kex",
+   "game": "Doom II - Hell on Earth",
+   "release": "KEX",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "extras.wad",
+     "size": 625140164,
+     "crc": "0fa8a647",
+     "md5": "2e76d93d52ef64fb9db3cee2437c686b",
+     "sha1": "9c4fe2ae23b4c94c30cfb74f619ed1011fb8cda1"
+    },
+    {
+     "name": "doom2.wad",
+     "size": 14951361,
+     "crc": "151b8a96",
+     "md5": "64a4c88a871da67492aaa2020a068cd8",
+     "sha1": "2921cf667359fd3a80aba3c0cf62ab39297e7e9e"
+    },
+    {
+     "name": "id24res.wad",
+     "size": 2108038,
+     "crc": "6875903f",
+     "md5": "4f0651accebc007b853943ac12aa95b8",
+     "sha1": "ff85c552e2335f81811f11141f80a4c7c904cea1"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-unity",
+   "game": "Doom II - Hell on Earth",
+   "release": "Unity",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "EXTRAS.WAD",
+     "size": 64779,
+     "crc": "8068229f",
+     "md5": "0c7caf25ad1584721ff5ecc38dec97a0",
+     "sha1": "55a6a95c99d7fe7b9501d34b0afecd3252a629e1"
+    },
+    {
+     "name": "DOOM2.WAD",
+     "size": 14685607,
+     "crc": "22c291c8",
+     "md5": "7895d10c281305c45a7e5f01b3f7b1d8",
+     "sha1": "b723882122e90b61a1d92a11dcfcf9cbf95a407e"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-unity-update-september-3",
+   "game": "Doom II - Hell on Earth",
+   "release": "Unity (Update - September 3)",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "EXTRAS.WAD",
+     "size": 64587,
+     "crc": "82bccddc",
+     "md5": "38e1bb6cdd1e4227eef13d22f6e35209",
+     "sha1": "0f2a7139b640e19a08f384562f907cb0734b0512"
+    },
+    {
+     "name": "DOOM2.WAD",
+     "size": 14685607,
+     "crc": "22c291c8",
+     "md5": "7895d10c281305c45a7e5f01b3f7b1d8",
+     "sha1": "b723882122e90b61a1d92a11dcfcf9cbf95a407e"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-v1-666",
+   "game": "Doom II - Hell on Earth",
+   "release": "v1.666",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM2.WAD",
+     "size": 14943400,
+     "crc": "e2a683bd",
+     "md5": "30e3c2d0350b67bfbf47271970b74b2f",
+     "sha1": "6d559b7ceece4f5ad457415049711992370d520a"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-v1-666-german",
+   "game": "Doom II - Hell on Earth",
+   "release": "v1.666 (German)",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM2.WAD",
+     "size": 14824716,
+     "crc": "c08005f7",
+     "md5": "d9153ced9fd5b898b36cc5844e35b520",
+     "sha1": "a4ce5128d57cb129fdd1441c12b58245be55c8ce"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-v1-7",
+   "game": "Doom II - Hell on Earth",
+   "release": "v1.7",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM2.WAD",
+     "size": 14612688,
+     "crc": "47daeb2e",
+     "md5": "ea74a47a791fdef2e9f2ea8b8a9da13b",
+     "sha1": "78009057420b792eacff482021db6fe13b370dcc"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-v1-7a",
+   "game": "Doom II - Hell on Earth",
+   "release": "v1.7a",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM2.WAD",
+     "size": 14612688,
+     "crc": "952f6baa",
+     "md5": "d7a07e5d3f4625074312bc299d7ed33f",
+     "sha1": "70192b8d5aba65c7e633a7c7bcfe7e3e90640c97"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-v1-8",
+   "game": "Doom II - Hell on Earth",
+   "release": "v1.8",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM2.WAD",
+     "size": 14612688,
+     "crc": "31bd3bc0",
+     "md5": "c236745bb01d89bbb866c8fed81b6f8c",
+     "sha1": "79c283b18e61b9a989cfd3e0f19a42ea98fda551"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-v1-8-french",
+   "game": "Doom II - Hell on Earth",
+   "release": "v1.8 (French)",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM2F.WAD",
+     "size": 14607420,
+     "crc": "27eaae69",
+     "md5": "3cb02349b3df649c86290907eed64e7b",
+     "sha1": "d510c877031bbd5f3d198581a2c8651e09b9861f"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-hell-on-earth-v1-9",
+   "game": "Doom II - Hell on Earth",
+   "release": "v1.9",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "DOOM2.WAD",
+     "size": 14604584,
+     "crc": "ec8725db",
+     "md5": "25e1459ca71d321525f84628f45ca8cd",
+     "sha1": "7ec7652fcfce8ddc6e801839291f0e28ef1d5ae7"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-no-rest-for-the-living-bfg-edition",
+   "game": "Doom II - No Rest for the Living",
+   "release": "BFG Edition",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "NERVE.WAD",
+     "size": 3819855,
+     "crc": "ad7f9292",
+     "md5": "967d5ae23daf45196212ae1b605da3b0",
+     "sha1": "3451288383fb16e196f273d9f85d58c1fda97bf4"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-no-rest-for-the-living-kex",
+   "game": "Doom II - No Rest for the Living",
+   "release": "KEX",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "extras.wad",
+     "size": 625140164,
+     "crc": "0fa8a647",
+     "md5": "2e76d93d52ef64fb9db3cee2437c686b",
+     "sha1": "9c4fe2ae23b4c94c30cfb74f619ed1011fb8cda1"
+    },
+    {
+     "name": "nerve.wad",
+     "size": 4039441,
+     "crc": "07d9faab",
+     "md5": "23422eb42833ac7b0dd59c0c7ae18a6f",
+     "sha1": "4522eaec7a13aac24b456e29520e99ac879e6989"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-no-rest-for-the-living-unity",
+   "game": "Doom II - No Rest for the Living",
+   "release": "Unity",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "EXTRAS.WAD",
+     "size": 64779,
+     "crc": "8068229f",
+     "md5": "0c7caf25ad1584721ff5ecc38dec97a0",
+     "sha1": "55a6a95c99d7fe7b9501d34b0afecd3252a629e1"
+    },
+    {
+     "name": "NERVE.WAD",
+     "size": 3821966,
+     "crc": "ab68447f",
+     "md5": "4214c47651b63ee2257b1c2490a518c9",
+     "sha1": "321e951f6cc6e9d51bc16eac53e0d001f0f3f338"
+    }
+   ]
+  },
+  {
+   "id": "doom-ii-no-rest-for-the-living-unity-update-september-3",
+   "game": "Doom II - No Rest for the Living",
+   "release": "Unity (Update - September 3)",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "EXTRAS.WAD",
+     "size": 64587,
+     "crc": "82bccddc",
+     "md5": "38e1bb6cdd1e4227eef13d22f6e35209",
+     "sha1": "0f2a7139b640e19a08f384562f907cb0734b0512"
+    },
+    {
+     "name": "NERVE.WAD",
+     "size": 3821966,
+     "crc": "ab68447f",
+     "md5": "4214c47651b63ee2257b1c2490a518c9",
+     "sha1": "321e951f6cc6e9d51bc16eac53e0d001f0f3f338"
+    }
+   ]
+  },
+  {
+   "id": "final-doom-evilution-original",
+   "game": "Final Doom - Evilution",
+   "release": "Original",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "TNT.WAD",
+     "size": 18195736,
+     "crc": "903dcc27",
+     "md5": "4e158d9953c79ccf97bd0663244cc6b6",
+     "sha1": "9fbc66aedef7fe3bae0986cdb9323d2b8db4c9d3"
+    },
+    {
+     "name": "TNT31.WAD",
+     "size": 282000,
+     "crc": "047b7add",
+     "md5": "7a77ee148fd9ee5bc599356218f6f6b5",
+     "sha1": "d292445192dd1ecb6e6e5350443755b9b2073255"
+    }
+   ]
+  },
+  {
+   "id": "final-doom-evilution-id-anthology",
+   "game": "Final Doom - Evilution",
+   "release": "id Anthology",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "TNT.WAD",
+     "size": 18654796,
+     "crc": "d4bb05c0",
+     "md5": "1d39e405bf6ee3df69a8d2646c8d5c49",
+     "sha1": "4a65c8b960225505187c36040b41a40b152f8f3e"
+    }
+   ]
+  },
+  {
+   "id": "final-doom-evilution-kex",
+   "game": "Final Doom - Evilution",
+   "release": "KEX",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "tnt.wad",
+     "size": 18507237,
+     "crc": "6d7a8eec",
+     "md5": "ad7885c17a6b9b79b09d7a7634dd7e2c",
+     "sha1": "ab4e71e360a1e64e262d77a53e4bb202450d0f6e"
+    }
+   ]
+  },
+  {
+   "id": "final-doom-evilution-unity",
+   "game": "Final Doom - Evilution",
+   "release": "Unity",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "TNT.WAD",
+     "size": 18434452,
+     "crc": "7a0117a3",
+     "md5": "a6685de59ddf2c07f45deeec95296d98",
+     "sha1": "503271390606ebded04a2cfaa1a4e249c0313a9d"
+    }
+   ]
+  },
+  {
+   "id": "final-doom-the-plutonia-experiment-original",
+   "game": "Final Doom - The Plutonia Experiment",
+   "release": "Original",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "PLUTONIA.WAD",
+     "size": 17420824,
+     "crc": "48d1453c",
+     "md5": "75c8cf89566741fa9d22447604053bd7",
+     "sha1": "90361e2a538d2388506657252ae41aceeb1ba360"
+    }
+   ]
+  },
+  {
+   "id": "final-doom-the-plutonia-experiment-id-anthology",
+   "game": "Final Doom - The Plutonia Experiment",
+   "release": "id Anthology",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "PLUTONIA.WAD",
+     "size": 18240172,
+     "crc": "15cd1448",
+     "md5": "3493be7e1e2588bc9c8b31eab2587a04",
+     "sha1": "f131cbe1946d7fddb3caec4aa258c83399c21e60"
+    }
+   ]
+  },
+  {
+   "id": "final-doom-the-plutonia-experiment-kex",
+   "game": "Final Doom - The Plutonia Experiment",
+   "release": "KEX",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "plutonia.wad",
+     "size": 17704206,
+     "crc": "e82fbfd2",
+     "md5": "e47cf6d82a0ccedf8c1c16a284bb5937",
+     "sha1": "fbcc140825b507ab88d844c6b1635c60c4b8bcd6"
+    }
+   ]
+  },
+  {
+   "id": "final-doom-the-plutonia-experiment-unity",
+   "game": "Final Doom - The Plutonia Experiment",
+   "release": "Unity",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "PLUTONIA.WAD",
+     "size": 17421754,
+     "crc": "7530bd6e",
+     "md5": "0b381ff7bae93bde6496f9547463619d",
+     "sha1": "54e27b5791fbc5677bf7e83c1de3a92ea3ef935b"
+    }
+   ]
+  },
+  {
+   "id": "heretic-original",
+   "game": "Heretic",
+   "release": "Original",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "HERETIC.WAD",
+     "size": 11096488,
+     "crc": "77482d1e",
+     "md5": "3117e399cdb4298eaa3941625f4b2923",
+     "sha1": "b5a6cc79cde48d97905b44282e82c4c966a23a87"
+    }
+   ]
+  },
+  {
+   "id": "heretic-v1-2",
+   "game": "Heretic",
+   "release": "v1.2",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "HERETIC.WAD",
+     "size": 11095516,
+     "crc": "54759180",
+     "md5": "1e4cb4ef075ad344dd63971637307e04",
+     "sha1": "a54c5d30629976a649119c5ce8babae2ddfb1a60"
+    }
+   ]
+  },
+  {
+   "id": "heretic-kex",
+   "game": "Heretic",
+   "release": "KEX",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "heretic.wad",
+     "size": 24912360,
+     "crc": "2ac2bf69",
+     "md5": "a5de95a3162e71b5ffc568ba2343cd46",
+     "sha1": "1c74bbb19ac0609573a898b40b6f022ccb25d07e"
+    }
+   ]
+  },
+  {
+   "id": "heretic-faith-renewed-original",
+   "game": "Heretic - Faith Renewed",
+   "release": "Original",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "heretic_fr.wad",
+     "size": 5321286,
+     "crc": "51eb9569",
+     "md5": "683588a48557a317537fc74a5dcd26c6",
+     "sha1": "c81003d06d8060a124d43a554d40f4f92e63843d"
+    }
+   ]
+  },
+  {
+   "id": "heretic-shadow-of-the-serpent-riders-v1-3",
+   "game": "Heretic - Shadow of the Serpent Riders",
+   "release": "v1.3",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "HERETIC.WAD",
+     "size": 14189976,
+     "crc": "5b16049e",
+     "md5": "66d686b1ed6d35ff103f15dbd30e0341",
+     "sha1": "f489d479371df32f6d280a0cb23b59a35ba2b833"
+    }
+   ]
+  },
+  {
+   "id": "hexen-beyond-heretic-original",
+   "game": "Hexen - Beyond Heretic",
+   "release": "Original",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "HEXEN.WAD",
+     "size": 20128392,
+     "crc": "eece0236",
+     "md5": "b2543a03521365261d0a0f74d5dd90f0",
+     "sha1": "ac129c4331bf26f0f080c4a56aaa40d64969c98a"
+    }
+   ]
+  },
+  {
+   "id": "hexen-beyond-heretic-v1-1",
+   "game": "Hexen - Beyond Heretic",
+   "release": "v1.1",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "HEXEN.WAD",
+     "size": 20083672,
+     "crc": "dca9114c",
+     "md5": "abb033caf81e26f12a2103e1fa25453f",
+     "sha1": "4b53832f0733c1e29e5f1de2428e5475e891af29"
+    }
+   ]
+  },
+  {
+   "id": "hexen-beyond-heretic-kex",
+   "game": "Hexen - Beyond Heretic",
+   "release": "KEX",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "HEXEN.WAD",
+     "size": 26668322,
+     "crc": "614f74f9",
+     "md5": "a66ae0448436a990b3aecd018bc2708a",
+     "sha1": "a2ee5bc0ac7d9249d8570dc2ee85dd74d2f29936"
+    },
+    {
+     "name": "hexen_ex.wad",
+     "size": 5209773,
+     "crc": "f1dd4539",
+     "md5": "e0ba5039f3baf750714d845c992a5331",
+     "sha1": "8bb749367f5193949bb20bf3460c27aa8182f3be"
+    },
+    {
+     "name": "hexen_mus_orig.wad",
+     "size": 146323881,
+     "crc": "18e62755",
+     "md5": "2fca43a18a535511efa8c7c27e202c12",
+     "sha1": "2c2d2787e73cc9db96143f6ffc33f53cb64c5047"
+    },
+    {
+     "name": "hexen_mus_remix.wad",
+     "size": 283685228,
+     "crc": "45b45844",
+     "md5": "4a4cbb09f2ecb1b6f7bf3477ca54c18c",
+     "sha1": "322b0f678ac1c38003d2441cc96b53153f984332"
+    },
+    {
+     "name": "hextest.wad",
+     "size": 757980,
+     "crc": "8a93b0c6",
+     "md5": "aee441fadfaa8bf9c06bd39d6abd6775",
+     "sha1": "80bcb69821c7f0f01fd23799c4a40c504bddafbb"
+    }
+   ]
+  },
+  {
+   "id": "hexen-deathkings-of-the-dark-citadel-original",
+   "game": "Hexen - Deathkings of the Dark Citadel",
+   "release": "Original",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "HEXDD.WAD",
+     "size": 4429700,
+     "crc": "0c20539a",
+     "md5": "1077432e2690d390c256ac908b5f4efa",
+     "sha1": "c3065527d62b05a930fe75fe8181a64fb1982976"
+    }
+   ]
+  },
+  {
+   "id": "hexen-deathkings-of-the-dark-citadel-v1-1",
+   "game": "Hexen - Deathkings of the Dark Citadel",
+   "release": "v1.1",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "HEXDD.WAD",
+     "size": 4440584,
+     "crc": "fd5eb11d",
+     "md5": "78d5898e99e220e4de64edaa0e479593",
+     "sha1": "081f6a2024643b54ef4a436a85508539b6d20a1e"
+    }
+   ]
+  },
+  {
+   "id": "hexen-deathkings-of-the-dark-citadel-kex",
+   "game": "Hexen - Deathkings of the Dark Citadel",
+   "release": "KEX",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "hexdd.wad",
+     "size": 4639055,
+     "crc": "e8d6c938",
+     "md5": "2bb0f56ab1f98000990524c1b67e8759",
+     "sha1": "a20c58783cb082b3af1102631176d704061df320"
+    },
+    {
+     "name": "hexdd_ex.wad",
+     "size": 4867446,
+     "crc": "2775d776",
+     "md5": "335336b45cb3e99f6f35b46418d8e31f",
+     "sha1": "6e9e06ed2b77288f62f7b09063e05255c1f6b9a0"
+    }
+   ]
+  },
+  {
+   "id": "hexen-vestiges-of-grandeur-original",
+   "game": "Hexen - Vestiges of Grandeur",
+   "release": "Original",
+   "family": "Heretic / Hexen",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "hexen_vog.wad",
+     "size": 10412958,
+     "crc": "8d595fb1",
+     "md5": "aee983213be00b2e5e02c09675dc608f",
+     "sha1": "e8707902585abfdcaa0ed1a3c72fa51a9a92bd67"
+    }
+   ]
+  },
+  {
+   "id": "master-levels-for-doom-ii-original",
+   "game": "Master Levels for Doom II",
+   "release": "Original",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "ATTACK.WAD",
+     "size": 185135,
+     "crc": "b350c720",
+     "md5": "cb03fd0cd84b10579c2b2b313199d4c1",
+     "sha1": "e0b93dcb87875544cc57306088983cb21ca45165"
+    },
+    {
+     "name": "BLACKTWR.WAD",
+     "size": 199534,
+     "crc": "e8ec0c8e",
+     "md5": "a421ca18cea00a2696162f8d2a2beeca",
+     "sha1": "53cd0db349198a721162282f95d15c2ec407a555"
+    },
+    {
+     "name": "BLOODSEA.WAD",
+     "size": 258942,
+     "crc": "4e3c30d6",
+     "md5": "18eb4ffb3094ddb690e62211dc6169a1",
+     "sha1": "51a02e02ed92ee22ae8aff0dfeee5b41e55d23a4"
+    },
+    {
+     "name": "CANYON.WAD",
+     "size": 157529,
+     "crc": "3d84f23d",
+     "md5": "33493942592d764e7787fb0ad7d03044",
+     "sha1": "33a10a0515a52ce2a017648d121d719adccc3900"
+    },
+    {
+     "name": "CATWALK.WAD",
+     "size": 151817,
+     "crc": "120cd525",
+     "md5": "e7c273033376824edf95e1328261e7de",
+     "sha1": "5dcd681b968098f24b774e3f3cab19a38e40a091"
+    },
+    {
+     "name": "COMBINE.WAD",
+     "size": 141548,
+     "crc": "f36f7a65",
+     "md5": "77c179948df47a7a613bd1181c959892",
+     "sha1": "f94d5e96923b7d148639c471a2700e64f3a6bad1"
+    },
+    {
+     "name": "FISTULA.WAD",
+     "size": 104654,
+     "crc": "7bdb6497",
+     "md5": "cbf714b499ebdef2682990eaf93fdb5f",
+     "sha1": "a7a45f5becf6cb470be3e19ffa46153f156641fe"
+    },
+    {
+     "name": "GARRISON.WAD",
+     "size": 116403,
+     "crc": "24a63b87",
+     "md5": "f000701a3ed1f49249ee08550c03dfa5",
+     "sha1": "5a07c230ca351c9865f838bda0ece4e46ba0b412"
+    },
+    {
+     "name": "GERYON.WAD",
+     "size": 221009,
+     "crc": "521d230f",
+     "md5": "a1efff02df6d873762ebac6b12358bbc",
+     "sha1": "2889354437b3814197c5de030e392ed0061f968b"
+    },
+    {
+     "name": "MANOR.WAD",
+     "size": 245444,
+     "crc": "e6243374",
+     "md5": "787fa80fe9665c322f853b74838e77cc",
+     "sha1": "6698a16408d5d337f13a444d5dc71051ea5fcad4"
+    },
+    {
+     "name": "MEPHISTO.WAD",
+     "size": 121406,
+     "crc": "3c9f90af",
+     "md5": "b4eaf844b135cc2a0058c6e0149b4408",
+     "sha1": "6335ff2e8c767f49fd2545d1a0493a7721757385"
+    },
+    {
+     "name": "MINOS.WAD",
+     "size": 351712,
+     "crc": "c385f0bc",
+     "md5": "aea597159dee96bcc58f3f9e3e586182",
+     "sha1": "5fc46a9bd60b9fc2ed00cad3e7f57fe0cc43422b"
+    },
+    {
+     "name": "NESSUS.WAD",
+     "size": 158514,
+     "crc": "f3e1c6cd",
+     "md5": "46f58580e7792f486c747cf1117c4ca1",
+     "sha1": "395fcfdf94b9d2514a1d0e7e53f0738a077ecee5"
+    },
+    {
+     "name": "PARADOX.WAD",
+     "size": 223555,
+     "crc": "716050f7",
+     "md5": "d560abb6d5719d46ebb47b27d7813a4b",
+     "sha1": "26f96ac183be4383ad7f3daed2c16548fa69dd42"
+    },
+    {
+     "name": "SUBSPACE.WAD",
+     "size": 105780,
+     "crc": "311059cb",
+     "md5": "b572d518d564c7d7b6b259a726538cbb",
+     "sha1": "485758921ddb3686763c53b5638699d1b65a5ac0"
+    },
+    {
+     "name": "SUBTERRA.WAD",
+     "size": 127480,
+     "crc": "ad3094fd",
+     "md5": "bb417f07804373415a6ed8e533242c3c",
+     "sha1": "d91fbab728132dbecb9f7c9cea9212a3dfd795ee"
+    },
+    {
+     "name": "TEETH.WAD",
+     "size": 190531,
+     "crc": "9b918d83",
+     "md5": "65b4abcb74e7a386d5c024cf250d6336",
+     "sha1": "5bbf0b9d52b831fe47dc09ac5a51d923bed03e3e"
+    },
+    {
+     "name": "TTRAP.WAD",
+     "size": 286220,
+     "crc": "2fe2a2e4",
+     "md5": "8474f6d663f04630de05ecac36b574d1",
+     "sha1": "50a68fcb4761f6155febceca947e663d6b442845"
+    },
+    {
+     "name": "VESPERAS.WAD",
+     "size": 235353,
+     "crc": "9b452c7e",
+     "md5": "a49dccebb5f32307246b7f32da121cf7",
+     "sha1": "8341faf0e8469e43178b0be3fe7ebb40d5a33b03"
+    },
+    {
+     "name": "VIRGIL.WAD",
+     "size": 171232,
+     "crc": "4d0b58e8",
+     "md5": "3c0874f2df3c06a002ee2a18aba0f0e8",
+     "sha1": "e3de77406aff3b6e5f06c3d450d70b8e6c6a34f9"
+    }
+   ]
+  },
+  {
+   "id": "master-levels-for-doom-ii-kex",
+   "game": "Master Levels for Doom II",
+   "release": "KEX",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "masterlevels.wad",
+     "size": 3920169,
+     "crc": "d7053e8a",
+     "md5": "ab3ce78e085e50a61f6dff46aabbfaeb",
+     "sha1": "32e7937fda52c4cecc8ddc75ddd41b5e0dfe6892"
+    }
+   ]
+  },
+  {
+   "id": "sigil-kex",
+   "game": "SIGIL",
+   "release": "KEX",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "sigil.wad",
+     "size": 4660156,
+     "crc": "c1280f17",
+     "md5": "08ee05388c137db5f5d7996e89425b95",
+     "sha1": "89186ec316fe2ad7e065e685604230b60ee3bb29"
+    }
+   ]
+  },
+  {
+   "id": "sigil-ii-kex",
+   "game": "SIGIL II",
+   "release": "KEX",
+   "family": "Doom",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "DSDA-Doom",
+    "Woof!",
+    "Crispy Doom",
+    "Chocolate Doom",
+    "Nugget Doom",
+    "Eternity Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "sigil2.wad",
+     "size": 42333362,
+     "crc": "b0c5f16a",
+     "md5": "953f65cf079d0ba9a25be2c407da7ec1",
+     "sha1": "3ed0ae536fe39b3a6363c4ca500e86aa244d4359"
+    }
+   ]
+  },
+  {
+   "id": "strife-original",
+   "game": "Strife",
+   "release": "Original",
+   "family": "Strife",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "Chocolate Strife",
+    "Rogue Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "VOICES.WAD",
+     "size": 27319149,
+     "crc": "cd12ebcf",
+     "md5": "082234d6a3f7086424856478b5aa9e95",
+     "sha1": "ec6883100d807b894a98f426d024d22c77b63e7f"
+    },
+    {
+     "name": "STRIFE1.WAD",
+     "size": 28372168,
+     "crc": "b7581abd",
+     "md5": "8f2d3a6a289f5d2f2f9c1eec02b47299",
+     "sha1": "eb0f3e157b35c34d5a598701f775e789ec85b4ae"
+    }
+   ]
+  },
+  {
+   "id": "strife-v1-2",
+   "game": "Strife",
+   "release": "v1.2",
+   "family": "Strife",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "Chocolate Strife",
+    "Rogue Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "VOICES.WAD",
+     "size": 27319149,
+     "crc": "cd12ebcf",
+     "md5": "082234d6a3f7086424856478b5aa9e95",
+     "sha1": "ec6883100d807b894a98f426d024d22c77b63e7f"
+    },
+    {
+     "name": "STRIFE1.WAD",
+     "size": 28377364,
+     "crc": "4234ace5",
+     "md5": "2fed2031a5b03892106e0f117f17901f",
+     "sha1": "64c13b951a845ca7f8081f68138a6181557458d1"
+    }
+   ]
+  },
+  {
+   "id": "strife-veteran-edition-original",
+   "game": "Strife - Veteran Edition",
+   "release": "Original",
+   "family": "Strife",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "Chocolate Strife",
+    "Rogue Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "SVE.WAD",
+     "size": 102621358,
+     "crc": "5a1ce95e",
+     "md5": "06a8f99b9b756ac908917c3868b8e3bc",
+     "sha1": "4768b23a2d4778862e15a14ef744da121f711d5b"
+    },
+    {
+     "name": "VOICES.WAD",
+     "size": 27319149,
+     "crc": "cd12ebcf",
+     "md5": "082234d6a3f7086424856478b5aa9e95",
+     "sha1": "ec6883100d807b894a98f426d024d22c77b63e7f"
+    },
+    {
+     "name": "STRIFE1.WAD",
+     "size": 28377364,
+     "crc": "4234ace5",
+     "md5": "2fed2031a5b03892106e0f117f17901f",
+     "sha1": "64c13b951a845ca7f8081f68138a6181557458d1"
+    }
+   ]
+  },
+  {
+   "id": "strife-veteran-edition-v1-1",
+   "game": "Strife - Veteran Edition",
+   "release": "v1.1",
+   "family": "Strife",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "Chocolate Strife",
+    "Rogue Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "SVE.WAD",
+     "size": 102621358,
+     "crc": "e8a1fcfd",
+     "md5": "2c0a712d3e39b010519c879f734d79ae",
+     "sha1": "08ba56e6171cec65c10c9feff8705124e72421f3"
+    },
+    {
+     "name": "VOICES.WAD",
+     "size": 27319149,
+     "crc": "cd12ebcf",
+     "md5": "082234d6a3f7086424856478b5aa9e95",
+     "sha1": "ec6883100d807b894a98f426d024d22c77b63e7f"
+    },
+    {
+     "name": "STRIFE1.WAD",
+     "size": 28377364,
+     "crc": "4234ace5",
+     "md5": "2fed2031a5b03892106e0f117f17901f",
+     "sha1": "64c13b951a845ca7f8081f68138a6181557458d1"
+    }
+   ]
+  },
+  {
+   "id": "strife-veteran-edition-v1-2",
+   "game": "Strife - Veteran Edition",
+   "release": "v1.2",
+   "family": "Strife",
+   "ports": [
+    "GZDoom",
+    "UZDoom",
+    "Chocolate Strife",
+    "Rogue Engine"
+   ],
+   "source": "libretro-database/DOOM",
+   "files": [
+    {
+     "name": "SVE.WAD",
+     "size": 102407969,
+     "crc": "0645464b",
+     "md5": "47958a4fea8a54116e4b51fc155799c0",
+     "sha1": "539ff0d7d9971c2c33e663dca8072c629e177dfb"
+    },
+    {
+     "name": "VOICES.WAD",
+     "size": 27319149,
+     "crc": "cd12ebcf",
+     "md5": "082234d6a3f7086424856478b5aa9e95",
+     "sha1": "ec6883100d807b894a98f426d024d22c77b63e7f"
+    },
+    {
+     "name": "STRIFE1.WAD",
+     "size": 28377364,
+     "crc": "4234ace5",
+     "md5": "2fed2031a5b03892106e0f117f17901f",
+     "sha1": "64c13b951a845ca7f8081f68138a6181557458d1"
+    }
+   ]
+  },
+  {
+   "id": "quake-v1-01",
+   "game": "Quake",
+   "release": "v1.01",
+   "family": "Quake",
+   "ports": [
+    "QuakeSpasm",
+    "vkQuake",
+    "Ironwail",
+    "QuakeSpasm-Spiked"
+   ],
+   "source": "libretro-database/Quake",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 18276119,
+     "crc": "bc98dfe5",
+     "md5": "85fc9cee2035b66290da1e33be2ac86b",
+     "sha1": "86bad20bac27ac49747be60d6bc8ca8ff5f85806"
+    }
+   ]
+  },
+  {
+   "id": "quake-v1-06",
+   "game": "Quake",
+   "release": "v1.06",
+   "family": "Quake",
+   "ports": [
+    "QuakeSpasm",
+    "vkQuake",
+    "Ironwail",
+    "QuakeSpasm-Spiked"
+   ],
+   "source": "libretro-database/Quake",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 18689235,
+     "crc": "74e3b084",
+     "md5": "5906e5998fc3d896ddaf5e6a62e03abb",
+     "sha1": "36b42dc7b6313fd9cabc0be8b9e9864840929735"
+    }
+   ]
+  },
+  {
+   "id": "quake-mission-pack-1-scourge-of-armagon-original",
+   "game": "Quake Mission Pack 1: Scourge of Armagon",
+   "release": "Original",
+   "family": "Quake",
+   "ports": [
+    "QuakeSpasm",
+    "vkQuake",
+    "Ironwail",
+    "QuakeSpasm-Spiked"
+   ],
+   "source": "libretro-database/Quake",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 35527205,
+     "crc": "d17835fb",
+     "md5": "0ab83681aaf841c4320269e02941a14a",
+     "sha1": "1b089a41dd0cf9268668a5072acfb858a7fb8cc2"
+    }
+   ]
+  },
+  {
+   "id": "quake-mission-pack-2-dissolution-of-eternity-original",
+   "game": "Quake Mission Pack 2: Dissolution of Eternity",
+   "release": "Original",
+   "family": "Quake",
+   "ports": [
+    "QuakeSpasm",
+    "vkQuake",
+    "Ironwail",
+    "QuakeSpasm-Spiked"
+   ],
+   "source": "libretro-database/Quake",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 37875279,
+     "crc": "38b70ce8",
+     "md5": "c38a4e04219c317cd1b02f386bdfe11f",
+     "sha1": "78df8ce771d1bef5eb9da3d51c7628b11b4ae2c8"
+    }
+   ]
+  },
+  {
+   "id": "quake-mission-pack-3-dimension-of-the-past-original",
+   "game": "Quake Mission Pack 3: Dimension of the Past",
+   "release": "Original",
+   "family": "Quake",
+   "ports": [
+    "QuakeSpasm",
+    "vkQuake",
+    "Ironwail",
+    "QuakeSpasm-Spiked"
+   ],
+   "source": "libretro-database/Quake",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 18556973,
+     "crc": "8a68d267",
+     "md5": "607a5d9f0fc778cad37889a093dc593e",
+     "sha1": "f519ae4935cf18a1f6fecb07b34f5cfbcdacc7fd"
+    }
+   ]
+  },
+  {
+   "id": "quake-2021-re-release",
+   "game": "Quake",
+   "release": "2021 re-release",
+   "family": "Quake",
+   "ports": [
+    "QuakeSpasm",
+    "vkQuake",
+    "Ironwail",
+    "QuakeSpasm-Spiked"
+   ],
+   "source": "libretro-database/Quake",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 179618935,
+     "crc": "844b7967",
+     "md5": "457d9221804b0346fd8f42923b2a7879",
+     "sha1": "b7cb54c586b5e82f539058bd183b5122a218c5e7"
+    }
+   ]
+  },
+  {
+   "id": "quake-mission-pack-1-scourge-of-armagon-2021-re-release",
+   "game": "Quake Mission Pack 1: Scourge of Armagon",
+   "release": "2021 re-release",
+   "family": "Quake",
+   "ports": [
+    "QuakeSpasm",
+    "vkQuake",
+    "Ironwail",
+    "QuakeSpasm-Spiked"
+   ],
+   "source": "libretro-database/Quake",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 79912030,
+     "crc": "fddf383b",
+     "md5": "f8b8700e9eed54d521618574d9b690e9",
+     "sha1": "50c22201dc8c9c271559916419cf0f4129f9d849"
+    }
+   ]
+  },
+  {
+   "id": "quake-mission-pack-2-dissolution-of-eternity-2021-re-release",
+   "game": "Quake Mission Pack 2: Dissolution of Eternity",
+   "release": "2021 re-release",
+   "family": "Quake",
+   "ports": [
+    "QuakeSpasm",
+    "vkQuake",
+    "Ironwail",
+    "QuakeSpasm-Spiked"
+   ],
+   "source": "libretro-database/Quake",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 44484697,
+     "crc": "a7003c4d",
+     "md5": "54e3e4fbce74232618a632b7440c05de",
+     "sha1": "18c773a0c8b5f0afbfcb4b96c08951513a48397e"
+    }
+   ]
+  },
+  {
+   "id": "quake-mission-pack-3-dimension-of-the-past-2021-re-release",
+   "game": "Quake Mission Pack 3: Dimension of the Past",
+   "release": "2021 re-release",
+   "family": "Quake",
+   "ports": [
+    "QuakeSpasm",
+    "vkQuake",
+    "Ironwail",
+    "QuakeSpasm-Spiked"
+   ],
+   "source": "libretro-database/Quake",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 40557898,
+     "crc": "e9786ccf",
+     "md5": "1e91e104a16cc0fdd53f6b7ce37005e0",
+     "sha1": "8fcb92257ff333f1a8adf4c77b7d90386b76485f"
+    }
+   ]
+  },
+  {
+   "id": "quake-mission-pack-4-dimension-of-the-machine-2021-re-release",
+   "game": "Quake Mission Pack 4: Dimension of the Machine",
+   "release": "2021 re-release",
+   "family": "Quake",
+   "ports": [
+    "QuakeSpasm",
+    "vkQuake",
+    "Ironwail",
+    "QuakeSpasm-Spiked"
+   ],
+   "source": "libretro-database/Quake",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 760105822,
+     "crc": "7583a274",
+     "md5": "872a1009e53de8ebb18d9666a352bdf8",
+     "sha1": "474eb55a92fc9c6b6936ffafaccfb5dd2e2559f7"
+    }
+   ]
+  },
+  {
+   "id": "quake-ii-original",
+   "game": "Quake II",
+   "release": "Original",
+   "family": "Quake II",
+   "ports": [
+    "Yamagi Quake II",
+    "Q2PRO",
+    "Q2REPRO"
+   ],
+   "source": "libretro-database/Quake II",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 183997730,
+     "crc": "6888136e",
+     "md5": "1ec55a724dc3109fd50dde71ab581d70",
+     "sha1": "1dd586a3230d1ac5bfd34e57cc796000d4c252c2"
+    }
+   ]
+  },
+  {
+   "id": "quake-iii-arena-original",
+   "game": "Quake III Arena",
+   "release": "Original",
+   "family": "Quake III Arena",
+   "ports": [
+    "ioquake3"
+   ],
+   "source": "libretro-database/Quake III",
+   "files": [
+    {
+     "name": "pak0.pak",
+     "size": 479493658,
+     "crc": "c6554342",
+     "md5": "1197ca3df1e65f3c380f8abc10ca43bf",
+     "sha1": "9d588ea65e92944d3e23eeb6ec08f1dd666f4658"
+    }
+   ]
+  },
+  {
+   "id": "wolfenstein-3d-v1-1",
+   "game": "Wolfenstein 3D",
+   "release": "v1.1",
+   "family": "Wolfenstein 3D / Spear of Destiny",
+   "ports": [
+    "ECWolf",
+    "Wolf4SDL"
+   ],
+   "source": "libretro-database/Wolfenstein 3D",
+   "files": [
+    {
+     "name": "GAMEMAPS.WL6",
+     "crc": "db7b0962"
+    }
+   ],
+   "siblings": [
+    "*.WL6"
+   ]
+  },
+  {
+   "id": "wolfenstein-3d-v1-4",
+   "game": "Wolfenstein 3D",
+   "release": "v1.4",
+   "family": "Wolfenstein 3D / Spear of Destiny",
+   "ports": [
+    "ECWolf",
+    "Wolf4SDL"
+   ],
+   "source": "libretro-database/Wolfenstein 3D",
+   "files": [
+    {
+     "name": "GAMEMAPS.WL6",
+     "size": 150652,
+     "crc": "ada5c827"
+    }
+   ],
+   "siblings": [
+    "*.WL6"
+   ]
+  },
+  {
+   "id": "spear-of-destiny-mission-1-spear-of-destiny-original",
+   "game": "Spear of Destiny Mission 1 - Spear of Destiny",
+   "release": "Original",
+   "family": "Wolfenstein 3D / Spear of Destiny",
+   "ports": [
+    "ECWolf",
+    "Wolf4SDL"
+   ],
+   "source": "libretro-database/Wolfenstein 3D",
+   "files": [
+    {
+     "name": "GAMEMAPS.SOD",
+     "crc": "b564a0be"
+    }
+   ],
+   "siblings": [
+    "*.SOD"
+   ]
+  },
+  {
+   "id": "spear-of-destiny-mission-2-return-to-danger-original",
+   "game": "Spear of Destiny Mission 2 - Return to Danger",
+   "release": "Original",
+   "family": "Wolfenstein 3D / Spear of Destiny",
+   "ports": [
+    "ECWolf",
+    "Wolf4SDL"
+   ],
+   "source": "libretro-database/Wolfenstein 3D",
+   "files": [
+    {
+     "name": "GAMEMAPS.SOD",
+     "crc": "5110f693"
+    }
+   ],
+   "siblings": [
+    "*.SOD"
+   ]
+  },
+  {
+   "id": "spear-of-destiny-mission-3-ultimate-challenge-original",
+   "game": "Spear of Destiny Mission 3 - Ultimate Challenge",
+   "release": "Original",
+   "family": "Wolfenstein 3D / Spear of Destiny",
+   "ports": [
+    "ECWolf",
+    "Wolf4SDL"
+   ],
+   "source": "libretro-database/Wolfenstein 3D",
+   "files": [
+    {
+     "name": "GAMEMAPS.SOD",
+     "crc": "ca7b1074"
+    },
+    {
+     "name": "GAMEMAPS.SOD",
+     "crc": "0b941824"
+    }
+   ],
+   "siblings": [
+    "*.SOD"
+   ],
+   "match": "any"
+  },
+  {
+   "id": "duke-nukem-3d-original",
+   "game": "Duke Nukem 3D",
+   "release": "Original",
+   "family": "Duke Nukem 3D",
+   "ports": [
+    "EDuke32",
+    "Raze"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 26524524,
+     "crc": "bbc9ce44"
+    }
+   ]
+  },
+  {
+   "id": "duke-nukem-3d-atomic-edition-original",
+   "game": "Duke Nukem 3D: Atomic Edition",
+   "release": "Original",
+   "family": "Duke Nukem 3D",
+   "ports": [
+    "EDuke32",
+    "Raze"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 44356548,
+     "crc": "fd3dcff1"
+    }
+   ]
+  },
+  {
+   "id": "duke-nukem-3d-atomic-edition-wt",
+   "game": "Duke Nukem 3D: Atomic Edition",
+   "release": "WT",
+   "family": "Duke Nukem 3D",
+   "ports": [
+    "EDuke32",
+    "Raze"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 44356548,
+     "crc": "982afe4a"
+    },
+    {
+     "name": null,
+     "size": 44486702,
+     "crc": "89792e05"
+    }
+   ],
+   "match": "any"
+  },
+  {
+   "id": "duke-nukem-3d-plutonium-pak-original",
+   "game": "Duke Nukem 3D: Plutonium Pak",
+   "release": "Original",
+   "family": "Duke Nukem 3D",
+   "ports": [
+    "EDuke32",
+    "Raze"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 44348015,
+     "crc": "f514a6ac"
+    }
+   ]
+  },
+  {
+   "id": "duke-it-out-in-d-c-1-3d",
+   "game": "Duke it out in D.C.",
+   "release": "1.3D",
+   "family": "Duke Nukem 3D",
+   "ports": [
+    "EDuke32",
+    "Raze"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 7926624,
+     "crc": "a9242158"
+    }
+   ]
+  },
+  {
+   "id": "duke-it-out-in-d-c-original",
+   "game": "Duke it out in D.C.",
+   "release": "Original",
+   "family": "Duke Nukem 3D",
+   "ports": [
+    "EDuke32",
+    "Raze"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 8225517,
+     "crc": "b79d997f"
+    },
+    {
+     "name": null,
+     "size": 8410183,
+     "crc": "a8cf80da"
+    },
+    {
+     "name": null,
+     "size": 8410187,
+     "crc": "39a692bf"
+    },
+    {
+     "name": null,
+     "size": 8410183,
+     "crc": "777c77b1"
+    },
+    {
+     "name": null,
+     "size": 8410149,
+     "crc": "c63b6a8b"
+    }
+   ],
+   "match": "any"
+  },
+  {
+   "id": "duke-caribbean-life-s-a-beach-1-3",
+   "game": "Duke Caribbean: Life's a Beach",
+   "release": "1.3",
+   "family": "Duke Nukem 3D",
+   "ports": [
+    "EDuke32",
+    "Raze"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 23559381,
+     "crc": "4a2dbb62"
+    }
+   ]
+  },
+  {
+   "id": "duke-caribbean-life-s-a-beach-original",
+   "game": "Duke Caribbean: Life's a Beach",
+   "release": "Original",
+   "family": "Duke Nukem 3D",
+   "ports": [
+    "EDuke32",
+    "Raze"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 22551333,
+     "crc": "2f4fccee"
+    },
+    {
+     "name": null,
+     "size": 22521880,
+     "crc": "b62b42fd"
+    },
+    {
+     "name": null,
+     "size": 22213819,
+     "crc": "18f01c5b"
+    },
+    {
+     "name": null,
+     "size": 22397273,
+     "crc": "65b5f690"
+    },
+    {
+     "name": null,
+     "size": 22201375,
+     "crc": "b28e883c"
+    },
+    {
+     "name": null,
+     "size": 22213795,
+     "crc": "64cf2351"
+    }
+   ],
+   "match": "any"
+  },
+  {
+   "id": "duke-nuclear-winter-original",
+   "game": "Duke: Nuclear Winter",
+   "release": "Original",
+   "family": "Duke Nukem 3D",
+   "ports": [
+    "EDuke32",
+    "Raze"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 16169365,
+     "crc": "f1cae8e4"
+    }
+   ]
+  },
+  {
+   "id": "duke-zone-ii-1-3d",
+   "game": "Duke!ZONE II",
+   "release": "1.3D",
+   "family": "Duke Nukem 3D",
+   "ports": [
+    "EDuke32",
+    "Raze"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 26135388,
+     "crc": "c7efbfa9"
+    }
+   ]
+  },
+  {
+   "id": "duke-zone-ii-original",
+   "game": "Duke!ZONE II",
+   "release": "Original",
+   "family": "Duke Nukem 3D",
+   "ports": [
+    "EDuke32",
+    "Raze"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 44100411,
+     "crc": "7fb6117c"
+    },
+    {
+     "name": null,
+     "size": 3186656,
+     "crc": "1e9516f1"
+    }
+   ],
+   "match": "any"
+  },
+  {
+   "id": "blood-1-0-original",
+   "game": "BLOOD: 1.0",
+   "release": "Original",
+   "family": "Blood",
+   "ports": [
+    "NBlood",
+    "Raze",
+    "EDuke32"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 8200353,
+     "crc": "b291418f"
+    }
+   ],
+   "companions": [
+    "SOUNDS.RFF",
+    "GUI.RFF",
+    "BLOOD.GRP"
+   ]
+  },
+  {
+   "id": "blood-1-1-original",
+   "game": "BLOOD: 1.1",
+   "release": "Original",
+   "family": "Blood",
+   "ports": [
+    "NBlood",
+    "Raze",
+    "EDuke32"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 8231173,
+     "crc": "c3a99936"
+    }
+   ],
+   "companions": [
+    "SOUNDS.RFF",
+    "GUI.RFF",
+    "BLOOD.GRP"
+   ]
+  },
+  {
+   "id": "blood-one-unit-whole-blood-original",
+   "game": "BLOOD: One Unit Whole Blood",
+   "release": "Original",
+   "family": "Blood",
+   "ports": [
+    "NBlood",
+    "Raze",
+    "EDuke32"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 9570681,
+     "crc": "a8fdda84"
+    }
+   ],
+   "companions": [
+    "SOUNDS.RFF",
+    "GUI.RFF",
+    "BLOOD.GRP"
+   ]
+  },
+  {
+   "id": "blood-cryptic-passage-original",
+   "game": "BLOOD: Cryptic Passage",
+   "release": "Original",
+   "family": "Blood",
+   "ports": [
+    "NBlood",
+    "Raze",
+    "EDuke32"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 9753361,
+     "crc": "c6df85ed"
+    }
+   ]
+  },
+  {
+   "id": "shadow-warrior-original",
+   "game": "Shadow Warrior",
+   "release": "Original",
+   "family": "Shadow Warrior",
+   "ports": [
+    "Raze",
+    "VoidSW (EDuke32)"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 47536148,
+     "crc": "7545319f"
+    }
+   ]
+  },
+  {
+   "id": "shadow-warrior-europe",
+   "game": "Shadow Warrior",
+   "release": "Europe",
+   "family": "Shadow Warrior",
+   "ports": [
+    "Raze",
+    "VoidSW (EDuke32)"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 47536148,
+     "crc": "d4a1e153"
+    }
+   ]
+  },
+  {
+   "id": "shadow-warrior-uk",
+   "game": "Shadow Warrior",
+   "release": "UK",
+   "family": "Shadow Warrior",
+   "ports": [
+    "Raze",
+    "VoidSW (EDuke32)"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 47536148,
+     "crc": "3ee68767"
+    }
+   ]
+  },
+  {
+   "id": "shadow-warrior-censored",
+   "game": "Shadow Warrior",
+   "release": "Censored",
+   "family": "Shadow Warrior",
+   "ports": [
+    "Raze",
+    "VoidSW (EDuke32)"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 47537951,
+     "crc": "1a8776d2"
+    }
+   ]
+  },
+  {
+   "id": "shadow-warrior-wanton-destruction-original",
+   "game": "Shadow Warrior: Wanton Destruction",
+   "release": "Original",
+   "family": "Shadow Warrior",
+   "ports": [
+    "Raze",
+    "VoidSW (EDuke32)"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 48698128,
+     "crc": "a9aaa7b7"
+    },
+    {
+     "name": null,
+     "size": 48698128,
+     "crc": "8b6e8011"
+    }
+   ],
+   "match": "any"
+  },
+  {
+   "id": "shadow-warrior-twin-dragon-original",
+   "game": "Shadow Warrior: Twin Dragon",
+   "release": "Original",
+   "family": "Shadow Warrior",
+   "ports": [
+    "Raze",
+    "VoidSW (EDuke32)"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 12499012,
+     "crc": "a1a65be8"
+    },
+    {
+     "name": null,
+     "size": 6236287,
+     "crc": "b5b71277"
+    },
+    {
+     "name": null,
+     "size": 6235578,
+     "crc": "acc8dcde"
+    }
+   ],
+   "match": "any"
+  },
+  {
+   "id": "redneck-rampage-original",
+   "game": "Redneck Rampage",
+   "release": "Original",
+   "family": "Redneck Rampage",
+   "ports": [
+    "Raze",
+    "Rednukem"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 141174222,
+     "crc": "19d9bc79"
+    }
+   ]
+  },
+  {
+   "id": "redneck-rampage-rides-again-original",
+   "game": "Redneck Rampage Rides Again",
+   "release": "Original",
+   "family": "Redneck Rampage",
+   "ports": [
+    "Raze",
+    "Rednukem"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 191798609,
+     "crc": "958018c6"
+    }
+   ]
+  },
+  {
+   "id": "nam-original",
+   "game": "NAM",
+   "release": "Original",
+   "family": "NAM / WWII GI",
+   "ports": [
+    "Raze",
+    "EDuke32",
+    "Rednukem"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 43448927,
+     "crc": "75c1f07b"
+    }
+   ]
+  },
+  {
+   "id": "napalm-original",
+   "game": "NAPALM",
+   "release": "Original",
+   "family": "NAM / WWII GI",
+   "ports": [
+    "Raze",
+    "EDuke32",
+    "Rednukem"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 44365728,
+     "crc": "3de1589a"
+    }
+   ]
+  },
+  {
+   "id": "wwii-gi-original",
+   "game": "WWII GI",
+   "release": "Original",
+   "family": "NAM / WWII GI",
+   "ports": [
+    "Raze",
+    "EDuke32",
+    "Rednukem"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 77939508,
+     "crc": "907b82bf"
+    }
+   ]
+  },
+  {
+   "id": "platoon-leader-original",
+   "game": "Platoon Leader",
+   "release": "Original",
+   "family": "NAM / WWII GI",
+   "ports": [
+    "Raze",
+    "EDuke32",
+    "Rednukem"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 37852572,
+     "crc": "d1ed8c0c"
+    }
+   ]
+  },
+  {
+   "id": "powerslave-original",
+   "game": "Powerslave",
+   "release": "Original",
+   "family": "Powerslave / Exhumed",
+   "ports": [
+    "Raze",
+    "PCExhumed"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 27020745,
+     "crc": "303cbd89"
+    }
+   ]
+  },
+  {
+   "id": "exhumed-original",
+   "game": "Exhumed",
+   "release": "Original",
+   "family": "Powerslave / Exhumed",
+   "ports": [
+    "Raze",
+    "PCExhumed"
+   ],
+   "source": "ZDoom/Raze grpinfo.txt",
+   "files": [
+    {
+     "name": null,
+     "size": 27108170,
+     "crc": "e3b172f1"
+    }
+   ]
+  }
+ ]
+}

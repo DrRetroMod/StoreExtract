@@ -5,6 +5,8 @@
   python3 -m storeextract list --all                # every installed game found
   python3 -m storeextract extract [-o OUT]          # extract from every matched game
   python3 -m storeextract extract --game cowabunga  # only games whose title contains this
+  python3 -m storeextract ports list                # WAD/GRP/PAK data that source ports can use
+  python3 -m storeextract ports extract -o OUT      # copy it out, ready for GZDoom, EDuke32...
 """
 from __future__ import annotations
 
@@ -98,6 +100,37 @@ def cmd_extract(a) -> int:
     return 1 if rep.get("error") else 0
 
 
+def _port_folders(a):
+    folders = [g.path for g in _select(a)]
+    folders += [os.path.abspath(os.path.expanduser(f)) for f in a.folder]
+    return list(dict.fromkeys(folders))
+
+
+def cmd_ports(a) -> int:
+    from . import ports
+    folders = _port_folders(a)
+    if not folders:
+        print("No installed games found. Add a game folder with --folder DIR.")
+        return 0
+    found = ports.scan(folders, log=(lambda m: None) if a.quiet else print)
+    if not found:
+        print("No source-port game data found in %d folder(s)." % len(folders))
+        return 0
+    for f in sorted(found, key=lambda f: (f.release.family if f.release else "~", f.release.title if f.release else f.unverified_name)):
+        d = f.to_dict()
+        print("%-30s %-44s %-12s %s" % (d["family"][:30], d["title"][:44], d["found"], ", ".join(d["ports"][:4])))
+        if a.paths:
+            for p in d["files"]:
+                print("    " + p)
+    if a.cmd_ports == "extract":
+        out = a.output or DEFAULT_OUT
+        print("\nCopying to %s" % os.path.join(out, ports.OUTPUT_FOLDER))
+        rep = ports.extract(found, out, dry_run=a.dry_run, log=(lambda m: None) if a.quiet else print)
+        bad = [x for x in rep["files"] if x["state"].startswith("failed")]
+        return 1 if bad else 0
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="storeextract", description=(
         "Find the games you've installed from Steam, Epic Games and GOG, and extract the retro ROMs "
@@ -124,6 +157,20 @@ def main(argv=None) -> int:
     ex.add_argument("--keys", action="append", default=[], help="key file, where a collection needs one")
     ex.add_argument("-q", "--quiet", action="store_true")
     ex.set_defaults(fn=cmd_extract)
+
+    pt = sub.add_parser("ports", help="find and copy game data for source ports (WAD, GRP, PAK...)")
+    pts = pt.add_subparsers(dest="cmd_ports", required=True)
+    for name, hlp in (("list", "show the port game data found in your installs"),
+                      ("extract", "copy it to the output folder, ready for GZDoom, EDuke32, QuakeSpasm...")):
+        q = pts.add_parser(name, help=hlp)
+        _add_scope(q)
+        q.add_argument("--folder", action="append", default=[], metavar="DIR", help="also search this folder (repeatable)")
+        q.add_argument("--paths", action="store_true", help="show where each file is")
+        q.add_argument("-q", "--quiet", action="store_true")
+        if name == "extract":
+            q.add_argument("-o", "--output", help="output folder (default: ~/StoreExtract Output)")
+            q.add_argument("--dry-run", action="store_true", help="show what would be copied, write nothing")
+        q.set_defaults(fn=cmd_ports)
 
     ui = sub.add_parser("ui", help="open the window (default)")
     ui.add_argument("--port", type=int, default=0)

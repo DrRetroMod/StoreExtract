@@ -1,0 +1,32 @@
+name: Update compatibility tracker
+
+# When a module or the source port table changes, or a release is published,
+# tell DrRetroMod/StoreExtract-Compatibility to sync right away.
+# Without the COMPAT_TOKEN secret (a fine-grained token with "Contents: read and
+# write" on the tracker repo only) nothing is lost: the tracker also syncs itself
+# every 6 hours.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "romextractor/collections/**"
+      - "storeextract/data/ports.json"
+      - ".github/workflows/update-compatibility.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tell the tracker to sync
+        env:
+          GH_TOKEN: ${{ secrets.COMPAT_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "No COMPAT_TOKEN secret: the tracker will sync on its next scheduled run."
+            exit 0
+          fi
+          gh api repos/DrRetroMod/StoreExtract-Compatibility/dispatches -f event_type=storeextract-updated

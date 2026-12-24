@@ -1,0 +1,102 @@
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import unittest
+import zlib
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from storeextract import ports
+from storeextract.ports import Release
+
+
+def entry(data, name=None, sha=True):
+    e = {"size": len(data), "crc": "%08x" % (zlib.crc32(data) & 0xFFFFFFFF)}
+    if name:
+        e["name"] = name
+    if sha:
+        e["sha1"] = hashlib.sha1(data).hexdigest()
+    return e
+
+
+class Ports(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.root = t.name
+        self.doom = b"IWAD" + os.urandom(300_000)
+        self.grp = os.urandom(200_000)
+        self.table = [
+            Release("doom-kex", "Doom", "KEX", "Doom", ["GZDoom"], [entry(self.doom, "doom.wad")]),
+            Release("duke", "Duke Nukem 3D", "Original", "Duke Nukem 3D", ["EDuke32"],
+                    [entry(self.grp, None, False)], companions=["SOUNDS.RFF"], siblings=["*.ART"]),
+        ]
+
+    def write(self, rel, data):
+        p = os.path.join(self.root, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "wb") as f:
+            f.write(data)
+        return p
+
+    def test_finds_by_hash_not_name(self):
+        real = self.write("Doom/rerelease/DOOM.WAD", self.doom)
+        self.write("Mods/doom.wad", b"PWAD" + os.urandom(self.doom.__len__() - 4))   # same name and size, wrong bytes
+        found = ports.scan([self.root], self.table)
+        self.assertEqual([(f.release.id, [h.path for h in f.hits]) for f in found], [("doom-kex", [real])])
+        self.assertTrue(found[0].complete)
+
+    def test_crc_only_entry_and_companions(self):
+        main = self.write("Duke/DUKE3D.GRP", self.grp)
+        self.write("Duke/SOUNDS.RFF", b"x")
+        self.write("Duke/TILES000.ART", b"y")
+        self.write("Duke/other.txt", b"z")
+        f = ports.scan([self.root], self.table)[0]
+        self.assertEqual([h.path for h in f.hits], [main])
+        self.assertEqual(sorted(os.path.basename(p) for p in f.extras), ["SOUNDS.RFF", "TILES000.ART"])
+
+    def test_unknown_iwad_kept_unverified(self):
+        self.write("New/new.wad", b"IWAD" + os.urandom(200_000))
+        self.write("New/mod.wad", b"PWAD" + os.urandom(200_000))
+        found = ports.scan([self.root], self.table)
+        self.assertEqual([(f.release, f.unverified_name) for f in found], [(None, "new.wad")])
+
+    def test_extract_dry_run_and_copy(self):
+        self.write("Doom/DOOM.WAD", self.doom)
+        out = os.path.join(self.root, "out")
+        found = ports.scan([os.path.join(self.root, "Doom")], self.table)
+        rep = ports.extract(found, out, dry_run=True, log=lambda m: None)
+        self.assertFalse(os.path.exists(out))
+        self.assertEqual(rep["files"][0]["state"], "would copy")
+        rep = ports.extract(found, out, log=lambda m: None)
+        dest = rep["files"][0]["dest"]
+        self.assertTrue(dest.endswith(os.path.join("Source Port Data", "Doom", "Doom (KEX)", "DOOM.WAD")))
+        with open(dest, "rb") as f:
+            self.assertEqual(f.read(), self.doom)
+        self.assertEqual(ports.extract(found, out, log=lambda m: None)["files"][0]["state"], "already there")
+
+    def test_shared_file_is_linked_once(self):
+        self.write("D/extras.wad", self.doom)
+        a = Release("a", "A", "KEX", "Doom", [], [entry(self.doom, "extras.wad")])
+        b = Release("b", "B", "KEX", "Doom", [], [entry(self.doom, "extras.wad"), entry(b"nope", "b.wad")])
+        found = ports.scan([self.root], [a, b])
+        out = os.path.join(self.root, "out")
+        rep = ports.extract(found, out, log=lambda m: None)
+        self.assertEqual(sorted(f["state"] for f in rep["files"]), ["linked", "saved"])
+
+    def test_table_is_well_formed(self):
+        table = ports.load_table()
+        self.assertGreater(len(table), 80)
+        self.assertEqual(len({r.id for r in table}), len(table))
+        for r in table:
+            for f in r.files:
+                self.assertRegex(f["crc"], r"^[0-9a-f]{8}$")
+                self.assertTrue(f.get("size") or f.get("name"), r.id)
+        ids = {r.id for r in table}
+        self.assertTrue({"doom-v1-9", "doom-ii-hell-on-earth-v1-9"} <= ids)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,283 @@
+"""Game data for source ports.
+
+Source ports (GZDoom, Woof!, EDuke32, Raze, QuakeSpasm, ECWolf...) need the
+original game's data files: an IWAD for Doom, a GRP for Duke Nukem 3D, a PAK
+for Quake. The stores install them inside each game's folder, often next to
+a launcher and several versions. This finds them by hash against a table of
+official releases (``data/ports.json``, built by ``tools/make_ports.py``) and
+copies them out, ready to point a port at.
+
+Nothing is changed in the install folder. Files are matched by size and hash,
+never by name alone, so a mod called DOOM2.WAD is not mistaken for the real one.
+An IWAD no table entry knows (a newer re-release) is kept as unverified.
+"""
+from __future__ import annotations
+
+import fnmatch
+import hashlib
+import json
+import os
+import re
+import shutil
+import zlib
+from dataclasses import dataclass, field
+from typing import Callable, Dict, Iterable, List, Optional, Tuple
+
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "ports.json")
+OUTPUT_FOLDER = "Source Port Data"
+CHUNK = 4 << 20
+
+
+@dataclass
+class Release:
+    id: str
+    game: str
+    release: str
+    family: str
+    ports: List[str]
+    files: List[dict]
+    match: str = "all"                  # "all": every file; "any": one of several known builds
+    companions: List[str] = field(default_factory=list)
+    siblings: List[str] = field(default_factory=list)
+
+    @property
+    def title(self):
+        return "%s (%s)" % (self.game, self.release) if self.release not in ("", "Original") else self.game
+
+
+@dataclass
+class Hit:
+    path: str
+    index: int                          # which of the release's files this is
+    verified: bool = True
+
+
+@dataclass
+class Found:
+    release: Optional[Release]          # None: an IWAD nobody has catalogued
+    hits: List[Hit]
+    extras: List[str] = field(default_factory=list)     # companion files, not hash-checked
+    unverified_name: str = ""
+
+    @property
+    def complete(self) -> bool:
+        r = self.release
+        if r is None:
+            return False
+        return bool(self.hits) if r.match == "any" else len({h.index for h in self.hits}) == len(r.files)
+
+    @property
+    def count(self) -> str:
+        r = self.release
+        if r is None:
+            return "1 unverified"
+        n = 1 if r.match == "any" else len(r.files)
+        return "%d/%d" % (min(len({h.index for h in self.hits}), n), n)
+
+    def to_dict(self):
+        r = self.release
+        return {"id": r.id if r else "unverified", "title": r.title if r else self.unverified_name,
+                "family": r.family if r else "Unverified IWADs", "ports": r.ports if r else [],
+                "found": self.count, "complete": self.complete,
+                "files": [h.path for h in self.hits] + list(self.extras)}
+
+
+def load_table(path: str = DATA) -> List[Release]:
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    return [Release(g["id"], g["game"], g["release"], g["family"], g.get("ports", []), g["files"],
+                    g.get("match", "all"), g.get("companions", []), g.get("siblings", [])) for g in d["games"]]
+
+
+def hash_file(path: str, want_sha1: bool) -> Tuple[str, Optional[str]]:
+    crc, sha = 0, hashlib.sha1() if want_sha1 else None
+    with open(path, "rb") as f:
+        while True:
+            b = f.read(CHUNK)
+            if not b:
+                break
+            crc = zlib.crc32(b, crc)
+            if sha:
+                sha.update(b)
+    return "%08x" % (crc & 0xFFFFFFFF), sha.hexdigest() if sha else None
+
+
+def _agrees(entry: dict, crc: str, sha1: Optional[str]) -> bool:
+    if entry.get("sha1") and sha1 and entry["sha1"] != sha1:
+        return False
+    return entry["crc"] == crc
+
+
+def is_iwad(path: str) -> bool:
+    try:
+        with open(path, "rb") as f:
+            return f.read(4) == b"IWAD"
+    except OSError:
+        return False
+
+
+def _walk(folders: Iterable[str]):
+    seen = set()
+    for root in folders:
+        for dirpath, dirs, names in os.walk(root, followlinks=False):
+            real = os.path.realpath(dirpath)
+            if real in seen:
+                dirs[:] = []
+                continue
+            seen.add(real)
+            for n in names:
+                yield os.path.join(dirpath, n), n
+
+
+def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
+         log: Callable[[str], None] = lambda m: None, stop=None) -> List[Found]:
+    table = table if table is not None else load_table()
+    by_size: Dict[int, List[Tuple[Release, int]]] = {}
+    by_name: Dict[str, List[Tuple[Release, int]]] = {}
+    for r in table:
+        for i, f in enumerate(r.files):
+            if f.get("size"):
+                by_size.setdefault(f["size"], []).append((r, i))
+            elif f.get("name"):
+                by_name.setdefault(f["name"].lower(), []).append((r, i))
+    hits: Dict[str, List[Hit]] = {}          # release id -> hits
+    verified_paths = set()
+    iwads = []
+    count = 0
+    for path, name in _walk(folders):
+        if stop is not None and stop.is_set():
+            break
+        try:
+            if os.path.islink(path) or not os.path.isfile(path):
+                continue
+            size = os.path.getsize(path)
+        except OSError:
+            continue
+        count += 1
+        cands = list(by_size.get(size, ())) + list(by_name.get(name.lower(), ()))
+        if cands:
+            try:
+                crc, sha = hash_file(path, any(r.files[i].get("sha1") for r, i in cands))
+            except OSError as e:
+                log("Can't read %s: %s" % (path, e.strerror or e))
+                continue
+            for r, i in cands:
+                if _agrees(r.files[i], crc, sha) and (not r.files[i].get("size") or r.files[i]["size"] == size):
+                    hits.setdefault(r.id, []).append(Hit(path, i))
+                    verified_paths.add(path)
+        elif name.lower().endswith(".wad") and size > 100_000 and is_iwad(path):
+            iwads.append((path, size))
+    log("Looked at %d files" % count)
+    out: List[Found] = []
+    for r in table:
+        hs = hits.get(r.id)
+        if not hs:
+            continue
+        # one hit per file index (the same file can be found in two installs)
+        uniq, seen = [], set()
+        for h in hs:
+            if (h.index, h.path) not in seen:
+                seen.add((h.index, h.path))
+                uniq.append(h)
+        extras = _companions(r, uniq)
+        out.append(Found(r, uniq, extras))
+    out = _drop_covered(out)
+    for path, size in iwads:
+        if path not in verified_paths:
+            out.append(Found(None, [Hit(path, 0, False)], unverified_name=os.path.basename(path)))
+    return out
+
+
+def _companions(r: Release, hits: List[Hit]) -> List[str]:
+    found: List[str] = []
+    mains = {h.path for h in hits}
+    for d in {os.path.dirname(p) for p in mains}:
+        try:
+            names = os.listdir(d)
+        except OSError:
+            continue
+        lower = {n.lower(): n for n in names}
+        for c in r.companions:
+            n = lower.get(c.lower())
+            if n and os.path.join(d, n) not in mains:
+                found.append(os.path.join(d, n))
+        for pat in r.siblings:
+            for n in names:
+                p = os.path.join(d, n)
+                if fnmatch.fnmatch(n.lower(), pat.lower()) and p not in mains and os.path.isfile(p):
+                    found.append(p)
+    return sorted(set(found))
+
+
+def _drop_covered(found: List[Found]) -> List[Found]:
+    """A release whose files are all part of a bigger find is the same install seen twice
+    (a bundle holds the files of the small release): keep the bigger one."""
+    sets = [frozenset(h.path for h in f.hits) for f in found]
+    keep = []
+    for i, f in enumerate(found):
+        if any(sets[i] < sets[j] for j in range(len(found)) if j != i):
+            continue
+        keep.append(f)
+    return keep
+
+
+# ---------------------------------------------------------------- extract ---
+def _clean(s: str) -> str:
+    return re.sub(r'[\\/:*?"<>|]+', "-", s).strip(" .") or "_"
+
+
+def plan(found: List[Found], out: str) -> List[dict]:
+    """[{source, dest, release, verified}] for everything to copy."""
+    rows, seen_src = [], {}
+    root = os.path.join(out, OUTPUT_FOLDER)
+    for f in found:
+        if f.release is None:
+            folder = os.path.join(root, "_Unverified")
+        else:
+            folder = os.path.join(root, _clean(f.release.family), _clean(f.release.title))
+        for p, verified in [(h.path, h.verified) for h in f.hits] + [(e, True) for e in f.extras]:
+            dest = os.path.join(folder, os.path.basename(p))
+            if f.release is None:
+                crc, _ = hash_file(p, False)
+                stem, ext = os.path.splitext(os.path.basename(p))
+                dest = os.path.join(folder, "%s (unverified %s)%s" % (stem, crc.upper(), ext))
+            rows.append({"source": p, "dest": dest, "release": f.release.title if f.release else "Unverified IWAD",
+                         "verified": verified and f.release is not None,
+                         "companion": p in f.extras})
+    return rows
+
+
+def extract(found: List[Found], out: str, dry_run: bool = False,
+            log: Callable[[str], None] = print, stop=None) -> dict:
+    rows = plan(found, out)
+    done, first = [], {}
+    for r in rows:
+        if stop is not None and stop.is_set():
+            break
+        src, dest = r["source"], r["dest"]
+        state = "would copy" if dry_run else "saved"
+        try:
+            if os.path.exists(dest) and os.path.getsize(dest) == os.path.getsize(src):
+                state = "already there"
+            elif not dry_run:
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                prev = first.get(src)
+                if prev and os.path.exists(prev):          # shared by two releases: one copy on disk
+                    try:
+                        os.link(prev, dest)
+                        state = "linked"
+                    except OSError:
+                        shutil.copyfile(src, dest)
+                else:
+                    shutil.copyfile(src, dest)
+                    first[src] = dest
+        except OSError as e:
+            state = "failed: %s" % (e.strerror or e)
+        log("%-13s %s" % (state, dest))
+        done.append(dict(r, state=state))
+    report = {"output": os.path.join(out, OUTPUT_FOLDER), "files": done}
+    if not dry_run and done:
+        os.makedirs(report["output"], exist_ok=True)
+        with open(os.path.join(report["output"], "source-port-data.json"), "w", encoding="utf-8") as f:
+            json.dump(report, f, indent=2, ensure_ascii=False)
+    return report
