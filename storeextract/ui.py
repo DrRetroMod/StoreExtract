@@ -90,19 +90,11 @@ def serve(port=0, open_browser=True):
             super()._send(code, body, ctype)
 
         def do_GET(self):
-            path = self.path.split("?")[0]
-            if path in ("/api/stores", "/api/update/check"):
+            if self.path.split("?")[0] == "/api/stores":
                 if not self._authed():
                     return self._send(403, {"error": "forbidden"})
-                if path == "/api/update/check":      # the engine's updater belongs to RomExtract
-                    return self._send(200, {"skipped": True, "version": __version__})
                 return self._send(200, store_state())
             return super().do_GET()
-
-        def do_POST(self):
-            if self.path.split("?")[0] == "/api/update/install":
-                return self._send(403, {"error": "StoreExtract does not update itself yet."})
-            return super().do_POST()
 
     server.Handler = Handler
     server.__dict__["VERSION_LABEL"] = VERSION_LABEL

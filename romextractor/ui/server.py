@@ -15,7 +15,9 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from .. import VERSION_LABEL, __version__, app, modules, update
+from storeextract import VERSION_LABEL, __version__
+
+from .. import app, modules, update
 
 STATIC = os.path.join(os.path.dirname(__file__), "static")
 INSTALL_LOCK = threading.Lock()   # held from install until restart
@@ -116,7 +118,7 @@ def new_collection(d):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "RomExtract/" + __version__
+    server_version = "StoreExtract/" + __version__
 
     def log_message(self, *a):
         pass
@@ -140,7 +142,7 @@ class Handler(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         if u.path in ("/", "/index.html"):
             if q.get("t", [""])[0] != TOKEN:
-                return self._send(403, b"Open RomExtract from its launcher.", "text/plain")
+                return self._send(403, b"Open StoreExtract from its launcher.", "text/plain")
             with open(os.path.join(STATIC, "index.html"), "rb") as f:
                 st = app.load_settings()
                 theme = st.get("theme") if st.get("theme") in ("light", "dark") else ""
@@ -283,13 +285,13 @@ def _restart():
 def _spawn_new_version(port):
     env = dict(os.environ, ROMEXTRACTOR_TOKEN=TOKEN, ROMEXTRACTOR_RESTARTED="1")
     if os.environ.get("ROMEXTRACTOR_APP"):
-        # Inside RomExtract.app: replace this process so the app keeps
+        # Inside StoreExtract.app: replace this process so the app keeps
         # watching the same one (and can stop it on Quit).
         sys.stdout.flush()
         os.chdir(update.ROOT)
-        os.execve(sys.executable, [sys.executable, "-m", "romextractor", "ui", "--port", str(port),
+        os.execve(sys.executable, [sys.executable, "-m", "storeextract", "ui", "--port", str(port),
                                    "--no-browser"], env)
-    subprocess.Popen([sys.executable, "-m", "romextractor", "ui", "--port", str(port), "--no-browser"],
+    subprocess.Popen([sys.executable, "-m", "storeextract", "ui", "--port", str(port), "--no-browser"],
                      cwd=update.ROOT, env=env, start_new_session=True)
 
 
@@ -307,7 +309,7 @@ def serve(port=0, open_browser=True):
     if app.load_settings().get("dat_auto", True):
         app.daily_dats().start()
     url = "http://127.0.0.1:%d/?t=%s" % (httpd.server_address[1], TOKEN)
-    print("RomExtract %s running at %s" % (VERSION_LABEL, url))
+    print("StoreExtract %s running at %s" % (VERSION_LABEL, url))
     print("Close this window (or press Ctrl+C) to quit.")
     if open_browser:
         threading.Timer(0.3, lambda: _open(url)).start()

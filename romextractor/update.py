@@ -2,7 +2,7 @@
 
 `latest()` asks GitHub for the newest release (alphas included) and sends
 nothing else. `install()` downloads that release's source zip from GitHub,
-checks it really is RomExtract at that version, and swaps the app's files in
+checks it really is StoreExtract at that version, and swaps the app's files in
 place. Your settings, collections folder, DATs and keys are not touched: they
 live outside the replaced files. A git checkout is never overwritten; update
 it with `git pull`.
@@ -19,15 +19,15 @@ import urllib.request
 import zipfile
 from typing import Optional
 
-from . import __version__
+from storeextract import __version__
 
-REPO = "DrRetroMod/RomExtract"
+REPO = "DrRetroMod/StoreExtract"
 API = "https://api.github.com/repos/%s/releases?per_page=10" % REPO
 ZIP = "https://github.com/%s/archive/refs/tags/%s.zip"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Top-level things a release replaces. Anything else in the folder (dats/,
 # your own files) is left alone.
-REPLACED = ("romextractor", "docs", "tests", "macos", "README.md", "LICENSE", "RomExtract.command", ".gitignore")
+REPLACED = ("romextractor", "storeextract", "docs", "tests", "macos", "README.md", "LICENSE", "StoreExtract.command", ".gitignore")
 
 
 class UpdateError(Exception):
@@ -40,7 +40,7 @@ def _ver(tag: str):
 
 
 def _get(url: str, timeout=20) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "RomExtract/" + __version__,
+    req = urllib.request.Request(url, headers={"User-Agent": "StoreExtract/" + __version__,
                                                "Accept": "application/vnd.github+json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
@@ -72,7 +72,7 @@ def can_install() -> Optional[str]:
     if os.path.isdir(os.path.join(ROOT, ".git")):
         return "This copy is a git checkout. Update it with 'git pull'."
     if not os.access(ROOT, os.W_OK):
-        return "RomExtract's folder can't be written to."
+        return "StoreExtract's folder can't be written to."
     return None
 
 
@@ -95,9 +95,9 @@ def install(tag: str, log=print) -> str:
         raise UpdateError("The download isn't a valid zip")
     names = zf.namelist()
     top = names[0].split("/", 1)[0] if names else ""
-    init = "%s/romextractor/__init__.py" % top
+    init = "%s/storeextract/__init__.py" % top
     if init not in names:
-        raise UpdateError("The download doesn't look like RomExtract")
+        raise UpdateError("The download doesn't look like StoreExtract")
     m = re.search(r'__version__\s*=\s*"([^"]+)"', zf.read(init).decode("utf-8", "replace"))
     if not m or _ver(m.group(1)) != want:
         raise UpdateError("The download's version doesn't match %s" % tag)
@@ -106,7 +106,7 @@ def install(tag: str, log=print) -> str:
         if n.startswith("/") or ".." in parts:
             raise UpdateError("Unsafe path in the download: %s" % n)
 
-    stage = tempfile.mkdtemp(prefix="romextract-update-", dir=ROOT)
+    stage = tempfile.mkdtemp(prefix="storeextract-update-", dir=ROOT)
     backup = os.path.join(stage, "previous")
     try:
         zf.extractall(stage)
@@ -122,7 +122,7 @@ def install(tag: str, log=print) -> str:
                 src = os.path.join(new_root, item)
                 if os.path.exists(src):
                     shutil.move(src, cur)
-            launcher = os.path.join(ROOT, "RomExtract.command")
+            launcher = os.path.join(ROOT, "StoreExtract.command")
             if os.path.exists(launcher):
                 os.chmod(launcher, 0o755)
         except Exception as e:            # put the old files back
@@ -137,5 +137,5 @@ def install(tag: str, log=print) -> str:
             raise UpdateError("Couldn't replace the app's files (%s); nothing was changed" % e)
     finally:
         shutil.rmtree(stage, ignore_errors=True)
-    log("Installed RomExtract %s" % m.group(1))
+    log("Installed StoreExtract %s" % m.group(1))
     return m.group(1)
