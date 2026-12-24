@@ -70,3 +70,24 @@ class Discovery(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PackMediaSkip(unittest.TestCase):
+    def test_media_members_are_not_read(self):
+        import io, zipfile
+        from romextractor import containers
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
+            z.writestr("art/a.png", b"x" * 100)
+            z.writestr("audio/a.ogg", b"x" * 100)
+            z.writestr("roms/game.nes", b"NES\x1a" + b"x" * 100)
+        data = buf.getvalue()
+
+        class B:
+            size = len(data)
+            def open(self): return io.BytesIO(data)
+            def read(self, o, n): return data[o:o + n]
+            def slice(self, o, n, name): return (name, n)
+        got = containers._zip_children(B(), None, skip_media=True)
+        self.assertEqual([g[0] for g in got], ["roms/game.nes"])
+        self.assertEqual(len(containers._zip_children(B(), None)), 3)

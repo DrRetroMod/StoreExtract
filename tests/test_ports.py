@@ -110,6 +110,37 @@ class Ports(unittest.TestCase):
         names = sorted(f.unverified_name for f in ports.scan([self.root], self.table))
         self.assertEqual(names, ["descent3.hog", "mystery.grp"])
 
+    def test_inno_listing_parser(self):
+        from unittest import mock
+        text = (' - "doom.wad" [en-US] (12.4 MiB) MD5 3b37188f6337f15718b617c16e6e7a9c\n'
+                ' - "m1/CONFIG.SOD" [en-US], "CONFIG.WL6" [en-US] (522 B) SHA-1 ' + "a" * 40 + '\n'
+                ' - "DOSBOX/SDL.dll" (437 KiB) MD5 52726f9e11c4f2af64033ee17dae1fce\n'
+                ' - "x/empty.txt" (0 B)\n')
+        with mock.patch.object(ports, "inno_tool", return_value="innoextract"), \
+                mock.patch.object(ports.subprocess, "run", return_value=mock.Mock(stdout=text)):
+            got = ports.inno_list("setup.exe")
+        self.assertEqual([(g["names"][0], g["hashkey"]) for g in got],
+                         [("doom.wad", "md5"), ("m1/CONFIG.SOD", "sha1"), ("DOSBOX/SDL.dll", "md5")])
+        self.assertEqual(got[1]["names"], ["m1/CONFIG.SOD", "CONFIG.WL6"])
+
+    def test_files_found_inside_an_installer_without_unpacking(self):
+        from unittest import mock
+        data = os.urandom(3000)
+        e = {"name": "game.wad", "size": len(data), "md5": hashlib.md5(data).hexdigest()}
+        r = Release("g", "G", "GOG", "Doom", [], [e])
+        self.write("pkg/setup_g.exe", b"MZ" + b"Inno Setup Setup Data" + os.urandom(300_000))
+        listing = [{"names": ["app/game.wad"], "hashkey": "md5", "hash": e["md5"]},
+                   {"names": ["app/other.wad"], "hashkey": "md5", "hash": "0" * 32}]
+        with mock.patch.object(ports, "inno_tool", return_value="innoextract"), \
+                mock.patch.object(ports, "inno_list", return_value=listing):
+            found = ports.scan([self.root], [r])
+        self.assertEqual(len(found), 1)
+        self.assertTrue(found[0].complete)
+        self.assertTrue(ports.is_virtual(found[0].hits[0].path))
+        rows = ports.plan(found, os.path.join(self.root, "out"))
+        self.assertTrue(rows[0]["dest"].endswith(os.path.join("G (GOG)", "game.wad")))
+        self.assertIn("\u25b8", found[0].to_dict()["files"][0])
+
     def test_table_is_well_formed(self):
         table = ports.load_table()
         self.assertGreater(len(table), 80)

@@ -39,6 +39,10 @@ python3 -m storeextract ports extract -o ~/Games/PortData
 
 The window has the same thing as a **Source port game data** card. Each file is matched by size and hash against a table of official releases (so the 1993 DOS build, the Unity re-release and the KEX re-release are told apart), and copied to `Source Port Data/<family>/<game>/`. Covered: Doom, Doom II, Final Doom, Master Levels, SIGIL, Heretic, Hexen, Strife, Doom 64, Quake (and the missions packs), Quake II, Quake III Arena, Wolfenstein 3D and Spear of Destiny, Duke Nukem 3D and its expansions, Blood, Shadow Warrior, Redneck Rampage, NAM, WWII GI, Powerslave/Exhumed, Descent, Descent II (with Vertigo, extra missions and movies) and Rise of the Triad: Dark War (with Extreme ROTT). See [docs/coverage.md](docs/coverage.md). An IWAD, GRP or HOG that isn't in the table is saved under `_Unverified`. Nothing is changed in the install folder.
 
+### Offline installers, without unpacking them
+
+Point `ports` at a folder of GOG offline installers (`setup_*.exe`, with their `.bin` parts beside them) and it finds the game data **inside** them: the installer's file list carries a checksum for every file, so nothing is unpacked to look. `ports extract` then pulls out only the files that matched (a 1 GB Doom installer gives you the few WADs you want, not the whole install), so it suits archive drives short on space. Installed folders and installers can be mixed in the same scan. It needs [`innoextract`](https://constexpr.org/innoextract/) (`brew install innoextract`) and only works with titles whose table entry has an MD5 or SHA-1.
+
 ## Command line
 
 ```bash

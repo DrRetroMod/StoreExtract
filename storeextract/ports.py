@@ -19,6 +19,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import zlib
 from dataclasses import dataclass, field
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
@@ -26,6 +27,62 @@ from typing import Callable, Dict, Iterable, List, Optional, Tuple
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "ports.json")
 OUTPUT_FOLDER = "Source Port Data"
 CHUNK = 4 << 20
+SEP = "\x00"            # joins an installer's path and a file's name inside it: "setup.exe\x00doom.wad"
+INNO_MARK = b"Inno Setup Setup Data"
+
+
+def is_virtual(p: str) -> bool:
+    return SEP in p
+
+
+def show(p: str) -> str:
+    """A path for people: ``setup.exe ▸ doom.wad`` for a file still inside an installer."""
+    return p.replace(SEP, " \u25b8 ")
+
+
+def _base(p: str) -> str:
+    return os.path.basename(p.split(SEP)[-1].replace("\\", "/"))
+
+
+def inno_tool() -> Optional[str]:
+    return shutil.which("innoextract")
+
+
+def looks_like_inno(path: str, name: str, size: int) -> bool:
+    """A GOG-style offline installer: ``setup*.exe`` with Inno Setup's loader inside."""
+    if not name.lower().startswith("setup") or not name.lower().endswith(".exe") or size < 200_000:
+        return False
+    try:
+        with open(path, "rb") as f:
+            return INNO_MARK in f.read(1 << 20)
+    except OSError:
+        return False
+
+
+_ENTRY = re.compile(r'^\s*-\s+((?:"[^"]*"(?:\s*\[[^\]]*\])?(?:,\s*)?)+)\s*\(([^)]*)\)\s*(?:(MD5|SHA-1|CRC32|Adler-32)\s+([0-9a-fA-F]+))?')
+_HASHKEY = {"MD5": "md5", "SHA-1": "sha1", "CRC32": "crc"}
+
+
+def inno_list(path: str, timeout: int = 300) -> List[dict]:
+    """[{names, hashkey, hash}] for the files inside an Inno Setup installer, read from its
+    header: nothing is unpacked. Empty if innoextract is missing or can't read it."""
+    tool = inno_tool()
+    if not tool:
+        return []
+    try:
+        r = subprocess.run([tool, "--list", "--list-checksums", "--list-sizes", "--color=0", path],
+                           capture_output=True, text=True, errors="replace", timeout=timeout,
+                           stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    out = []
+    for line in r.stdout.splitlines():
+        m = _ENTRY.match(line)
+        if not m or m.group(3) not in _HASHKEY:
+            continue
+        out.append({"names": re.findall(r'"([^"]*)"', m.group(1)), "hashkey": _HASHKEY[m.group(3)],
+                    "hash": m.group(4).lower()})
+    return out
 
 
 @dataclass
@@ -85,7 +142,7 @@ class Found:
         return {"id": r.id if r else "unverified", "title": r.title if r else self.unverified_name,
                 "family": r.family if r else "Unverified game data", "ports": r.ports if r else [],
                 "found": self.count, "complete": self.complete,
-                "files": [h.path for h in self.hits] + list(self.extras)}
+                "files": [show(h.path) for h in self.hits] + [show(e) for e in self.extras]}
 
 
 def load_table(path: str = DATA) -> List[Release]:
@@ -167,6 +224,12 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
                 by_size.setdefault(f["size"], []).append((r, i))
             elif f.get("name"):
                 by_name.setdefault(f["name"].lower(), []).append((r, i))
+    by_hash: Dict[Tuple[str, str], List[Tuple[Release, int]]] = {}
+    for r in table:
+        for i, f in enumerate(r.files):
+            for k in ("md5", "sha1", "crc"):
+                if f.get(k):
+                    by_hash.setdefault((k, f[k]), []).append((r, i))
     hits: Dict[str, List[Hit]] = {}          # release id -> hits
     verified_paths = set()
     iwads = []
@@ -194,6 +257,13 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
                     verified_paths.add(path)
         elif size > 100_000 and name.lower().endswith(tuple(MAGIC)) and _magic_ok(path, name):
             iwads.append((path, size))
+        elif inno_tool() and looks_like_inno(path, name, size):
+            log("Looking inside installer %s" % name)
+            for ent in inno_list(path):
+                for r, i in by_hash.get((ent["hashkey"], ent["hash"]), ()):
+                    inner = ent["names"][0]
+                    hits.setdefault(r.id, []).append(Hit(path + SEP + inner, i))
+                    verified_paths.add(path + SEP + inner)
     log("Looked at %d files" % count)
     out: List[Found] = []
     for r in table:
@@ -218,7 +288,7 @@ def scan(folders: Iterable[str], table: Optional[List[Release]] = None,
 def _companions(r: Release, hits: List[Hit]) -> List[str]:
     found: List[str] = []
     mains = {h.path for h in hits}
-    for d in {os.path.dirname(p) for p in mains}:
+    for d in {os.path.dirname(p) for p in mains if not is_virtual(p)}:
         try:
             names = os.listdir(d)
         except OSError:
@@ -263,7 +333,7 @@ def plan(found: List[Found], out: str) -> List[dict]:
         else:
             folder = os.path.join(root, _clean(f.release.family), _clean(f.release.title))
         for p, verified in [(h.path, h.verified) for h in f.hits] + [(e, True) for e in f.extras]:
-            dest = os.path.join(folder, os.path.basename(p))
+            dest = os.path.join(folder, _base(p))
             if f.release is None:
                 crc = hash_file(p)["crc"]
                 stem, ext = os.path.splitext(os.path.basename(p))
@@ -274,17 +344,74 @@ def plan(found: List[Found], out: str) -> List[dict]:
     return rows
 
 
+def _unpack_from_installers(rows: List[dict], tmp: str, log, stop=None) -> Dict[str, str]:
+    """Pull just the wanted files out of their installers into ``tmp``; {virtual path: file}.
+    innoextract reads through the installer but writes only the files named."""
+    groups: Dict[str, List[str]] = {}
+    for r in rows:
+        if is_virtual(r["source"]) and not os.path.exists(r["dest"]):
+            exe, inner = r["source"].split(SEP, 1)
+            groups.setdefault(exe, [])
+            if inner not in groups[exe]:
+                groups[exe].append(inner)
+    got: Dict[str, str] = {}
+    tool = inno_tool()
+    for n, (exe, inners) in enumerate(sorted(groups.items())):
+        if (stop is not None and stop.is_set()) or not tool:
+            break
+        d = os.path.join(tmp, "i%d" % n)
+        os.makedirs(d, exist_ok=True)
+        log("Reading %d file(s) out of %s" % (len(inners), os.path.basename(exe)))
+        cmd = [tool, "--silent", "--color=0", "-d", d]
+        for i in inners:
+            cmd += ["-I", i]
+        try:
+            subprocess.run(cmd + [exe], stdin=subprocess.DEVNULL, capture_output=True, timeout=3 * 3600)
+        except (OSError, subprocess.SubprocessError) as e:
+            log("Can't unpack %s: %s" % (os.path.basename(exe), e))
+            continue
+        for i in inners:
+            f = os.path.join(d, *i.replace("\\", "/").split("/"))
+            if os.path.isfile(f):
+                got[exe + SEP + i] = f
+    return got
+
+
 def extract(found: List[Found], out: str, dry_run: bool = False,
             log: Callable[[str], None] = print, stop=None) -> dict:
     rows = plan(found, out)
+    root = os.path.join(out, OUTPUT_FOLDER)
+    tmp = os.path.join(root, ".from-installers")
+    staged = {} if dry_run else _unpack_from_installers(rows, tmp, log, stop)
     done, first = [], {}
     for r in rows:
         if stop is not None and stop.is_set():
             break
         src, dest = r["source"], r["dest"]
+        virtual = is_virtual(src)
         state = "would copy" if dry_run else "saved"
         try:
-            if os.path.exists(dest) and os.path.getsize(dest) == os.path.getsize(src):
+            if virtual:
+                real = staged.get(src)
+                if os.path.exists(dest):
+                    state = "already there"
+                elif dry_run:
+                    pass
+                elif real is None:
+                    state = "failed: not unpacked from the installer"
+                else:
+                    os.makedirs(os.path.dirname(dest), exist_ok=True)
+                    prev = first.get(src)
+                    if prev and os.path.exists(prev):
+                        try:
+                            os.link(prev, dest)
+                            state = "linked"
+                        except OSError:
+                            shutil.copyfile(prev, dest)
+                    else:
+                        shutil.move(real, dest)
+                        first[src] = dest
+            elif os.path.exists(dest) and os.path.getsize(dest) == os.path.getsize(src):
                 state = "already there"
             elif not dry_run:
                 os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -301,8 +428,9 @@ def extract(found: List[Found], out: str, dry_run: bool = False,
         except OSError as e:
             state = "failed: %s" % (e.strerror or e)
         log("%-13s %s" % (state, dest))
-        done.append(dict(r, state=state))
-    report = {"output": os.path.join(out, OUTPUT_FOLDER), "files": done}
+        done.append(dict(r, state=state, source=show(src)))
+    shutil.rmtree(tmp, ignore_errors=True)
+    report = {"output": root, "files": done}
     if not dry_run and done:
         os.makedirs(report["output"], exist_ok=True)
         with open(os.path.join(report["output"], "source-port-data.json"), "w", encoding="utf-8") as f:

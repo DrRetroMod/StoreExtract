@@ -78,6 +78,8 @@ Besides ROMs, StoreExtract finds the original game files that source ports need 
 
 Hashes come from the [libretro database](https://github.com/libretro/libretro-database) DATs, [Raze's `grpinfo.txt`](https://github.com/ZDoom/Raze) and Debian's [game-data-packager](https://salsa.debian.org/games-team/game-data-packager) (Descent, Descent II and Rise of the Triad); `python3 tools/make_ports.py` rebuilds the table. Demos, betas, alphas, console ports and fan games are left out. An IWAD, GRP or HOG the table doesn't know (a newer re-release, say) is kept under `_Unverified`.
 
+Installers: a GOG `setup_*.exe` (Inno Setup) is searched through its own file list, by MD5 or SHA-1, without unpacking it, and only the matching files are extracted. That needs `innoextract` on the PATH. Releases whose table entry has only a CRC (Wolfenstein 3D, the Build engine games) are found in installed folders but not inside installers.
+
 ## Generic
 
 Most of these ship the ROM as a plain file, so the scanner should find them with no module (untried): Super 3D Noah's Ark, Jim Power, Legend, Iron Commando, Dorke and Ymp, River City Girls Zero, Demons of Asteborg, Astebros, Snow Bros, Earnest Evans, Clock Tower Rewind, Rendering Ranger R2, Return of Double Dragon, Double Dragon Advance, Glover, Justice Ninja Casey, Feudal Bros, Psycho Dream, Griffin, Scurge: Hive, Dino Land, Final Zone, Traysia, Marron's Day, Sunsoft Is Back!, Route-16 Turbo, Abarenbou Tengu & Zombie Nation, Gargoyles Remastered, Top Racer.

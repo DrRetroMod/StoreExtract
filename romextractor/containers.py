@@ -128,7 +128,14 @@ def _zip_probe(b, ctx):
     return _head(b, 4) in (b"PK\x03\x04", b"PK\x05\x06")
 
 
-def _zip_children(b: Blob, ctx, name_prefix=""):
+# Files in a game's asset pack that are never a ROM: pictures, sound, video, fonts, text. A
+# store game's pack can hold gigabytes of them, and each one skipped is a seek not made.
+NOT_ROM_EXT = {"png", "jpg", "jpeg", "gif", "bmp", "tga", "dds", "ogg", "wav", "mp3", "mp4", "webm", "mpg",
+               "bik", "usm", "avi", "mov", "ttf", "otf", "font", "txt", "xml", "json", "ini", "cfg", "html",
+               "css", "js", "pdf", "shader", "strings", "waves", "sprite", "obj3d"}
+
+
+def _zip_children(b: Blob, ctx, name_prefix="", skip_media=False):
     out = []
     try:
         zf = zipfile.ZipFile(b.open())
@@ -136,6 +143,8 @@ def _zip_children(b: Blob, ctx, name_prefix=""):
         return []
     for zi in zf.infolist():
         if zi.is_dir() or zi.file_size == 0 or zi.file_size > MAX_STREAM:
+            continue
+        if skip_media and zi.filename.rsplit(".", 1)[-1].lower() in NOT_ROM_EXT:
             continue
         if zi.compress_type == zipfile.ZIP_STORED and not zi.flag_bits & 1:
             # stored: slice directly, no copy
@@ -1072,11 +1081,11 @@ def _pie_open(b, ctx):
         ctx.warn("%s: no known assets.pie key matched (set a custom key in Settings)" % b.basename)
         return []
 
-    def block(i, bs=0x10000):
+    def block(i, bs=0x1000):
         return codecs.pie_decrypt_range(b.read(i * bs, bs), i * bs, key)
 
-    dec = TransformBlob(b.size, 0x10000, block, name=b.basename + " [decrypted]", parent=b, cache=16)
-    return _zip_children(dec, ctx)
+    dec = TransformBlob(b.size, 0x1000, block, name=b.basename + " [decrypted]", parent=b, cache=64)
+    return _zip_children(dec, ctx, skip_media=True)
 
 
 register(Unpacker("pie", _pie_probe, _pie_open, description="Digital Eclipse assets.pie"))

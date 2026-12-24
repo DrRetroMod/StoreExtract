@@ -406,23 +406,31 @@ def _pie_word_key(word_offset_bytes: int, game_key: int) -> int:
     return t5 ^ (t5 >> 16)
 
 
+def pie_keystream(first_word_offset: int, nwords: int, game_key: int) -> bytes:
+    """The keystream for ``nwords`` 4-byte words starting at byte offset ``first_word_offset``
+    (a multiple of 4). Same function as _pie_word_key, with the arithmetic inlined."""
+    out = []
+    add = out.append
+    for w in range(first_word_offset, first_word_offset + nwords * 4, 4):
+        s = (w * 0xCC9E2D51) & M32
+        t1 = ((((s << 15) | (s >> 17)) & M32) * 0x1B873593 & M32) ^ game_key
+        t2 = (((((t1 << 13) | (t1 >> 19)) & M32) * 5) - 0x19AB949C) & M32
+        t4 = ((t2 ^ ((t2 ^ 0x40000) >> 16)) * 0x85EBCA6B) & M32
+        t5 = ((t4 ^ (t4 >> 13)) * 0xC2B2AE35) & M32
+        add(t5 ^ (t5 >> 16))
+    return struct.pack("<%dI" % nwords, *out)
+
+
 def pie_decrypt_range(cipher: bytes, file_offset: int, game_key: int) -> bytes:
     """Decrypt bytes that start at ``file_offset`` in an assets.pie file."""
-    out = bytearray(cipher)
+    n = len(cipher)
+    if not n:
+        return b""
     base = file_offset & ~3
     pre = file_offset - base
-    n = len(out)
-    i = 0
-    w = base
-    while i < n:
-        k = _pie_word_key(w, game_key).to_bytes(4, "little")
-        for j in range(pre if i == 0 else 0, 4):
-            if i >= n:
-                break
-            out[i] ^= k[j]
-            i += 1
-        w += 4
-    return bytes(out)
+    nwords = (pre + n + 3) // 4
+    ks = pie_keystream(base, nwords, game_key)[pre:pre + n]
+    return (int.from_bytes(cipher, "little") ^ int.from_bytes(ks, "little")).to_bytes(n, "little")
 
 
 def pie_find_key(head: bytes, keys=None) -> int:
