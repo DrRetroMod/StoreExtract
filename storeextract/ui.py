@@ -40,6 +40,37 @@ PORTS_CARD = r"""
 """
 
 PORTS_SCRIPT = r"""
+let PTAB=null,PTAB_BUSY=false;
+async function loadPortsTable(){
+  if(PTAB_BUSY)return;PTAB_BUSY=true;
+  try{PTAB=await api("/api/ports/table");}catch(e){PTAB={families:[]};}
+  PTAB_BUSY=false;renderNav();
+}
+const _renderNav=renderNav;
+renderNav=function(){
+  _renderNav();
+  if(PTAB===null){loadPortsTable();return;}
+  const q=$("q").value.toLowerCase();let h="";
+  PTAB.families.forEach((f,i)=>{
+    if(q&&!(f.name+" "+f.ports.join(" ")+" "+f.releases.map(r=>r.title).join(" ")).toLowerCase().includes(q))return;
+    const got=f.releases.filter(r=>r.found).length;
+    h+=`<button class="navbtn ${VIEW=="collection"&&CUR=="port:"+i?"active":""}" onclick="openPort(${i})" title="${esc(f.ports.join(", "))}">${got?`<span class="got" role="img" aria-label="Found">↓</span>`:`<span class="dot best-effort"></span>`}<span class="t">${esc(f.name)}</span><span class="n">${got}/${f.releases.length}</span></button>`;
+  });
+  if(h)$("nav").insertAdjacentHTML("beforeend",`<div class="group">Source ports</div>`+h);
+};
+const _show=show;
+show=function(v){_show(v);if(v=="results")loadPortsTable();};
+function openPort(i){
+  const f=PTAB.families[i];CUR="port:"+i;
+  const got=f.releases.filter(r=>r.found).length;
+  $("v-collection").innerHTML=`
+   <div class="card"><h2 style="font-size:18px;margin:0">${esc(f.name)}</h2>
+    <p class="hint">Game data for source ports: ${esc(f.ports.join(", "))}. ${got} of ${f.releases.length} known release${f.releases.length==1?"":"s"} found. Files are matched by hash against official releases and saved in the Ports folder of your output folder.</p>
+    <div class="row"><button class="btn" onclick="portsRefind(${i})">Find game data</button></div></div>
+   <div class="card"><h2>Releases</h2><ul class="paths">${f.releases.map(r=>`<li>${r.found?mark("y"):mark("n")}<div style="flex:1;direction:ltr;text-align:left">${esc(r.title)} <i style="font-style:normal;opacity:.6">${r.unhashed?"recognised by folder, not hash-checked":r.files+" file"+(r.files==1?"":"s")}</i></div></li>`).join("")}</ul></div>`;
+  _show("collection");
+}
+async function portsRefind(i){await portsFind();await loadPortsTable();openPort(i);}
 let PORTS=[],PORTS_OUT="";
 async function portsFind(){
   $("ports-list").innerHTML='<li class="empty">Searching your installed games and the folders you added…</li>';$("ports-find").disabled=true;$("ports-sum").textContent="";
@@ -116,6 +147,30 @@ def store_state() -> dict:
 PORTS_STATE = {"found": []}
 
 
+def ports_table() -> dict:
+    """Every game family the table knows, with its releases and which of them were found (the latest
+    search or scan, else what the last extraction saved), for the sidebar."""
+    from . import ports
+    from romextractor import app
+    have = {f.release.title for f in ports.LAST_FOUND if f.release}
+    if not have:
+        try:
+            out = os.path.abspath(os.path.expanduser(app.load_settings()["output"]))
+            with open(os.path.join(out, ports.OUTPUT_FOLDER, "source-port-data.json"), encoding="utf-8") as fh:
+                have = {r["release"] for r in json.load(fh).get("files", []) if r.get("state") != "failed"}
+        except (OSError, ValueError, KeyError):
+            have = set()
+    fams = {}
+    for r in ports.load_table():
+        f = fams.setdefault(r.family, {"name": r.family, "ports": [], "releases": []})
+        for p in r.ports:
+            if p not in f["ports"]:
+                f["ports"].append(p)
+        f["releases"].append({"title": r.title, "found": r.title in have, "files": len(r.files),
+                              "unhashed": bool(r.tree)})
+    return {"families": sorted(fams.values(), key=lambda f: f["name"].lower())}
+
+
 def ports_scan() -> dict:
     from . import ports
     folders = [g.path for g in installed_games(STORES[:3])]
@@ -124,6 +179,7 @@ def ports_scan() -> dict:
     folders += [p for p in app.load_settings().get("inputs", []) if os.path.isdir(p)]
     notes = []
     PORTS_STATE["found"] = ports.scan(list(dict.fromkeys(folders)), log=notes.append)
+    ports.LAST_FOUND[:] = PORTS_STATE["found"]
     return {"notes": [n for n in notes if "innoextract" in n], "found": [f.to_dict() for f in sorted(
         PORTS_STATE["found"], key=lambda f: (f.release.family if f.release else "~", f.release.title if f.release else f.unverified_name))]}
 
@@ -156,10 +212,11 @@ def serve(port=0, open_browser=True):
 
         def do_GET(self):
             path = self.path.split("?")[0]
-            if path in ("/api/stores", "/api/ports"):
+            if path in ("/api/stores", "/api/ports", "/api/ports/table"):
                 if not self._authed():
                     return self._send(403, {"error": "forbidden"})
-                return self._send(200, store_state() if path == "/api/stores" else ports_scan())
+                return self._send(200, store_state() if path == "/api/stores" else
+                                  ports_scan() if path == "/api/ports" else ports_table())
             return super().do_GET()
 
         def do_POST(self):

@@ -111,3 +111,20 @@ class ExpandInputs(unittest.TestCase):
             f = os.path.join(d, "rom.nes")
             open(f, "wb").write(b"x")
             self.assertEqual(expand_inputs([f]), [f])
+
+
+class PortsSidebar(unittest.TestCase):
+    def test_families_listed_and_marked_found_from_the_last_search_or_saved_report(self):
+        from storeextract import ports, ui
+        t = ui.ports_table()
+        fam = {f["name"]: f for f in t["families"]}
+        self.assertIn("Doom", fam)
+        self.assertIn("Tomb Raider", fam)
+        self.assertFalse(any(r["found"] for f in t["families"] for r in f["releases"]))
+        rel = next(r for r in ports.load_table() if r.family == "Doom")
+        ports.LAST_FOUND[:] = [ports.Found(rel, [ports.Hit("/x/doom.wad", 0)])]
+        try:
+            doom = {f["name"]: f for f in ui.ports_table()["families"]}["Doom"]
+            self.assertEqual([r["title"] for r in doom["releases"] if r["found"]], [rel.title])
+        finally:
+            ports.LAST_FOUND[:] = []

@@ -58,6 +58,7 @@ def _port_data(folders, settings, log):
         from . import ports
         log("Looking for source port game data (WADs, PAKs, GRPs...) in %d folder(s)" % len(folders))
         found = ports.scan(folders, log=lambda m: log("  " + m))
+        ports.LAST_FOUND[:] = found
         if not found:
             log("  No source port game data found")
             return
