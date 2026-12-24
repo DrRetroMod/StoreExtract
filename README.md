@@ -43,6 +43,12 @@ The window has the same thing as a **Source port game data** card. Each file is 
 
 Point `ports` at a folder of GOG offline installers (`setup_*.exe`, with their `.bin` parts beside them) and it finds the game data **inside** them: the installer's file list carries a checksum for every file, so nothing is unpacked to look. `ports extract` then pulls out only the files that matched (a 1 GB Doom installer gives you the few WADs you want, not the whole install), so it suits archive drives short on space. Installed folders and installers can be mixed in the same scan. It needs [`innoextract`](https://constexpr.org/innoextract/) (`brew install innoextract`) and only works with titles whose table entry has an MD5 or SHA-1.
 
+### ScummVM and DOSBox games
+
+Old DOS and SCUMM games are sold with an emulator beside them (GOG ships DOSBox or ScummVM, Amazon Prime Gaming ships ScummVM). StoreExtract copies just the game, so a standalone ScummVM or DOSBox can run it, into `Ports/ScummVM/<game>` or `Ports/DOSBox/<game>`. It works on installed games and on GOG installers (the file list is read from the installer's header, then only the game's files are unpacked, so nothing is installed). The emulator, launcher and store files are left out; DOSBox configs and ScummVM `.ini` files are kept.
+
+Games are recognised by the emulator that ships with them. When ScummVM is installed, StoreExtract also asks it (`scummvm --detect`) and shows its verdict, which is hash-based; without ScummVM, or for DOSBox games, there is nothing to check against, so they are marked as recognised by their files, not hash-checked.
+
 ## Command line
 
 ```bash

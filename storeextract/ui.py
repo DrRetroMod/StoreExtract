@@ -28,7 +28,7 @@ CARD = r"""
 PORTS_CARD = r"""
 <div class="card" id="ports-card" style="margin-bottom:14px">
   <h2>Source port game data</h2>
-  <p class="hint" style="margin-top:-4px">Finds the original game files that source ports need (Doom's IWADs, Duke Nukem 3D's GRP, Quake's PAKs, Wolfenstein 3D's data...) in your installed games, checks each against a table of official releases, and copies them into <code>Ports</code> in your output folder. Nothing in the install is changed.</p>
+  <p class="hint" style="margin-top:-4px">Finds the original game files that source ports need (Doom's IWADs, Duke Nukem 3D's GRP, Quake's PAKs, Wolfenstein 3D's data...) in your installed games, checks each against a table of official releases, and copies them into <code>Ports</code> in your output folder. It also finds ScummVM and DOSBox games, installed or still inside a GOG installer, and copies just the game (not the emulator) into <code>Ports/ScummVM</code> or <code>Ports/DOSBox</code>. Nothing in the install is changed.</p>
   <ul class="paths" id="ports-list"><li class="empty">Not searched yet</li></ul>
   <div class="row">
     <button class="btn" id="ports-find" onclick="portsFind()">Find game data</button>
@@ -65,7 +65,7 @@ function openPort(i){
   const got=f.releases.filter(r=>r.found).length;
   $("v-collection").innerHTML=`
    <div class="card"><h2 style="font-size:18px;margin:0">${esc(f.name)}</h2>
-    <p class="hint">Game data for source ports: ${esc(f.ports.join(", "))}. ${got} of ${f.releases.length} known release${f.releases.length==1?"":"s"} found. Files are matched by hash against official releases and saved in the Ports folder of your output folder.</p>
+    <p class="hint">${f.dynamic?`Games that ship with ${esc(f.name)} (or the files it needs), copied without the emulator so a standalone ${esc(f.ports[0])} can run them: ${esc(f.ports.join(", "))}. ${got} found, from installed games and GOG installers. They are recognised by their files, and checked by ScummVM itself when it is installed.`:`Game data for source ports: ${esc(f.ports.join(", "))}. ${got} of ${f.releases.length} known release${f.releases.length==1?"":"s"} found. Files are matched by hash against official releases and saved in the Ports folder of your output folder.`}</p>
     <div class="row"><button class="btn" onclick="portsRefind(${i})">Find game data</button></div></div>
    <div class="card"><h2>Releases</h2><ul class="paths">${f.releases.map(r=>`<li>${r.found?mark("y"):mark("n")}<div style="flex:1;direction:ltr;text-align:left">${esc(r.title)} <i style="font-style:normal;opacity:.6">${r.unhashed?"recognised by folder, not hash-checked":r.files+" file"+(r.files==1?"":"s")}</i></div></li>`).join("")}</ul></div>`;
   _show("collection");
@@ -153,14 +153,23 @@ def ports_table() -> dict:
     from . import ports
     from romextractor import app
     have = {f.release.title for f in ports.LAST_FOUND if f.release}
+    dyn = {(f.release.family, f.release.title) for f in ports.LAST_FOUND if f.release and f.release.id.startswith("dos-")}
     if not have:
         try:
             out = os.path.abspath(os.path.expanduser(app.load_settings()["output"]))
             with open(os.path.join(out, ports.OUTPUT_FOLDER, "source-port-data.json"), encoding="utf-8") as fh:
-                have = {r["release"] for r in json.load(fh).get("files", []) if r.get("state") != "failed"}
+                rows = [r for r in json.load(fh).get("files", []) if r.get("state") != "failed"]
+            have = {r["release"] for r in rows}
+            dyn = {(r["family"], r["release"]) for r in rows if r.get("family") in ("ScummVM", "DOSBox")}
         except (OSError, ValueError, KeyError):
             have = set()
     fams = {}
+    for fam, title in sorted(dyn):          # ScummVM and DOSBox games are whatever the scan found
+        f = fams.setdefault(fam, {"name": fam, "ports": ["ScummVM"] if fam == "ScummVM" else ["DOSBox", "DOSBox Staging", "DOSBox-X"],
+                                  "releases": []})
+        f["releases"].append({"title": title, "found": True, "files": 0, "unhashed": True})
+    for f in fams.values():
+        f["dynamic"] = True
     for r in ports.load_table():
         f = fams.setdefault(r.family, {"name": r.family, "ports": [], "releases": []})
         for p in r.ports:
@@ -178,7 +187,8 @@ def ports_scan() -> dict:
     from romextractor import app
     folders += [p for p in app.load_settings().get("inputs", []) if os.path.isdir(p)]
     notes = []
-    PORTS_STATE["found"] = ports.scan(list(dict.fromkeys(folders)), log=notes.append)
+    from . import dosgames
+    PORTS_STATE["found"] = dosgames.scan_all(list(dict.fromkeys(folders)), log=notes.append)
     ports.LAST_FOUND[:] = PORTS_STATE["found"]
     return {"notes": [n for n in notes if "innoextract" in n], "found": [f.to_dict() for f in sorted(
         PORTS_STATE["found"], key=lambda f: (f.release.family if f.release else "~", f.release.title if f.release else f.unverified_name))]}

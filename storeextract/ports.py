@@ -75,12 +75,26 @@ _ENTRY = re.compile(r'^\s*-\s+((?:"[^"]*"(?:\s*\[[^\]]*\])?(?:,\s*)?)+)\s*\(([^)
 _HASHKEY = {"MD5": "md5", "SHA-1": "sha1", "CRC32": "crc"}
 
 
+_LISTINGS: Dict[tuple, List[dict]] = {}
+
+
 def inno_list(path: str, timeout: int = 300) -> List[dict]:
     """[{names, hashkey, hash}] for the files inside an Inno Setup installer, read from its
-    header: nothing is unpacked. Empty if innoextract is missing or can't read it."""
+    header: nothing is unpacked. Empty if innoextract is missing or can't read it. hashkey and hash are
+    None for an entry the installer carries no checksum for. Each installer is read once per run."""
     tool = inno_tool()
     if not tool:
         return []
+    try:
+        key = (os.path.realpath(path), os.path.getsize(path), int(os.path.getmtime(path)))
+    except OSError:
+        key = (path, 0, 0)
+    if key not in _LISTINGS:
+        _LISTINGS[key] = _inno_list(tool, path, timeout)
+    return _LISTINGS[key]
+
+
+def _inno_list(tool: str, path: str, timeout: int) -> List[dict]:
     try:
         r = subprocess.run([tool, "--list", "--list-checksums", "--list-sizes", "--color=0", path],
                            capture_output=True, text=True, errors="replace", timeout=timeout,
@@ -90,10 +104,11 @@ def inno_list(path: str, timeout: int = 300) -> List[dict]:
     out = []
     for line in r.stdout.splitlines():
         m = _ENTRY.match(line)
-        if not m or m.group(3) not in _HASHKEY:
+        if not m:
             continue
-        out.append({"names": re.findall(r'"([^"]*)"', m.group(1)), "hashkey": _HASHKEY[m.group(3)],
-                    "hash": m.group(4).lower()})
+        ok = m.group(3) in _HASHKEY
+        out.append({"names": re.findall(r'"([^"]*)"', m.group(1)), "hashkey": _HASHKEY[m.group(3)] if ok else None,
+                    "hash": m.group(4).lower() if ok else None})
     return out
 
 
@@ -148,7 +163,7 @@ class Found:
         if r is None:
             return "1 unverified"
         if r.tree:
-            return "folder, not hash-checked"
+            return r.tree.get("note") or "folder, not hash-checked"
         if r.match == "any":
             return "1/1" if self.hits else "0/1"
         need = {i for i, f in enumerate(r.files) if not f.get("optional")}
@@ -161,7 +176,9 @@ class Found:
         return {"id": r.id if r else "unverified", "title": r.title if r else self.unverified_name,
                 "family": r.family if r else "Unverified game data", "ports": r.ports if r else [],
                 "found": self.count, "complete": self.complete,
-                "files": [show(h.path) for h in self.hits] + [show(e) for e in self.extras]}
+                "files": ([show(h.path) for h in self.hits] if len(self.hits) <= 20 else
+                          [show(h.path) for h in self.hits[:20]] + ["… and %d more files" % (len(self.hits) - 20)])
+                + [show(e) for e in self.extras]}
 
 
 def load_table(path: str = DATA) -> List[Release]:
@@ -396,21 +413,33 @@ def _family_by_name() -> Dict[str, str]:
 
 def _tree_rows(f: Found, root: str) -> List[dict]:
     """Every data file of a recognised game folder, keeping its layout under the game's own folder
-    (Half-Life's valve/, gearbox/, bshift/ sit side by side, as Xash3D expects). Programs are left out."""
+    (Half-Life's valve/, gearbox/, bshift/ sit side by side, as Xash3D expects). Programs are left out.
+    A hit inside an installer is one file already chosen when the installer was read."""
     t = f.release.tree
-    base = os.path.join(root, _clean(f.release.family), os.path.basename(f.hits[0].path))
+    base = os.path.join(root, _clean(f.release.family), _clean(t.get("folder") or os.path.basename(f.hits[0].path)))
     skip = [x.lower() for x in t.get("exclude", [])]
+    strip = t.get("strip", "").lower()
+    verified = bool(t.get("verified"))
     rows = []
+
+    def row(src, rel):
+        return {"source": src, "dest": os.path.join(base, *rel.split("/")), "release": f.release.title,
+                "verified": verified, "companion": False, "family": f.release.family}
+
     for h in f.hits:
+        if is_virtual(h.path):
+            inner = h.path.split(SEP, 1)[1].replace("\\", "/")
+            rows.append(row(h.path, inner[len(strip):] if strip and inner.lower().startswith(strip) else inner))
+            continue
         for dp, dirs, names in os.walk(h.path, followlinks=False):
             dirs[:] = sorted(d for d in dirs if not os.path.islink(os.path.join(dp, d)))
             for n in sorted(names):
                 p = os.path.join(dp, n)
-                if os.path.islink(p) or any(fnmatch.fnmatch(n.lower(), x) for x in skip):
+                rel = os.path.relpath(p, h.path).replace(os.sep, "/")
+                if os.path.islink(p) or any(fnmatch.fnmatch(rel.lower(), x) or fnmatch.fnmatch(n.lower(), x)
+                                            for x in skip):
                     continue
-                rel = os.path.relpath(p, h.path)
-                rows.append({"source": p, "dest": os.path.join(base, rel), "release": f.release.title,
-                             "verified": False, "companion": False})
+                rows.append(row(p, rel))
     return rows
 
 
@@ -436,7 +465,8 @@ def plan(found: List[Found], out: str) -> List[dict]:
                 crc = hash_file(p)["crc"]
                 stem, ext = os.path.splitext(os.path.basename(p))
                 dest = os.path.join(folder, "%s (unverified %s)%s" % (stem, crc.upper(), ext))
-            rows.append({"source": p, "dest": dest, "release": f.release.title if f.release else "Unverified game data",
+            rows.append({"source": p, "dest": dest, "family": f.release.family if f.release else "",
+                         "release": f.release.title if f.release else "Unverified game data",
                          "verified": verified and f.release is not None,
                          "companion": p in f.extras})
     return rows

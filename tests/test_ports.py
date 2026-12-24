@@ -120,7 +120,8 @@ class Ports(unittest.TestCase):
                 mock.patch.object(ports.subprocess, "run", return_value=mock.Mock(stdout=text)):
             got = ports.inno_list("setup.exe")
         self.assertEqual([(g["names"][0], g["hashkey"]) for g in got],
-                         [("doom.wad", "md5"), ("m1/CONFIG.SOD", "sha1"), ("DOSBOX/SDL.dll", "md5")])
+                         [("doom.wad", "md5"), ("m1/CONFIG.SOD", "sha1"), ("DOSBOX/SDL.dll", "md5"),
+                          ("x/empty.txt", None)])
         self.assertEqual(got[1]["names"], ["m1/CONFIG.SOD", "CONFIG.WL6"])
 
     def test_files_found_inside_an_installer_without_unpacking(self):
@@ -231,3 +232,68 @@ class FolderGames(unittest.TestCase):
     def test_a_valve_folder_without_halflife_wad_is_not_half_life(self):
         self.put("Mod/valve/liblist.gam")
         self.assertEqual(ports.scan([self.d], self.tbl), [])
+
+
+class DosGames(unittest.TestCase):
+    """ScummVM and DOSBox games: the game's files without the emulator beside them."""
+
+    def setUp(self):
+        import tempfile
+        self.d = tempfile.mkdtemp()
+
+    def put(self, rel, data=b"x"):
+        p = os.path.join(self.d, *rel.split("/"))
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "wb").write(data)
+
+    def test_kind_of_only_counts_shipped_emulators(self):
+        from storeextract import dosgames as dg
+        self.assertEqual(dg.kind_of(["Common/ScummVM/scummvm.exe", "orig/00.LFL"]), "ScummVM")
+        self.assertEqual(dg.kind_of(["DOSBOX/DOSBox.exe", "GAME.EXE"]), "DOSBox")
+        self.assertEqual(dg.kind_of(["dosbox_arena.conf", "ARENA.BAT"]), "DOSBox")
+        self.assertIsNone(dg.kind_of(["Game/DOSBOX/DOSBox.exe"]))         # a library of games is not one game
+        self.assertIsNone(dg.kind_of(["data.pak", "game.exe"]))
+
+    def test_wanted_drops_the_emulator_and_launcher(self):
+        from storeextract import dosgames as dg
+        for gone in ("DOSBOX/SDL.dll", "app/DOSBOX/DOSBox.exe", "Common/ScummVM/scummvm.exe", "Launcher.exe",
+                     "fuel.json", "goggame-123.info", "tmp/EULA.txt", "app/__support/x.exe", "app/PICS/"):
+            self.assertFalse(dg.wanted(gone), gone)
+        for kept in ("GLOBAL.BSA", "app/LOG.65", "DAGGER.EXE", "dosbox_arena.conf", "original/00.LFL"):
+            self.assertTrue(dg.wanted(kept), kept)
+
+    def test_pretty_name_from_installer(self):
+        from storeextract import dosgames as dg
+        self.assertEqual(dg._pretty("setup_wolfenstein_3d_1.4_(58806).exe"), "Wolfenstein 3D")
+        self.assertEqual(dg._pretty("setup_i_have_no_mouth_and_i_must_scream_gog-3_(77558).exe"),
+                         "I Have No Mouth And I Must Scream")
+
+    def test_installed_scummvm_game_copied_without_scummvm(self):
+        from storeextract import dosgames as dg
+        for f in ("Lib/Maniac Mansion/Common/ScummVM/scummvm.exe", "Lib/Maniac Mansion/Launcher.exe",
+                  "Lib/Maniac Mansion/original/00.LFL", "Lib/Maniac Mansion/maniac-v1.ini",
+                  "Lib/Other Game/data.bin"):
+            self.put(f)
+        found = dg.scan([os.path.join(self.d, "Lib")])
+        self.assertEqual([(f.release.family, f.release.title) for f in found], [("ScummVM", "Maniac Mansion")])
+        rows = ports.plan(found, os.path.join(self.d, "out"))
+        rel = sorted(os.path.relpath(r["dest"], os.path.join(self.d, "out", "Ports", "ScummVM", "Maniac Mansion"))
+                     for r in rows)
+        self.assertEqual(rel, ["maniac-v1.ini", "original/00.LFL"])
+
+    def test_installer_files_listed_and_laid_out_without_app_prefix(self):
+        from unittest import mock
+        from storeextract import dosgames as dg
+        self.put("GOG/Arena/setup_arena_1.07_(1).exe", b"x" * 300_000)
+        listing = [{"names": [n], "hashkey": None, "hash": None} for n in (
+            "DOSBOX/DOSBox.exe", "DOSBOX/SDL.dll", "GLOBAL.BSA", "app/LOG.65", "tmp/EULA.txt", "app/PICS/")]
+        listing.append({"names": ["SPELLSG.65", "SPELLS.LST"], "hashkey": None, "hash": None})
+        with mock.patch.object(ports, "inno_tool", return_value="x"), \
+                mock.patch.object(ports, "looks_like_inno", return_value=True), \
+                mock.patch.object(ports, "inno_list", return_value=listing):
+            found = dg.scan([os.path.join(self.d, "GOG")])
+        self.assertEqual([(f.release.family, f.release.title) for f in found], [("DOSBox", "Arena")])
+        rows = ports.plan(found, os.path.join(self.d, "out"))
+        names = sorted(os.path.relpath(r["dest"], os.path.join(self.d, "out", "Ports", "DOSBox", "Arena"))
+                       for r in rows)
+        self.assertEqual(names, ["GLOBAL.BSA", "LOG.65", "SPELLS.LST", "SPELLSG.65"])

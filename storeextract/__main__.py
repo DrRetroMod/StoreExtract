@@ -110,12 +110,12 @@ def _port_folders(a):
 
 
 def cmd_ports(a) -> int:
-    from . import ports
+    from . import dosgames, ports
     folders = _port_folders(a)
     if not folders:
         print("No installed games found. Add a game folder with --folder DIR.")
         return 0
-    found = ports.scan(folders, log=(lambda m: None) if a.quiet else print)
+    found = dosgames.scan_all(folders, log=(lambda m: None) if a.quiet else print)
     if not found:
         print("No source-port game data found in %d folder(s)." % len(folders))
         return 0

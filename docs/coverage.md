@@ -85,6 +85,8 @@ Installers: a GOG `setup_*.exe` (Inno Setup) is searched through its own file li
 
 Half-Life, Opposing Force and Blue Shift (for Xash3D-FWGS) have no per-file hash list anywhere public: Steam ships them as thousands of loose files. They are recognised by their folder (`valve`, `gearbox`, `bshift` holding a `liblist.gam`, and `halflife.wad` for the base game), copied whole minus programs (`.dll`, `.exe`, configs), and marked as not hash-checked.
 
+ScummVM and DOSBox games are not in a table: any game that ships with either emulator (installed or inside a GOG installer) is found and copied without the emulator. ScummVM's own detection confirms its games when ScummVM is installed.
+
 ## Generic
 
 Most of these ship the ROM as a plain file, so the scanner should find them with no module (untried): Super 3D Noah's Ark, Jim Power, Legend, Iron Commando, Dorke and Ymp, River City Girls Zero, Demons of Asteborg, Astebros, Snow Bros, Earnest Evans, Clock Tower Rewind, Rendering Ranger R2, Return of Double Dragon, Double Dragon Advance, Glover, Justice Ninja Casey, Feudal Bros, Psycho Dream, Griffin, Scurge: Hive, Dino Land, Final Zone, Traysia, Marron's Day, Sunsoft Is Back!, Route-16 Turbo, Abarenbou Tengu & Zombie Nation, Gargoyles Remastered, Top Racer.
