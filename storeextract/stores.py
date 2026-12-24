@@ -215,6 +215,9 @@ def folder_games(folders: Iterable[str], _depth: int = 0) -> List[InstalledGame]
             continue
         store = ("epic" if re.match(r"(?i)epic", os.path.basename(f)) else
                  "gog" if re.match(r"(?i)gog", os.path.basename(f)) else "folder")
+        if os.path.basename(f).lower().startswith("amazon") and "Library" in kids:   # Amazon Games keeps installs in Library/
+            out += folder_games([os.path.join(f, "Library")], 1)
+            continue
         for k in kids:
             if k == "Library" and not [x for x in os.listdir(os.path.join(f, k)) if not x.startswith(".")]:
                 continue

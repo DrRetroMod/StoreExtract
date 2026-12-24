@@ -91,3 +91,23 @@ class PackMediaSkip(unittest.TestCase):
         got = containers._zip_children(B(), None, skip_media=True)
         self.assertEqual([g[0] for g in got], ["roms/game.nes"])
         self.assertEqual(len(containers._zip_children(B(), None)), 3)
+
+
+class ExpandInputs(unittest.TestCase):
+    def test_only_games_with_known_roms_are_scanned(self):
+        import tempfile
+        from storeextract.scan import expand_inputs
+        with tempfile.TemporaryDirectory() as d:
+            for g in ("Atari Vault", "Some Shooter", "Another RPG"):
+                os.makedirs(os.path.join(d, "common", g))
+                open(os.path.join(d, "common", g, "x.bin"), "wb").write(b"x" * 100)
+            logs = []
+            got = expand_inputs([os.path.join(d, "common")], logs.append)
+            self.assertEqual([os.path.basename(p) for p in got], ["Atari Vault"])
+            self.assertTrue(any("not looked at" in m for m in logs))
+            # one game folder given directly stays as it is; a plain file is untouched
+            self.assertEqual(expand_inputs([os.path.join(d, "common", "Atari Vault")]),
+                             [os.path.join(d, "common", "Atari Vault")])
+            f = os.path.join(d, "rom.nes")
+            open(f, "wb").write(b"x")
+            self.assertEqual(expand_inputs([f]), [f])

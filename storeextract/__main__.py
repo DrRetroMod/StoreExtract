@@ -65,7 +65,9 @@ def cmd_list(a) -> int:
 
 
 def cmd_extract(a) -> int:
-    from romextractor.app import load_settings, run_scan
+    from romextractor import app as _app
+    from romextractor.app import load_settings
+    run_scan = _app.run_scan
     games = _select(a)
     matches = match_games(games)
     todo, skipped = [], []
@@ -82,6 +84,7 @@ def cmd_extract(a) -> int:
         return 0
     s = load_settings()
     s["inputs"] = paths
+    s["store_expand"] = not a.unmatched
     s["output"] = a.output or DEFAULT_OUT
     s["dry_run"] = a.dry_run
     s["deep"] = a.deep
