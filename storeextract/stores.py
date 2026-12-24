@@ -185,19 +185,40 @@ def gog_games(dirs: Optional[Iterable[str]] = None) -> List[InstalledGame]:
 
 
 # -------------------------------------------------------- user folders ---
-def folder_games(folders: Iterable[str]) -> List[InstalledGame]:
-    """Each sub-folder of a folder you name is a game (a manual library).
-    A folder with a ``goggame-*.info`` or Steam manifest is named by that."""
+def _subdirs(f: str) -> List[str]:
+    try:
+        return sorted(k for k in os.listdir(f) if os.path.isdir(os.path.join(f, k)) and not k.startswith("."))
+    except OSError:
+        return []
+
+
+def folder_games(folders: Iterable[str], _depth: int = 0) -> List[InstalledGame]:
+    """Games in folders you name. A Steam library (a folder with ``steamapps``) is read through its
+    manifests; the parent of one (say ``PC Games`` holding ``Steam``, ``Epic Games`` and a GOG folder)
+    is looked through one level down; any other folder's sub-folders are games. A game folder
+    with a ``goggame-*.info`` is named by it."""
     out: List[InstalledGame] = []
     for f in folders:
         f = os.path.abspath(os.path.expanduser(f))
         if not os.path.isdir(f):
             continue
-        try:
-            kids = sorted(k for k in os.listdir(f) if os.path.isdir(os.path.join(f, k)) and not k.startswith("."))
-        except OSError:
+        if os.path.isdir(os.path.join(f, "steamapps")):
+            out += steam_games([f])
             continue
-        out += [_gog_info(os.path.join(f, k)) or InstalledGame("folder", k, os.path.join(f, k)) for k in kids]
+        kids = _subdirs(f)
+        # A parent of libraries: Steam / Epic Games / GOG ... on an external drive
+        nested = [k for k in kids if os.path.isdir(os.path.join(f, k, "steamapps"))
+                  or re.match(r"(?i)(epic|gog|amazon|steam)", k)]
+        if _depth == 0 and nested and len(nested) >= len(kids) // 2:
+            out += folder_games([os.path.join(f, k) for k in kids if k in nested] +
+                                [os.path.join(f, k) for k in kids if k not in nested], 1)
+            continue
+        store = ("epic" if re.match(r"(?i)epic", os.path.basename(f)) else
+                 "gog" if re.match(r"(?i)gog", os.path.basename(f)) else "folder")
+        for k in kids:
+            if k == "Library" and not [x for x in os.listdir(os.path.join(f, k)) if not x.startswith(".")]:
+                continue
+            out.append(_gog_info(os.path.join(f, k)) or InstalledGame(store, k, os.path.join(f, k)))
     return out
 
 

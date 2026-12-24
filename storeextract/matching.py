@@ -67,6 +67,22 @@ def score(game: InstalledGame, coll: Collection) -> float:
     return best
 
 
+def _volume(s: str):
+    m = re.search(r"(?i)\bvol(?:ume)?\.?\s*(\d+)\b", s)
+    return m.group(1) if m else None
+
+
+def _break_tie(g: InstalledGame, cands: List[Collection]) -> List[Collection]:
+    """Two collections with the same name apart from the volume (NGPC Selection Vol. 1 and 2):
+    the game's own volume number picks one."""
+    vol = _volume(g.name) or _volume(g.path.rstrip("/\\").replace("\\", "/").rsplit("/", 1)[-1])
+    if vol and len(cands) > 1:
+        same = [c for c in cands if _volume(c.title) == vol]
+        if same:
+            return same
+    return cands
+
+
 def match_games(games: List[InstalledGame], colls: Optional[List[Collection]] = None) -> List[Match]:
     """Best collection(s) for each game. Two volumes sharing a name both come back."""
     colls = colls if colls is not None else load_collections(log=lambda m: None)
@@ -76,5 +92,5 @@ def match_games(games: List[InstalledGame], colls: Optional[List[Collection]] = 
         top = max((s for s, _ in scored), default=0)
         if top <= 0:
             continue
-        out += [Match(g, c, s) for s, c in scored if s == top]
+        out += [Match(g, c, top) for c in _break_tie(g, [c for s, c in scored if s == top])]
     return out
