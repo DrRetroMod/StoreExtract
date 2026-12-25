@@ -65,8 +65,11 @@ def _port_data(folders, settings, log):
             return
         out = os.path.abspath(os.path.expanduser(settings["output"]))
         for f in found:
-            log("  %s: %s of its files (%s)" % (f.release.title if f.release else f.unverified_name, f.count,
-                                                 ", ".join(f.release.ports[:2]) if f.release else "unverified"))
+            if f.release and f.release.tree:
+                log("  %s: %s" % (f.release.title, f.count))
+            else:
+                log("  %s: %s of its files (%s)" % (f.release.title if f.release else f.unverified_name, f.count,
+                                                     ", ".join(f.release.ports[:2]) if f.release else "unverified"))
         rep = ports.extract(found, out, dry_run=bool(settings.get("dry_run")), log=lambda m: log("  " + m))
         n = sum(1 for r in rep["files"] if r["state"] in ("saved", "linked", "would copy"))
         log("Source port game data: %d file(s) %s %s" % (n, "would go to" if settings.get("dry_run") else "saved in",

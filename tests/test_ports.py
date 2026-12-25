@@ -314,3 +314,20 @@ class DosOverlap(unittest.TestCase):
         taken = [ports.Found(rel, [ports.Hit(os.path.join(d, "g", "doom.wad"), 0)])]
         self.assertTrue(dg._covered(ports.Found(inst, [ports.Hit(os.path.join(d, "g"), 0)]), taken))
         self.assertFalse(dg._covered(ports.Found(inst, [ports.Hit(os.path.join(d, "h"), 0)]), taken))
+
+
+class DosInstallerFolder(unittest.TestCase):
+    def test_installers_sharing_a_folder_are_separate_games(self):
+        from unittest import mock
+        from storeextract import dosgames as dg
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "GOG", "DOOM"))
+        for n in ("setup_final_doom_1.9_(1).exe", "setup_the_ultimate_doom_1.9_(2).exe"):
+            open(os.path.join(d, "GOG", "DOOM", n), "wb").write(b"x" * 300_000)
+        listing = [{"names": [n], "hashkey": None, "hash": None} for n in ("DOSBOX/DOSBox.exe", "GAME.EXE")]
+        with mock.patch.object(ports, "inno_tool", return_value="x"), \
+                mock.patch.object(ports, "looks_like_inno", return_value=True), \
+                mock.patch.object(ports, "inno_list", return_value=listing):
+            found = dg.scan([os.path.join(d, "GOG")])
+        self.assertEqual(sorted(f.release.title for f in found), ["Final Doom", "The Ultimate Doom"])
+        self.assertFalse(dg.wanted("dependencies/DirectX/x.cab"))

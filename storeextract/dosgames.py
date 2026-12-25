@@ -24,7 +24,7 @@ PORTS = {"ScummVM": ["ScummVM"], "DOSBox": ["DOSBox", "DOSBox Staging", "DOSBox-
 EXCLUDE = ["dosbox/*", "scummvm/*", "common/scummvm/*", "common/dosbox/*", "graphics/*", "__redist/*", "tmp/*",
            "app/__support/*", "__support/*", "app/webcache.zip", "webcache.zip", "launcher.exe", "fuel.json",
            "goggame-*", "app/goggame-*", "unins0*", "gogdosconfig.exe", "*.lnk", ".ds_store", "thumbs.db",
-           "app/saves/*", "saves/dummy.txt", "commonappdata/*", "dosbox.exe", "scummvm.exe", "sdl*.dll"]
+           "app/saves/*", "saves/dummy.txt", "commonappdata/*", "dependencies/*", "app/dependencies/*", "dosbox.exe", "scummvm.exe", "sdl*.dll"]
 SCUMMVM_PATHS = ("/Applications/ScummVM.app/Contents/MacOS/scummvm", "/opt/homebrew/bin/scummvm",
                  "/usr/local/bin/scummvm", os.path.expanduser("~/Applications/ScummVM.app/Contents/MacOS/scummvm"))
 
@@ -180,7 +180,13 @@ def scan(folders: Iterable[str], log: Callable[[str], None] = lambda m: None, st
         if not kind:
             continue
         parent = os.path.dirname(path)
-        title = _pretty(name) if os.path.realpath(parent) in roots else os.path.basename(parent)
+        # the folder's name when it holds this one game, else the installer's own name
+        # (a folder with a Doom installer, a Final Doom installer... must not make them one game)
+        try:
+            setups = [n for n in os.listdir(parent) if n.lower().startswith("setup") and n.lower().endswith(".exe")]
+        except OSError:
+            setups = [name]
+        title = _pretty(name) if os.path.realpath(parent) in roots or len(setups) > 1 else os.path.basename(parent)
         r = _release(kind, title, title, "recognised by its %s files in the installer, not hash-checked" % kind,
                      False, strip="app/")
         if r.id in installed_ids or any(f.release.id == r.id for f in found):
