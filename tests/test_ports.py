@@ -297,3 +297,20 @@ class DosGames(unittest.TestCase):
         names = sorted(os.path.relpath(r["dest"], os.path.join(self.d, "out", "Ports", "DOSBox", "Arena"))
                        for r in rows)
         self.assertEqual(names, ["GLOBAL.BSA", "LOG.65", "SPELLS.LST", "SPELLSG.65"])
+
+
+class DosOverlap(unittest.TestCase):
+    def test_game_a_source_port_covers_is_not_copied_again(self):
+        from storeextract import dosgames as dg
+        rel = ports.Release("r", "Doom", "x", "Doom", ["GZDoom"], [{"name": "doom.wad"}])
+        tree = {"folder": "G", "exclude": []}
+        inst = dg.ports.Release("dos-dosbox-g", "G", "Original", "DOSBox", [], [], tree=tree)
+        taken = [ports.Found(rel, [ports.Hit("/lib/setup.exe" + ports.SEP + "doom.wad", 0)])]
+        same = ports.Found(inst, [ports.Hit("/lib/setup.exe" + ports.SEP + "GAME.EXE", 0)])
+        other = ports.Found(inst, [ports.Hit("/lib/other.exe" + ports.SEP + "GAME.EXE", 0)])
+        self.assertTrue(dg._covered(same, taken))
+        self.assertFalse(dg._covered(other, taken))
+        d = os.path.realpath(tempfile.mkdtemp())
+        taken = [ports.Found(rel, [ports.Hit(os.path.join(d, "g", "doom.wad"), 0)])]
+        self.assertTrue(dg._covered(ports.Found(inst, [ports.Hit(os.path.join(d, "g"), 0)]), taken))
+        self.assertFalse(dg._covered(ports.Found(inst, [ports.Hit(os.path.join(d, "h"), 0)]), taken))

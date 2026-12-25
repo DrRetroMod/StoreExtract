@@ -192,7 +192,31 @@ def scan(folders: Iterable[str], log: Callable[[str], None] = lambda m: None, st
     return found
 
 
+def _covered(game: ports.Found, taken: List[ports.Found]) -> bool:
+    """True if a source port's game data already came from this game's installer or install folder."""
+    sources = [h.path for f in taken for h in f.hits + [ports.Hit(e, 0) for e in f.extras]]
+    exes = {p.split(ports.SEP, 1)[0] for p in sources if ports.is_virtual(p)}
+    real = [os.path.realpath(p) for p in sources if not ports.is_virtual(p)]
+    for h in game.hits:
+        if ports.is_virtual(h.path):
+            if h.path.split(ports.SEP, 1)[0] in exes:
+                return True
+        else:
+            d = os.path.realpath(h.path)
+            if any(p == d or p.startswith(d + os.sep) for p in real):
+                return True
+    return False
+
+
 def scan_all(folders: Iterable[str], log: Callable[[str], None] = lambda m: None, stop=None) -> List[ports.Found]:
-    """Source port game data, then ScummVM and DOSBox games, in the same folders."""
+    """Source port game data, then ScummVM and DOSBox games in the same folders. A DOSBox or ScummVM
+    game that a source port already covers (Doom, Wolfenstein 3D...) is left to the source port."""
     folders = list(folders)
-    return ports.scan(folders, log=log, stop=stop) + scan(folders, log=log, stop=stop)
+    taken = ports.scan(folders, log=log, stop=stop)
+    games = []
+    for g in scan(folders, log=log, stop=stop):
+        if _covered(g, taken):
+            log("%s is covered by source port data, so it is not copied as a %s game too" % (g.release.title, g.release.family))
+        else:
+            games.append(g)
+    return taken + games
