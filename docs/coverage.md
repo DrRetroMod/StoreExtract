@@ -77,7 +77,11 @@ Besides ROMs, StoreExtract finds the original game files that source ports need 
 | Rise of the Triad | 2 | 3 | Taradino, rottexpr |
 | Tomb Raider | 3 | 3 | OpenLara |
 | Undertale | 1 | 1 | Butterscotch, UndertaleNDS |
-| Half-Life | 3 | 3 | Xash3D-FWGS |
+| Half-Life / Team Fortress Classic | 4 | 4 | Xash3D-FWGS |
+| The Elder Scrolls (Morrowind, Arena, Daggerfall) | 3 | 3 | OpenMW, OpenTESArena, Daggerfall Unity |
+| Fallout (1, 2) | 2 | 2 | Fallout CE, Fallout 2 CE |
+| Jedi Knight (Dark Forces II, Mysteries of the Sith) | 2 | 2 | OpenJKDF2 |
+| Doom 3 (and BFG Edition) | 2 | 2 | dhewm3, RBDoom3BFG |
 
 Hashes come from the [libretro database](https://github.com/libretro/libretro-database) DATs, [Raze's `grpinfo.txt`](https://github.com/ZDoom/Raze) and Debian's [game-data-packager](https://salsa.debian.org/games-team/game-data-packager) (Descent, Descent II and Rise of the Triad); `python3 tools/make_ports.py` rebuilds the table. Demos, betas, alphas, console ports and fan games are left out. An IWAD, GRP or HOG the table doesn't know (a newer re-release, say) is kept under `_Unverified`.
 

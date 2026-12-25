@@ -253,7 +253,8 @@ def from_trees():
                                    "exclude": prog}}
             for game, d, conf in (("Half-Life", "valve", ["halflife.wad"]),
                                   ("Half-Life: Opposing Force", "gearbox", []),
-                                  ("Half-Life: Blue Shift", "bshift", []))]
+                                  ("Half-Life: Blue Shift", "bshift", []),
+                                  ("Team Fortress Classic", "tfc", []))]
 
 
 def from_recorded():
@@ -304,7 +305,7 @@ def main():
             "sources": ["libretro-database (DOOM, Quake, Quake II, Quake III, Wolfenstein 3D)",
                         "Debian game-data-packager (Descent, Descent II, Rise of the Triad)",
                         "ZDoom/Raze grpinfo.txt",
-                        "recorded from GOG installers' file lists (Tomb Raider I-III Remastered, Undertale)"],
+                        "recorded from GOG installers' file lists (Tomb Raider I-III Remastered, Undertale, Morrowind, Arena, Daggerfall, Fallout 1/2, Jedi Knight, Doom 3)"],
             "games": games}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
